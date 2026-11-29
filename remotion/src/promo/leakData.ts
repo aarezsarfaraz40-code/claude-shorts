@@ -1,7 +1,7 @@
 // generated: shots (face-tracked fx, 5 samples/s) + Mike word timings for ShadowLeak
 export type LeakShot = { at: number; file: "trailer" | "stream"; src: number; fx: number[] };
 export const LEAK_SHOTS: LeakShot[] = [
-  { at: 0, file: "trailer", src: 98.0, fx: [0.63] },
+  { at: 0, file: "trailer", src: 62.9, fx: [0.36, 0.37, 0.39, 0.41, 0.43, 0.45, 0.47, 0.48] },
   { at: 3.2, file: "trailer", src: 6.0, fx: [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5] },
   { at: 7.8, file: "stream", src: 9.0, fx: [0.511, 0.512, 0.513, 0.513, 0.514, 0.515, 0.516] },
   { at: 9.15, file: "stream", src: 81.0, fx: [0.338, 0.34, 0.342, 0.345, 0.347, 0.349, 0.352] },
@@ -14,7 +14,7 @@ export const LEAK_SHOTS: LeakShot[] = [
   { at: 31.8, file: "stream", src: 133.0, fx: [0.689, 0.689, 0.688, 0.688, 0.687, 0.687, 0.686, 0.686, 0.686, 0.686, 0.685] },
   { at: 33.8, file: "trailer", src: 118.0, fx: [0.55] },
   { at: 35.8, file: "stream", src: 87.2, fx: [0.352, 0.353, 0.355, 0.357, 0.361, 0.364, 0.368, 0.372, 0.377, 0.38, 0.383, 0.386] },
-  { at: 38.1, file: "trailer", src: 64.0, fx: [0.4, 0.43, 0.46, 0.48] },
+  { at: 38.1, file: "trailer", src: 66.3, fx: [0.85, 0.86, 0.87, 0.88] },
   { at: 40.4, file: "trailer", src: 116.5, fx: [0.33] },
   { at: 42.8, file: "trailer", src: 155.0, fx: [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5] },
 ];

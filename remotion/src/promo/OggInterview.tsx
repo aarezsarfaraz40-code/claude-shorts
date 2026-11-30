@@ -61,6 +61,8 @@ export const OggInterview: React.FC = () => {
       {/* intro name tag (covers the burned-in captions of the muted preview) */}
       {t < INTRO && (
         <>
+          {/* soft blur strip hides the preview's own burned-in captions */}
+          <div style={{ position: "absolute", left: 0, right: 0, top: 1340, height: 330, backdropFilter: "blur(28px)", WebkitBackdropFilter: "blur(28px)", background: "linear-gradient(180deg, rgba(10,6,20,0) 0%, rgba(10,6,20,.55) 25%, rgba(10,6,20,.55) 75%, rgba(10,6,20,0) 100%)", opacity: 1 - p(t, INTRO - 0.3, INTRO, IN) }} />
           <div style={{ position: "absolute", left: 0, right: 0, top: 1440, display: "flex", justifyContent: "center", opacity: Math.min(1, tag * 1.4), transform: `translateY(-50%) scale(${0.85 + 0.15 * tag})` }}>
             <div style={{ display: "flex", flexDirection: "column", alignItems: "center", padding: "18px 40px 20px", borderRadius: 26, background: "rgba(12,6,22,.9)", border: `4px solid ${PURPLE2}`, boxShadow: `0 0 40px rgba(181,108,255,.45), 0 16px 40px rgba(0,0,0,.6)` }}>
               <span style={{ color: "#fff", ...T(64) }}>Steven Ogg</span>

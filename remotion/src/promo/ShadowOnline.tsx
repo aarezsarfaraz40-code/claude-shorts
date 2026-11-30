@@ -16,14 +16,14 @@ const SHOTS: OnShot[] = [
   { at: 2.5, file: "trailer", src: 6.0, fx: [0.5] },
   { at: 7.1, file: "stream", src: 9.0, fx: [0.51, 0.52] },
   { at: 8.5, file: "trailer", src: 15.5, fx: [0.75] },
-  { at: 12.4, file: "trailer", src: 98.0, fx: [0.63] },
+  { at: 12.4, file: "stream", src: 87.2, fx: [0.35, 0.36, 0.37] },
   { at: 13.9, file: "trailer", src: 154.0, fx: [0.5] },
   { at: 18.7, file: "stream", src: 24.0, fx: [0.46] },
   { at: 23.5, file: "trailer", src: 118.0, fx: [0.55] },
   { at: 26.1, file: "trailer", src: 126.5, fx: [0.5] },
   { at: 28.8, file: "trailer", src: 38.5, fx: [0.55] },
   { at: 30.9, file: "stream", src: 133.0, fx: [0.69] },
-  { at: 36.1, file: "stream", src: 26.0, fx: [0.46] },
+  { at: 36.1, file: "stream", src: 36.0, fx: [0.35, 0.36, 0.38, 0.39] },
   { at: 40.5, file: "trailer", src: 155.0, fx: [0.5] },
 ];
 const WORDS: [string, number, number][] = [
@@ -239,7 +239,7 @@ const Cards: React.FC<{ t: number }> = ({ t }) => {
         <div style={{ marginTop: 10, color: "#fff", ...T(66) }}>~1 year after launch</div>
         <div style={{ marginTop: 10, height: 130, position: "relative", overflow: "hidden" }}>
           <div style={{ position: "absolute", left: 0, right: 0, top: -130 * flip, color: "#777", ...T(120) }}>2026</div>
-          <div style={{ position: "absolute", left: 0, right: 0, top: 130 - 130 * flip, color: C.purple2, ...T(120), textShadow: `0 0 30px ${C.purple2}88` }}>LATE 2027?</div>
+          <div style={{ position: "absolute", left: 0, right: 0, top: 130 - 130 * flip + 12, whiteSpace: "nowrap", color: C.purple2, ...T(96), textShadow: `0 0 30px ${C.purple2}88` }}>LATE 2027?</div>
         </div>
         <div style={{ marginTop: 6, color: "#aaa", fontFamily: FONT, fontWeight: 700, fontSize: 24 }}>report: Bloomberg</div>
       </Card>,

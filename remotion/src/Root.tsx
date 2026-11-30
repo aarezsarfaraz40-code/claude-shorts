@@ -14,6 +14,7 @@ import { NikoAura, AURA_DURATION } from "./promo/NikoAura";
 import { OggInterview, OGG_DURATION } from "./promo/OggInterview";
 import { ShadowLeak, LEAK_DURATION } from "./promo/ShadowLeak";
 import { LesterGold, LESTER_DURATION } from "./promo/LesterGold";
+import { ShadowOnline, ONLINE_DURATION } from "./promo/ShadowOnline";
 
 export const Root: React.FC = () => {
   return (
@@ -84,6 +85,7 @@ export const Root: React.FC = () => {
       <Composition id="OggInterview" component={OggInterview} width={1080} height={1920} fps={30} durationInFrames={Math.round(OGG_DURATION * 30)} />
       <Composition id="ShadowLeak" component={ShadowLeak} width={1080} height={1920} fps={30} durationInFrames={Math.round(LEAK_DURATION * 30)} />
       <Composition id="LesterGold" component={LesterGold} width={1080} height={1920} fps={30} durationInFrames={Math.round(LESTER_DURATION * 30)} />
+      <Composition id="ShadowOnline" component={ShadowOnline} width={1080} height={1920} fps={30} durationInFrames={Math.round(ONLINE_DURATION * 30)} />
       <Composition id="ShadowClip" component={ShadowClip} width={1080} height={1920} fps={30} durationInFrames={Math.round(SHADOW_DURATION * 30)} />
       <Composition id="BazaarCategories" component={BazaarCategories} width={1080} height={1920} fps={CATS_FPS} durationInFrames={CATS_DURATION * CATS_FPS} />
       <Composition id="BazaarGifts2" component={BazaarGifts2} width={1080} height={1920} fps={GIFTS2_FPS} durationInFrames={GIFTS2_DURATION * GIFTS2_FPS} />

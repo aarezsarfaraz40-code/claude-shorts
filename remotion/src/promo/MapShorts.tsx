@@ -1,4 +1,5 @@
 /**
+ * NO background music in Shorts (owner: music bed only in long-form) — SFX only.
  * Shadow GTA Plays — 4 vertical Shorts cut from the "Rockstar explains" long-form
  * (GtaMapDoc2). Same voiceover (mapdoc/vo2.wav), same cropped article cards, colourful
  * icons, yellow 3D Rockstar logo, purple/white captions at ~75 %, quiet SFX + music bed,
@@ -306,7 +307,6 @@ export const MapShort: React.FC<{ id?: string }> = ({ id = "casino" }) => {
       {/* audio */}
       <Audio src={staticFile("mapdoc/vo2.wav")} startFrom={f(S.from)} endAt={f(S.to)} volume={(fr) => interpolate(fr / fps, [0, 0.04, len - 0.05, len], [0, 1, 1, 0], CL)} />
       <Sequence from={f(ctaAt)}><Audio src={staticFile("mapdoc/cta.wav")} /></Sequence>
-      <Audio src={staticFile("nikodoc/bed.mp3")} startFrom={f(60)} volume={() => 0.07 * (1 - p(t, total - 1.5, total))} />
       {pops.map((x, i) => <Sequence key={`p${i}`} from={Math.max(0, f(x))}><Audio src={staticFile("bazaar/sfx_pop.wav")} volume={0.07} /></Sequence>)}
       {S.beats.filter((b) => b.k === "rock" || b.k === "stamp").map((b, i) => <Sequence key={`w${i}`} from={Math.max(0, f(rt(b.a)))}><Audio src={staticFile(b.k === "rock" ? "bazaar/sfx_whoosh.wav" : "bazaar/sfx_impact.wav")} volume={0.08} /></Sequence>)}
       <Sequence from={f(ctaAt - 0.2)}><Audio src={staticFile("bazaar/sfx_whoosh.wav")} volume={0.09} /></Sequence>

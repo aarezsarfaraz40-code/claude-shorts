@@ -108,3 +108,7 @@ owner with the video:
 - Official Rockstar trailers are OK in short pieces.
 - NEVER rip other creators' YouTube videos (copyright strikes + YouTube
   "reused content" demonetization). Only with the creator's permission + credit.
+
+## Shadow GTA Plays — music rule (owner)
+- Shorts/Reels: NO background music, only quiet sound effects.
+- Long-form videos: very low background music bed + sound effects.

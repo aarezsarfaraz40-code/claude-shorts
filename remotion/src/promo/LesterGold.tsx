@@ -59,10 +59,9 @@ const GoldAnim: React.FC<{ t: number }> = ({ t }) => {
   const outK = p(t, GOLD_B - 0.05, GOLD_B + 0.3, IN);
   const spin = interpolate(k, [0, 1.2, D], [-70, 0, 12], { ...CL, easing: OUT });
   const cx = Math.cos((spin * Math.PI) / 180);
-  const sweep = interpolate(k, [0.9, 1.9], [-40, 140], CL);
+  const sweep = interpolate(k % 2.2, [0.6, 1.6], [-40, 140], CL);
   const stamp = interpolate(k, [4.3, 4.55], [0, 1], { ...CL, easing: BOUNCE });
-  const face = p(k, 3.4, 3.8, BOUNCE);
-  const sparks = Array.from({ length: 34 }, (_, i) => {
+    const sparks = Array.from({ length: 34 }, (_, i) => {
     const a = i * 137.5, rr = 380 + (i * 53) % 420;
     const tw = 0.5 + 0.5 * Math.sin(t * 6 + i);
     return { x: 540 + Math.cos(a) * rr * (0.6 + 0.4 * inK), y: 900 + Math.sin(a) * rr * 1.25, s: 4 + (i % 4) * 3, o: tw * inK };
@@ -72,23 +71,14 @@ const GoldAnim: React.FC<{ t: number }> = ({ t }) => {
       <AbsoluteFill style={{ background: "radial-gradient(circle at 50% 46%, #3a2a05 0%, #140d02 45%, #000 80%)" }} />
       <AbsoluteFill style={{ background: `conic-gradient(from ${t * 25}deg at 50% 46%, rgba(255,215,90,.0), rgba(255,215,90,.16), rgba(255,215,90,0) 12%, rgba(255,215,90,.12) 25%, rgba(255,215,90,0) 37%, rgba(255,215,90,.14) 50%, rgba(255,215,90,0) 62%, rgba(255,215,90,.12) 75%, rgba(255,215,90,0) 87%)`, opacity: inK }} />
       {sparks.map((s, i) => <div key={i} style={{ position: "absolute", left: s.x, top: s.y, width: s.s, height: s.s, borderRadius: "50%", background: "#FFE9A3", boxShadow: "0 0 12px #FFD45A", opacity: s.o }} />)}
-      {/* the gold "copy" */}
-      <div style={{ position: "absolute", left: 540 - 300, top: 880 - 400, width: 600, height: 800, transform: `scale(${0.6 + 0.4 * inK}) skewY(${-Math.sin((spin * Math.PI) / 180) * 6}deg) scaleX(${Math.max(0.05, Math.abs(cx))})`, borderRadius: 34, background: "linear-gradient(135deg, #FFF1B8 0%, #E9B949 22%, #A9781A 48%, #F6D06A 70%, #8A5E10 100%)", boxShadow: "0 0 90px rgba(255,200,70,.55), 0 40px 80px rgba(0,0,0,.7), inset 0 0 0 10px rgba(255,240,190,.35)", overflow: "hidden" }}>
-        <div style={{ position: "absolute", inset: 0, background: `linear-gradient(115deg, rgba(255,255,255,0) ${sweep - 15}%, rgba(255,255,255,.85) ${sweep}%, rgba(255,255,255,0) ${sweep + 15}%)` }} />
-        <div style={{ position: "absolute", top: 70, left: 0, right: 0, textAlign: "center", color: "#3B2604", ...T(120, { letterSpacing: -2, textShadow: "0 2px 0 rgba(255,240,190,.6)" }) }}>GTA VI</div>
-        {/* "my face emblazoned on it" — engraved medallion with a cheeky silhouette */}
-        <div style={{ position: "absolute", left: 300 - 150, top: 270, width: 300, height: 300, borderRadius: "50%", background: "radial-gradient(circle at 40% 35%, #FFF3C4, #C8962C 60%, #7A5210)", boxShadow: "inset 0 0 0 8px rgba(80,50,5,.35), 0 10px 30px rgba(0,0,0,.35)", transform: `scale(${0.3 + 0.7 * face})`, opacity: face, display: "flex", alignItems: "center", justifyContent: "center" }}>
-          <svg width="200" height="200" viewBox="0 0 100 100">
-            <g fill="#5A3B08" opacity=".85">
-              <circle cx="50" cy="40" r="20" />
-              <rect x="22" y="63" width="56" height="30" rx="14" />
-            </g>
-            <g fill="none" stroke="#FFF1B8" strokeWidth="3">
-              <circle cx="42" cy="40" r="6" /><circle cx="58" cy="40" r="6" /><path d="M48 40 h4" />
-            </g>
-          </svg>
+      {/* the owner's gold "Lester Edition" disc: flips in, spins, light sweep */}
+      <div style={{ position: "absolute", left: 540 - 400, top: 860 - 400, width: 800, height: 800, transform: `scale(${0.55 + 0.45 * inK}) skewY(${-Math.sin((spin * Math.PI) / 180) * 6}deg) scaleX(${Math.max(0.05, Math.abs(cx))})` }}>
+        <div style={{ position: "absolute", inset: -30, borderRadius: "50%", background: "radial-gradient(circle, rgba(255,210,90,.55) 0%, rgba(255,210,90,0) 70%)", filter: "blur(10px)" }} />
+        <div style={{ position: "absolute", inset: 0, borderRadius: "50%", overflow: "hidden", boxShadow: "0 0 80px rgba(255,200,70,.6), 0 40px 80px rgba(0,0,0,.7)", transform: `rotate(${interpolate(k, [0, D], [-25, 8], CL)}deg)` }}>
+          <Img src={staticFile("shadow7/lester_disc.jpg")} style={{ position: "absolute", left: "-2.5%", top: "-2.5%", width: "105%", height: "105%", objectFit: "cover" }} />
+          <div style={{ position: "absolute", inset: 0, background: `linear-gradient(115deg, rgba(255,255,255,0) ${sweep - 12}%, rgba(255,255,255,.7) ${sweep}%, rgba(255,255,255,0) ${sweep + 12}%)` }} />
+          <div style={{ position: "absolute", inset: 0, borderRadius: "50%", background: `conic-gradient(from ${t * 160}deg, rgba(255,255,255,0), rgba(255,255,255,.18), rgba(255,255,255,0) 20%, rgba(255,255,255,0) 50%, rgba(255,255,255,.14) 60%, rgba(255,255,255,0) 70%)`, mixBlendMode: "screen" }} />
         </div>
-        <div style={{ position: "absolute", bottom: 70, left: 0, right: 0, textAlign: "center", color: "#3B2604", ...T(40, { letterSpacing: 8 }) }}>SOLID GOLD COPY</div>
       </div>
       {/* LESTER EDITION stamp */}
       <div style={{ position: "absolute", left: 0, right: 0, top: 1440, display: "flex", justifyContent: "center", opacity: Math.min(1, stamp * 2) }}>
@@ -178,7 +168,7 @@ export const LesterGold: React.FC = () => {
   const f = (s: number) => Math.round(s * fps);
   const blurK = p(t, OUTRO_AT - 0.3, OUTRO_AT + 0.3, IO);
   const SFX = [
-    { at: GOLD_A, s: "whoosh", v: 0.08 }, { at: GOLD_A + 4.3, s: "impact", v: 0.09 }, { at: GOLD_A + 3.4, s: "ding", v: 0.08 },
+    { at: GOLD_A, s: "whoosh", v: 0.08 }, { at: GOLD_A + 4.3, s: "impact", v: 0.09 }, { at: GOLD_A + 1.3, s: "ding", v: 0.08 },
     { at: OUTRO_AT, s: "whoosh", v: 0.08 }, { at: OUTRO_AT + 1.4 - 0.05, s: "tick", v: 0.14 }, { at: OUTRO_AT + 1.55, s: "bell", v: 0.1 },
   ];
   return (

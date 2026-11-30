@@ -18,6 +18,7 @@ import { ShadowOnline, ONLINE_DURATION } from "./promo/ShadowOnline";
 import { NikoDoc, DOC_DURATION } from "./promo/NikoDoc";
 import { NikoThumb } from "./promo/NikoThumb";
 import { GtaMapDoc, MAP_DURATION } from "./promo/GtaMapDoc";
+import { GtaMapDoc2, MAP2_DURATION } from "./promo/GtaMapDoc2";
 
 export const Root: React.FC = () => {
   return (
@@ -92,6 +93,7 @@ export const Root: React.FC = () => {
       <Composition id="NikoDoc" component={NikoDoc} width={1920} height={1080} fps={30} durationInFrames={Math.round(DOC_DURATION * 30)} />
       <Composition id="NikoThumb" component={NikoThumb} width={1280} height={720} fps={30} durationInFrames={1} defaultProps={{ v: 1 }} />
       <Composition id="GtaMapDoc" component={GtaMapDoc} width={1920} height={1080} fps={30} durationInFrames={Math.round(MAP_DURATION * 30)} />
+      <Composition id="GtaMapDoc2" component={GtaMapDoc2} width={1920} height={1080} fps={30} durationInFrames={Math.round(MAP2_DURATION * 30)} />
       <Composition id="ShadowClip" component={ShadowClip} width={1080} height={1920} fps={30} durationInFrames={Math.round(SHADOW_DURATION * 30)} />
       <Composition id="BazaarCategories" component={BazaarCategories} width={1080} height={1920} fps={CATS_FPS} durationInFrames={CATS_DURATION * CATS_FPS} />
       <Composition id="BazaarGifts2" component={BazaarGifts2} width={1080} height={1920} fps={GIFTS2_FPS} durationInFrames={GIFTS2_DURATION * GIFTS2_FPS} />

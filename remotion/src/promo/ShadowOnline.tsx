@@ -12,7 +12,7 @@ import { AbsoluteFill, Audio, Easing, Img, OffthreadVideo, Sequence, interpolate
 
 type OnShot = { at: number; file: "trailer" | "stream"; src: number; fx: number[] };
 const SHOTS: OnShot[] = [
-  { at: 0, file: "trailer", src: 62.9, fx: [0.36, 0.37, 0.39, 0.41, 0.43, 0.45, 0.47, 0.48] },
+  { at: 0, file: "trailer", src: 66.0, fx: [0.72] },
   { at: 2.5, file: "trailer", src: 6.0, fx: [0.5] },
   { at: 7.1, file: "stream", src: 9.0, fx: [0.51, 0.52] },
   { at: 8.5, file: "trailer", src: 15.5, fx: [0.75] },

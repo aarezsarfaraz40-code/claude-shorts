@@ -13,7 +13,7 @@ const serveUrl = await bundle({ entryPoint: path.resolve(__dirname, "src/index.t
 const browser = await openBrowser("chrome", { browserExecutable });
 try {
   const composition = await selectComposition({ serveUrl, id: a.comp, inputProps: {}, puppeteerInstance: browser, browserExecutable });
-  await renderMedia({ composition, serveUrl, codec: "h264", crf: 18, outputLocation: path.resolve(a.out), inputProps: {}, puppeteerInstance: browser, browserExecutable, frameRange: a.frames ? a.frames.split("-").map(Number) : undefined });
+  await renderMedia({ composition, serveUrl, codec: a.codec || "h264", ...(a.codec && a.codec !== "h264" ? {} : { crf: 18 }), outputLocation: path.resolve(a.out), inputProps: {}, puppeteerInstance: browser, browserExecutable, frameRange: a.frames ? a.frames.split("-").map(Number) : undefined });
   console.log(JSON.stringify({ action: "render", comp: a.comp, out: a.out, seconds: ((Date.now() - t0) / 1000).toFixed(1) }));
 } finally {
   await browser.close({ silent: true });

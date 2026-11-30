@@ -585,11 +585,26 @@ export const NikoDoc: React.FC = () => {
   const t = frame / fps;
   const f = (s: number) => Math.round(s * fps);
   const dark = t >= PIECES[8].at && t < end(10); // GTA 6 chapter uses dark footage
+  // soft SFX on every reveal (owner: keep them quiet)
+  const pops = [A.hookPair, A.hookPair + 0.9, A.hookTitle, A.hunt, A.letters, A.letters + 0.3, A.mansions, A.cars, A.women, A.mansionQ, A.empire, A.classic,
+    A.under, A.loan, A.faustin, A.dimitri, A.convince, A.friends, A.jacob, A.brucie, A.packie, A.kate, A.choose, A.pegorino, A.lastdeal + 0.4, A.dealBetray, A.wedding1,
+    A.dimitriEnd2, A.payback, A.eitherWay, A.eitherWay + 0.3, A.darkest, A.gta5, A.eggs, A.whereNiko, A.bowl - 0.2, A.loyal, A.loyal + 0.6, A.giorgio, A.rocco, A.th1, A.th2, A.th3];
   const SFX: [number, string, number][] = [
-    ...CHAPTERS.map((c) => [c.at, "whoosh", 0.1] as [number, string, number]),
-    [A.betrayed, "impact", 0.1], [A.betrays + 0.6, "impact", 0.1], [A.romanDies, "impact", 0.08], [A.kateDies + 1.2, "impact", 0.08],
-    [A.peace, "impact", 0.08], [A.remember, "impact", 0.08], [A.subscribe + 1.15, "tick", 0.14], [A.subscribe + 1.35, "bell", 0.1],
+    ...CHAPTERS.map((c) => [c.at, "whoosh", 0.12] as [number, string, number]),
+    ...CHAPTERS.map((c) => [c.at + 0.45, "impact", 0.05] as [number, string, number]),
+    ...pops.map((x) => [x, "pop", 0.07] as [number, string, number]),
+    [A.y2008, "impact", 0.07], [A.ambush, "glitch", 0.06], [A.three, "ding", 0.06], [A.betrayed, "impact", 0.1], [A.dream, "ding", 0.07], [A.ship, "whoosh", 0.08],
+    [A.apartment, "impact", 0.06], [A.depot, "impact", 0.06], [A.debts, "ding", 0.06], [A.wrong, "riser", 0.05], [A.betrays + 0.6, "impact", 0.1], [A.burn, "boom", 0.06],
+    [A.heist, "ding", 0.07], [A.darko, "whoosh", 0.08], [A.peace, "impact", 0.08], [A.dealOr, "whoosh", 0.09], [A.romanDies, "impact", 0.09], [A.dimitriEnd1 + 0.6, "glitch", 0.05],
+    [A.revPath, "whoosh", 0.08], [A.dimitriEnd2 + 0.4, "glitch", 0.05], [A.kateDies + 1.2, "impact", 0.09], [A.pegEnd + 0.4, "glitch", 0.05],
+    ...[A.f1, A.f2, A.f3, A.f4, A.f5].map((x) => [x, "whoosh", 0.08] as [number, string, number]), [A.f5 + 4.5, "ding", 0.06],
+    [A.billion, "ding", 0.07], [A.noShout, "impact", 0.07], [A.noMercy, "impact", 0.07], [A.pure, "impact", 0.09], [A.remember, "impact", 0.08],
+    [A.subscribe - 0.4, "whoosh", 0.08], [A.subscribe + 1.15, "tick", 0.14], [A.subscribe + 1.35, "bell", 0.1],
   ];
+  // background bed: very low under the voice, a little up on chapter cards, ducked under the game-audio bite
+  const cardUp = Math.max(0, ...CHAPTERS.map((c) => vis(t, c.at, c.at + 2.6, 0.4)));
+  const biteDuck = vis(t, A.bite, A.bite + 5.0, 0.2);
+  const musicVol = (0.055 + 0.1 * cardUp) * (1 - 0.6 * biteDuck) * (1 - p(t, DOC_DURATION - 3, DOC_DURATION));
   return (
     <AbsoluteFill style={{ background: C.bg }}>
       <style dangerouslySetInnerHTML={{ __html: fontCSS }} />
@@ -627,6 +642,7 @@ export const NikoDoc: React.FC = () => {
             volume={(fr) => (pc.kind === "bite" ? 1.15 : 1) * interpolate(fr / fps, [0, 0.03, pc.to - pc.from - 0.05, pc.to - pc.from], [0, 1, 1, 0], CL)} />
         </Sequence>
       ))}
+      <Audio src={img("bed.mp3")} volume={() => musicVol} />
       {SFX.map(([at, s, v], i) => <Sequence key={`s${i}`} from={Math.max(0, f(at))}><Audio src={staticFile(`bazaar/sfx_${s}.wav`)} volume={v} /></Sequence>)}
     </AbsoluteFill>
   );

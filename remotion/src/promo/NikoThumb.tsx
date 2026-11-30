@@ -94,13 +94,17 @@ const ThumbPro: React.FC = () => {
       {/* light seam */}
       <div style={{ position: "absolute", left: 636, top: -60, width: 6, height: 860, background: "#fff", boxShadow: "0 0 26px 8px rgba(255,255,255,.65), 0 0 70px 24px rgba(181,108,255,.55)", transform: "rotate(9deg)" }} />
       {/* characters: thin white rim + coloured glow */}
-      <Img src={staticFile("nikodoc/cut_niko4.png")} style={{ position: "absolute", height: 1000, left: -600, top: -70, filter: "drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(0 0 28px rgba(70,130,255,.85)) contrast(1.12) saturate(1.15)" }} />
+      <Img src={staticFile("nikodoc/cut_niko4.png")} style={{ position: "absolute", height: 980, left: -800, top: -20, filter: "drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(0 0 28px rgba(70,130,255,.85)) contrast(1.12) saturate(1.15)" }} />
       <Img src={staticFile("nikodoc/cut_niko6.png")} style={{ position: "absolute", height: 820, right: -170, top: -30, filter: "drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(0 0 28px rgba(255,130,60,.85)) contrast(1.18) saturate(1.2) brightness(1.18)" }} />
       {/* vignette */}
       <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,.55) 100%)" }} />
       {/* small clean year tags */}
       <div style={{ position: "absolute", left: 32, top: 30, padding: "4px 16px 6px", borderRadius: 10, background: "rgba(255,255,255,.95)", fontFamily: FONT, fontWeight: 900, fontSize: 34, color: "#16307a", letterSpacing: 1 }}>GTA IV · 2008</div>
       <div style={{ position: "absolute", right: 32, top: 30, padding: "4px 16px 6px", borderRadius: 10, background: "#FFD400", fontFamily: FONT, fontWeight: 900, fontSize: 34, color: "#111", letterSpacing: 1 }}>GTA VI · 2026</div>
+      {/* channel logo above the question */}
+      <div style={{ position: "absolute", left: 640 - 85, top: 118, width: 170, height: 170, borderRadius: 30, overflow: "hidden", border: "4px solid #fff", boxShadow: "0 0 0 5px #8B2CF5, 0 0 40px rgba(181,108,255,.9), 0 14px 30px rgba(0,0,0,.7)" }}>
+        <Img src={staticFile("shadow2/logo.jpg")} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+      </div>
       {/* Roman & Kate — who died? */}
       {ring("roman", 470)}
       {ring("kate", 660)}

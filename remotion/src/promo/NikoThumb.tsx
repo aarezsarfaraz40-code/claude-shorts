@@ -5,7 +5,7 @@ const FONT = "'MontserratV', 'Montserrat', sans-serif";
 const fontCSS = `@font-face { font-family: 'MontserratV'; src: url('${staticFile("fonts/Montserrat-Variable.ttf")}') format('truetype'); font-weight: 100 900; font-display: block; }`;
 const stroke = (c: string, w: number) => Array.from({ length: 16 }, (_, i) => { const a = (i / 16) * Math.PI * 2; return `${(Math.cos(a) * w).toFixed(1)}px ${(Math.sin(a) * w).toFixed(1)}px 0 ${c}`; }).join(",");
 const outline = (c: string) => `drop-shadow(0 0 0 ${c}) drop-shadow(4px 0 0 ${c}) drop-shadow(-4px 0 0 ${c}) drop-shadow(0 4px 0 ${c}) drop-shadow(0 -4px 0 ${c})`;
-export const NikoThumb: React.FC<{ v?: number }> = ({ v = 1 }) => v >= 3 ? <ThumbV3 v={v} /> : (
+export const NikoThumb: React.FC<{ v?: number }> = ({ v = 1 }) => v === 5 ? <ThumbPro /> : v >= 3 ? <ThumbV3 v={v} /> : (
   <AbsoluteFill style={{ background: "#0B0612", overflow: "hidden" }}>
     <style dangerouslySetInnerHTML={{ __html: fontCSS }} />
     {/* left: GTA 4 Niko artwork */}
@@ -68,3 +68,47 @@ const ThumbV3: React.FC<{ v: number }> = ({ v }) => (
     )}
   </AbsoluteFill>
 );
+
+/** v5: cleaner, "pro" version of WHAT HAPPENED? */
+const ThumbPro: React.FC = () => {
+  const ring = (n: string, x: number) => (
+    <div style={{ position: "absolute", left: x, top: 330, width: 150, height: 150 }}>
+      <div style={{ position: "absolute", inset: -7, borderRadius: "50%", background: "linear-gradient(135deg,#FF3B4E,#9B0F1E)", boxShadow: "0 12px 30px rgba(0,0,0,.65), 0 0 30px rgba(255,40,60,.55)" }} />
+      <div style={{ position: "absolute", inset: 0, borderRadius: "50%", overflow: "hidden", border: "4px solid #fff" }}>
+        <Img src={staticFile(`nikodoc/${n}.jpg`)} style={{ width: "100%", height: "100%", objectFit: "cover", filter: "grayscale(.85) contrast(1.15) brightness(.95)" }} />
+      </div>
+    </div>
+  );
+  return (
+    <AbsoluteFill style={{ background: "#05060c", overflow: "hidden" }}>
+      <style dangerouslySetInnerHTML={{ __html: fontCSS }} />
+      {/* cold left / warm right, darker and cleaner */}
+      <div style={{ position: "absolute", inset: 0, clipPath: "polygon(0 0, 56% 0, 44% 100%, 0 100%)" }}>
+        <Img src={staticFile("nikodoc/bg_lc.jpg")} style={{ position: "absolute", width: "100%", height: "100%", objectFit: "cover", filter: "blur(8px) grayscale(.6) brightness(.55)" }} />
+        <div style={{ position: "absolute", inset: 0, background: "radial-gradient(circle at 25% 35%, rgba(60,120,255,.55), rgba(8,14,40,.92) 70%)" }} />
+      </div>
+      <div style={{ position: "absolute", inset: 0, clipPath: "polygon(56% 0, 100% 0, 100% 100%, 44% 100%)" }}>
+        <Img src={staticFile("nikodoc/bg_vc.jpg")} style={{ position: "absolute", width: "100%", height: "100%", objectFit: "cover", filter: "blur(8px) saturate(1.3) brightness(.7)" }} />
+        <div style={{ position: "absolute", inset: 0, background: "radial-gradient(circle at 78% 30%, rgba(255,150,60,.55), rgba(40,8,20,.9) 72%)" }} />
+      </div>
+      {/* light seam */}
+      <div style={{ position: "absolute", left: 636, top: -60, width: 6, height: 860, background: "#fff", boxShadow: "0 0 26px 8px rgba(255,255,255,.65), 0 0 70px 24px rgba(181,108,255,.55)", transform: "rotate(9deg)" }} />
+      {/* characters: thin white rim + coloured glow */}
+      <Img src={staticFile("nikodoc/cut_niko4.png")} style={{ position: "absolute", height: 1000, left: -600, top: -70, filter: "drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(0 0 28px rgba(70,130,255,.85)) contrast(1.12) saturate(1.15)" }} />
+      <Img src={staticFile("nikodoc/cut_niko6.png")} style={{ position: "absolute", height: 820, right: -170, top: -30, filter: "drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(0 0 28px rgba(255,130,60,.85)) contrast(1.18) saturate(1.2) brightness(1.18)" }} />
+      {/* vignette */}
+      <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,.55) 100%)" }} />
+      {/* small clean year tags */}
+      <div style={{ position: "absolute", left: 32, top: 30, padding: "4px 16px 6px", borderRadius: 10, background: "rgba(255,255,255,.95)", fontFamily: FONT, fontWeight: 900, fontSize: 34, color: "#16307a", letterSpacing: 1 }}>GTA IV · 2008</div>
+      <div style={{ position: "absolute", right: 32, top: 30, padding: "4px 16px 6px", borderRadius: 10, background: "#FFD400", fontFamily: FONT, fontWeight: 900, fontSize: 34, color: "#111", letterSpacing: 1 }}>GTA VI · 2026</div>
+      {/* Roman & Kate — who died? */}
+      {ring("roman", 470)}
+      {ring("kate", 660)}
+      <div style={{ position: "absolute", left: 600, top: 350, width: 80, height: 80, borderRadius: "50%", background: "#fff", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: FONT, fontWeight: 900, fontSize: 64, color: "#E5243B", boxShadow: "0 8px 20px rgba(0,0,0,.6)", zIndex: 2, transform: "translateY(28px)" }}>?</div>
+      {/* headline */}
+      <div style={{ position: "absolute", left: 0, right: 0, bottom: 26, textAlign: "center", fontFamily: FONT, fontWeight: 900, fontSize: 122, lineHeight: 1, letterSpacing: -2, color: "#fff", textShadow: `${stroke("#0a0a0a", 7)}, 0 10px 0 rgba(0,0,0,.55), 0 18px 40px rgba(0,0,0,.7)`, whiteSpace: "nowrap" }}>
+        WHAT <span style={{ color: "#FFD400" }}>HAPPENED?</span>
+      </div>
+    </AbsoluteFill>
+  );
+};

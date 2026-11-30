@@ -51,8 +51,10 @@ const Bg: React.FC<{ from: number; blur?: number; dim?: number; tint?: string; r
   const { fps } = useVideoConfig();
   return (
     <AbsoluteFill style={{ overflow: "hidden" }}>
-      <OffthreadVideo src={staticFile(file)} startFrom={Math.round(from * fps)} playbackRate={rate} muted style={{ width: "100%", height: "100%", objectFit: "cover", transform: `scale(${1.08 + 0.04 * Math.min(1, frame / fps / 8)})`, filter: `blur(${blur}px) brightness(${1 - dim}) saturate(1.1)` }} />
-      {tint && <AbsoluteFill style={{ background: tint }} />}
+      <OffthreadVideo src={staticFile(file)} startFrom={Math.round(from * fps)} playbackRate={rate} muted style={{ width: "100%", height: "100%", objectFit: "cover", transform: `scale(${1.08 + 0.04 * Math.min(1, frame / fps / 8)})`, filter: `blur(${blur}px) brightness(${(1 - dim) * 1.04}) saturate(1.35) contrast(1.14) sepia(.08)` }} />
+      {tint && <AbsoluteFill style={{ background: tint, mixBlendMode: "soft-light" }} />}
+      {tint && <AbsoluteFill style={{ background: tint, opacity: 0.45 }} />}
+      <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,.45) 100%)" }} />
     </AbsoluteFill>
   );
 };
@@ -354,16 +356,32 @@ const Ch6: React.FC<{ t: number }> = ({ t }) => {
   if (!inRange(t, 6)) return null;
   const s = PIECES[6].at, e = end(6);
   const T6 = "linear-gradient(135deg, rgba(234,88,12,.5), rgba(60,20,5,.5))";
-  const cutCard = (emo: string, name: string, at: number, x: number, y: number, size = 300) => {
-    const cut = p(t, at + 0.35, at + 0.6);
+  const GRAD: Record<string, string> = {
+    Chainsaw: "linear-gradient(145deg,#FF8A00,#E52E71)", Katana: "linear-gradient(145deg,#6A11CB,#2575FC)",
+    Tennis: "linear-gradient(145deg,#C6FF3D,#16A34A)", Volleyball: "linear-gradient(145deg,#FFD200,#F7971E)",
+    Darts: "linear-gradient(145deg,#FF416C,#FF4B2B)", Golf: "linear-gradient(145deg,#43E97B,#38F9D7)", "Theme park": "linear-gradient(145deg,#F857A6,#FF5858)",
+  };
+  const cutCard = (emo: React.ReactNode, name: string, at: number, x: number, y: number, size = 300) => {
+    const k = pop(t, at);
+    const stamp = interpolate(t, [at + 0.45, at + 0.65], [0, 1], { ...CL, easing: Easing.bezier(0.5, 0, 0.75, 0) });
+    const wob = Math.sin((t - at) * 5) * 4 * Math.exp(-Math.max(0, t - at) * 1.2);
     return (
-      <div key={name} style={{ position: "absolute", left: x, top: y, width: size, height: size * 1.15, borderRadius: 30, background: "rgba(255,255,255,.95)", boxShadow: "0 30px 60px rgba(0,0,0,.45)", transform: `translateY(${(1 - pop(t, at)) * 100}px)`, opacity: p(t, at, at + 0.25), display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", filter: `grayscale(${cut * 0.7})` }}>
-        <div style={{ fontSize: size * 0.42 }}>{emo}</div>
-        <div style={T(size * 0.14, { color: C.ink })}>{name}</div>
-        <svg style={{ position: "absolute", inset: 0 }} viewBox="0 0 300 345"><path d={`M40 40 L${40 + 220 * cut} ${40 + 265 * cut}`} stroke={C.red} strokeWidth="16" strokeLinecap="round" /><path d={`M260 40 L${260 - 220 * cut} ${40 + 265 * cut}`} stroke={C.red} strokeWidth="16" strokeLinecap="round" /></svg>
+      <div key={name} style={{ position: "absolute", left: x, top: y, width: size, height: size * 1.15, transform: `translateY(${(1 - k) * 120}px) rotate(${wob}deg) scale(${0.7 + 0.3 * k})`, opacity: Math.min(1, k * 1.5) }}>
+        <div style={{ position: "absolute", inset: 0, borderRadius: 36, background: GRAD[name] || "linear-gradient(145deg,#8B2CF5,#B56CFF)", boxShadow: "0 30px 60px rgba(0,0,0,.45), inset 0 0 0 6px rgba(255,255,255,.35)" }} />
+        <div style={{ position: "absolute", left: 0, right: 0, top: size * 0.12, textAlign: "center", fontSize: size * 0.46, filter: "drop-shadow(0 12px 18px rgba(0,0,0,.35))", transform: `translateY(${Math.sin(t * 3 + x) * 6}px)` }}>{emo}</div>
+        <div style={{ position: "absolute", left: 0, right: 0, bottom: size * 0.12, textAlign: "center", ...T(size * 0.13, { textShadow: "0 3px 0 rgba(0,0,0,.25)" }) }}>{name}</div>
+        <div style={{ position: "absolute", left: "78%", top: "14%", transform: `translate(-50%,-50%) rotate(14deg) scale(${2 - stamp})`, opacity: stamp, padding: "4px 22px 8px", borderRadius: 12, background: C.red, border: "4px solid #fff", boxShadow: "0 10px 24px rgba(0,0,0,.4)", ...T(size * 0.16, { letterSpacing: 3 }) }}>CUT</div>
       </div>
     );
   };
+  const chainsawIcon = (
+    <svg width="1em" height="1em" viewBox="0 0 100 100" style={{ display: "inline-block" }}>
+      <rect x="8" y="38" width="38" height="30" rx="8" fill="#FFB000" stroke="#222" strokeWidth="4" />
+      <rect x="16" y="28" width="20" height="12" rx="4" fill="#333" />
+      <path d="M46 44 H90 a8 8 0 0 1 0 16 H46 Z" fill="#C9D3DD" stroke="#222" strokeWidth="4" />
+      {Array.from({ length: 7 }, (_, i) => <path key={i} d={`M${50 + i * 6} 44 l3 -6 l3 6 M${50 + i * 6} 60 l3 6 l3 -6`} stroke="#222" strokeWidth="2.5" fill="none" />)}
+    </svg>
+  );
   return (
     <AbsoluteFill>
       <Clips end={e + 0.3} clips={[[s, FOOT, 900, 6, 0.4, T6], [A.weapons, TRAILER, 118, 12, 0.45, T6], [A.acts, TRAILER, 38.5, 12, 0.4, T6], [A.park, FOOT, 1090, 12, 0.45, T6]]} />
@@ -385,7 +403,7 @@ const Ch6: React.FC<{ t: number }> = ({ t }) => {
       <Shot t={t} at={A.baggage - 0.3} until={A.weapons} src="c_lucia.jpg" w={1250} y={430} rot={-1} />
       {t > A.weapons && t < A.acts && (
         <AbsoluteFill>
-          {cutCard("⚙️", "Chainsaw", A.chainsaw, 360, 220)}
+          {cutCard(chainsawIcon, "Chainsaw", A.chainsaw, 360, 220)}
           {cutCard("🗡️", "Katana", A.chainsaw + 0.5, 760, 220)}
           <Shot t={t} at={A.toomuch} until={A.acts} src="c_chainsaw.jpg" w={760} x={1460} y={430} rot={2} />
         </AbsoluteFill>
@@ -398,7 +416,7 @@ const Ch6: React.FC<{ t: number }> = ({ t }) => {
       )}
       {t > A.park && (
         <AbsoluteFill style={{ opacity: vis(t, A.park, e + 0.3) }}>
-          {cutCard("🎢", "Theme park", A.park, 230, 250, 340)}
+          {cutCard("🎡", "Theme park", A.park, 230, 250, 340)}
           <Shot t={t} at={A.park + 0.6} until={e + 0.3} src="c_park.jpg" w={1050} x={1180} y={440} rot={1.5} />
         </AbsoluteFill>
       )}

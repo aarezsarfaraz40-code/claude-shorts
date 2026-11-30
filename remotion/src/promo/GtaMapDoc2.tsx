@@ -519,6 +519,10 @@ const Outro: React.FC<{ t: number }> = ({ t }) => {
   );
 };
 
+// every spoken "Rockstar" gets the yellow 3D logo (small, top-right) unless the big logo is already on screen
+const RS_TIMES = WORDS.filter((w) => /^Rockstar/i.test(w[0])).map((w) => w[1])
+  .filter((x) => [A.rock1, A.donkin, A.answer].every((b) => Math.abs(x - b) > 2.2) && x < A.outro);
+
 // ================= MAIN =================
 export const GtaMapDoc2: React.FC = () => {
   const frame = useCurrentFrame();
@@ -536,7 +540,7 @@ export const GtaMapDoc2: React.FC = () => {
     ...pops.map((x) => [x, "pop", 0.07] as [number, string, number]),
     ...cards.map((x) => [x, "whoosh", 0.08] as [number, string, number]),
     ...[A.tennis, A.volley, A.darts, A.golf, A.chainsaw, A.chainsaw + 0.5, A.park].map((x) => [x + 0.35, "glitch", 0.05] as [number, string, number]),
-    [A.rock1 - 0.3, "whoosh", 0.08], [A.spoil - 0.1, "impact", 0.1], [A.donkin, "whoosh", 0.08], [A.answer - 0.3, "whoosh", 0.08], [A.cant, "impact", 0.1],
+    [A.rock1 - 0.3, "whoosh", 0.08], ...RS_TIMES.map((x) => [x - 0.15, "whoosh", 0.06] as [number, string, number]), [A.spoil - 0.1, "impact", 0.1], [A.donkin, "whoosh", 0.08], [A.answer - 0.3, "whoosh", 0.08], [A.cant, "impact", 0.1],
     [A.apart, "impact", 0.09], [A.secret, "impact", 0.09], [A.family - 0.2, "ding", 0.07], [A.profile, "riser", 0.05], [A.lose, "tick", 0.1], [A.meta - 0.3, "ding", 0.08],
     [A.subscribe - 0.4, "whoosh", 0.08], [A.subscribe + 1.2, "tick", 0.14], [A.subscribe + 1.4, "bell", 0.1],
   ];
@@ -555,6 +559,7 @@ export const GtaMapDoc2: React.FC = () => {
       <Ch7 t={t} />
       <Ch8 t={t} />
       <Outro t={t} />
+      {RS_TIMES.map((x, i) => <Rockstar key={`rs${i}`} t={t} a={x - 0.15} b={x + 1.9} x={1730} y={250} size={170} />)}
       <Captions t={t} />
       <ChapterCard t={t} />
       <div style={{ position: "absolute", right: 40, top: 34, padding: "8px 18px", borderRadius: 14, background: "rgba(0,0,0,.45)", ...T(24, { color: "#fff", letterSpacing: 2 }), opacity: t > A.subscribe - 0.5 ? 0 : 0.85 }}>SHADOW GTA PLAYS</div>

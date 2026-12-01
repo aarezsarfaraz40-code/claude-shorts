@@ -20,6 +20,7 @@ import { NikoThumb } from "./promo/NikoThumb";
 import { GtaMapDoc, MAP_DURATION } from "./promo/GtaMapDoc";
 import { GtaMapDoc2, MAP2_DURATION } from "./promo/GtaMapDoc2";
 import { MapShort, shortDuration } from "./promo/MapShorts";
+import { MapThumb } from "./promo/MapThumb";
 
 export const Root: React.FC = () => {
   return (
@@ -95,6 +96,7 @@ export const Root: React.FC = () => {
       <Composition id="NikoThumb" component={NikoThumb} width={1280} height={720} fps={30} durationInFrames={1} defaultProps={{ v: 1 }} />
       <Composition id="GtaMapDoc" component={GtaMapDoc} width={1920} height={1080} fps={30} durationInFrames={Math.round(MAP_DURATION * 30)} />
       <Composition id="GtaMapDoc2" component={GtaMapDoc2} width={1920} height={1080} fps={30} durationInFrames={Math.round(MAP2_DURATION * 30)} />
+      <Composition id="MapThumb" component={MapThumb} width={1280} height={720} fps={30} durationInFrames={1} defaultProps={{ v: 1 }} />
       {(["casino", "son", "cut", "map"] as const).map((id) => <Composition key={id} id={`MapShort-${id}`} component={MapShort} width={1080} height={1920} fps={30} durationInFrames={Math.round(shortDuration(id) * 30)} defaultProps={{ id }} />)}
       <Composition id="ShadowClip" component={ShadowClip} width={1080} height={1920} fps={30} durationInFrames={Math.round(SHADOW_DURATION * 30)} />
       <Composition id="BazaarCategories" component={BazaarCategories} width={1080} height={1920} fps={CATS_FPS} durationInFrames={CATS_DURATION * CATS_FPS} />

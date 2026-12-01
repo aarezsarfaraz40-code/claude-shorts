@@ -13,6 +13,6 @@ const serveUrl = await bundle({ entryPoint: path.resolve(__dirname, "src/index.t
 const browser = await openBrowser("chrome", { browserExecutable });
 try {
   const composition = await selectComposition({ serveUrl, id: a.comp, inputProps: props, puppeteerInstance: browser, browserExecutable });
-  await renderStill({ composition, serveUrl, frame: 0, output: path.resolve(a.out), imageFormat: "jpeg", jpegQuality: 95, inputProps: props, puppeteerInstance: browser, browserExecutable });
+  await renderStill({ composition, serveUrl, frame: 0, output: path.resolve(a.out), imageFormat: "jpeg", jpegQuality: 95, scale: a.scale ? Number(a.scale) : 1, inputProps: props, puppeteerInstance: browser, browserExecutable });
   console.log("thumb ok", a.out);
 } finally { await browser.close({ silent: true }); }

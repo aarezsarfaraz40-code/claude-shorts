@@ -307,7 +307,7 @@ export const MoneyScene: React.FC<SP & { a: typeof A }> = ({ t, v, a }) => {
       </div>
       {/* checklist */}
       <div style={{ position: "absolute", left: v ? 560 : 1200, top: v ? 640 : 140, display: "flex", flexDirection: "column", gap: 22 }}>
-        {checks.map(([txt, key]) => t > A[key] - 0.05 && (
+        {checks.map(([txt, key]) => t > a[key] - 0.05 && (
           <div key={txt} style={{ display: "flex", alignItems: "center", gap: 14, transform: `translateX(${(1 - p(t, a[key], a[key] + 0.35)) * 80}px)`, opacity: p(t, a[key], a[key] + 0.25) }}>
             <span style={{ width: 54, height: 54, borderRadius: 14, background: C.green, display: "flex", alignItems: "center", justifyContent: "center", ...T(36) }}>✓</span>
             <span style={T(v ? 32 : 40, { textShadow: STROKE })}>{txt}</span>

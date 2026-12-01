@@ -116,3 +116,9 @@ owner with the video:
 ## Thumbnails (owner)
 - Owner designs thumbnails himself with an AI image tool. For EVERY video, deliver a ready-to-paste thumbnail PROMPT (English), not a rendered thumbnail.
 - Prompt should cover: 16:9 1920x1080, main character + exaggerated expression, background/location, props/effects, big text (exact words), colours (purple brand glow), logos placement (Rockstar top-left, Shadow GTA Plays top-right), style (high-contrast YouTube gaming thumbnail).
+
+## Shadow GTA Plays — long-form music (owner, Dec 2026)
+- The slow G-funk bed (promo/aura/make_gfunk.py) was NOT engaging enough. For every new Shadow long-form use a more energetic, engaging bed (punchy drums, catchy hook, builds/drops on chapter cards) — still very LOW under the voice (~0.05-0.07), a bit louder on chapter cards.
+
+## Missing images / details (owner)
+- If a video needs a photo of any character/person or any detail I do not have, ASK the owner for it before building (he sends it right away). Do not use silhouettes/placeholders silently.

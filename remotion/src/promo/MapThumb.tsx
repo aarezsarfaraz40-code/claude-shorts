@@ -22,15 +22,39 @@ export const MapThumb: React.FC<{ v?: number }> = ({ v = 1 }) => (
       ))}
     </svg>
     <div style={{ position: "absolute", left: 330, top: 205, fontSize: 210, filter: "drop-shadow(0 12px 30px rgba(0,0,0,.8)) drop-shadow(0 0 30px rgba(255,200,0,.5))" }}>🔒</div>
+    {/* shock burst behind Lucia */}
+    {v >= 3 && (
+      <svg width="1280" height="720" style={{ position: "absolute", inset: 0 }}>
+        <defs><radialGradient id="burst"><stop offset="0" stopColor="#FFE14D" /><stop offset="0.55" stopColor="#FF7A00" /><stop offset="1" stopColor="#E5243B" stopOpacity="0" /></radialGradient></defs>
+        <polygon fill="url(#burst)" opacity="0.95" points={Array.from({ length: 28 }, (_, i) => { const a = (i / 28) * Math.PI * 2; const r = i % 2 ? 260 : 430; return `${960 + Math.cos(a) * r},${300 + Math.sin(a) * r}`; }).join(" ")} />
+      </svg>
+    )}
     {/* Lucia */}
     <Img src={staticFile("mapdoc/cut_lucia.png")} style={{ position: "absolute", right: -40, top: 40, height: 740, filter: `${rim} drop-shadow(0 0 30px rgba(181,108,255,.9)) contrast(1.1) saturate(1.15) brightness(1.12)` }} />
+    {v >= 3 && (
+      <>
+        {/* shock lines around her head */}
+        <svg width="1280" height="720" style={{ position: "absolute", inset: 0 }}>
+          {[[-150, -40, -205, -95], [-120, -95, -150, -170], [-55, -125, -55, -205], [55, -125, 70, -205], [120, -95, 170, -165], [150, -40, 215, -85]].map(([x1, y1, x2, y2], i) => (
+            <line key={i} x1={985 + x1} y1={175 + y1} x2={985 + x2} y2={175 + y2} stroke="#fff" strokeWidth="14" strokeLinecap="round" style={{ filter: "drop-shadow(0 0 6px rgba(0,0,0,.8))" }} />
+          ))}
+        </svg>
+        <div style={{ position: "absolute", left: 800, top: 40, fontSize: 130, transform: "rotate(-14deg)", filter: "drop-shadow(0 8px 16px rgba(0,0,0,.7))" }}>⁉️</div>
+        <div style={{ position: "absolute", left: 1080, top: 60, fontSize: 96, transform: "rotate(12deg)", filter: "drop-shadow(0 8px 16px rgba(0,0,0,.7))" }}>😱</div>
+      </>
+    )}
     {/* Rockstar logo + channel logo */}
     <Img src={staticFile("shadow3/rockstar_yellow.png")} style={{ position: "absolute", left: 30, top: 26, width: 120, filter: "drop-shadow(0 8px 20px rgba(0,0,0,.7))" }} />
     <div style={{ position: "absolute", right: 28, top: 26, width: 110, height: 110, borderRadius: 22, overflow: "hidden", border: "4px solid #fff", boxShadow: "0 0 0 4px #8B2CF5, 0 0 30px rgba(181,108,255,.9)" }}>
       <Img src={staticFile("shadow2/logo.jpg")} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
     </div>
     {/* headline */}
-    {v === 1 ? (
+    {v >= 3 ? (
+      <div style={{ position: "absolute", left: 34, bottom: 22, fontFamily: FONT, fontWeight: 900, lineHeight: 0.92, letterSpacing: -3, color: "#fff", textShadow: `${stroke("#000", 8)}, 0 12px 30px rgba(0,0,0,.8)` }}>
+        <div style={{ fontSize: 82 }}>{v === 3 ? "ROCKSTAR" : "THEY LOCKED"}</div>
+        <div style={{ fontSize: 170, color: "#FFD400", transform: "rotate(-3deg)", transformOrigin: "left bottom" }}>{v === 3 ? "WHAT?!" : "THIS?!"}</div>
+      </div>
+    ) : v === 1 ? (
       <div style={{ position: "absolute", left: 34, bottom: 22, fontFamily: FONT, fontWeight: 900, lineHeight: 0.92, letterSpacing: -3, color: "#fff", textShadow: `${stroke("#000", 7)}, 0 12px 30px rgba(0,0,0,.8)` }}>
         <div style={{ fontSize: 96 }}>ROCKSTAR</div>
         <div style={{ fontSize: 128, color: "#FFD400" }}>EXPLAINED</div>
@@ -42,7 +66,7 @@ export const MapThumb: React.FC<{ v?: number }> = ({ v = 1 }) => (
       </div>
     )}
     {/* small colourful "cut" tiles */}
-    <div style={{ position: "absolute", right: 36, top: 170, display: "flex", flexDirection: "column", gap: 22 }}>
+    <div style={{ position: "absolute", right: 36, top: v >= 3 ? 300 : 170, display: "flex", flexDirection: "column", gap: 22 }}>
       {[["⛳", "#43E97B,#38F9D7"], ["🎾", "#C6FF3D,#16A34A"], ["🗡️", "#6A11CB,#2575FC"]].map(([e, g]) => (
         <div key={e} style={{ position: "relative", width: 96, height: 96, borderRadius: 22, background: `linear-gradient(145deg,${g})`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 56, boxShadow: "0 10px 24px rgba(0,0,0,.5), inset 0 0 0 4px rgba(255,255,255,.4)" }}>
           {e}

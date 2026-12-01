@@ -112,3 +112,7 @@ owner with the video:
 ## Shadow GTA Plays — music rule (owner)
 - Shorts/Reels: NO background music, only quiet sound effects.
 - Long-form videos: very low background music bed + sound effects.
+
+## Thumbnails (owner)
+- Owner designs thumbnails himself with an AI image tool. For EVERY video, deliver a ready-to-paste thumbnail PROMPT (English), not a rendered thumbnail.
+- Prompt should cover: 16:9 1920x1080, main character + exaggerated expression, background/location, props/effects, big text (exact words), colours (purple brand glow), logos placement (Rockstar top-left, Shadow GTA Plays top-right), style (high-contrast YouTube gaming thumbnail).

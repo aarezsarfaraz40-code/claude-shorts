@@ -98,7 +98,7 @@ const CircleLogo: React.FC<{ t: number; a: number; b: number; src: string; size:
   const k = interpolate(t, [a, a + 0.5], [0, 1], { ...CL, easing: Easing.bezier(0.3, 1.25, 0.5, 1) });
   const outK = p(t, b - 0.5, b, IN);
   const holdA = a + 0.5, holdB = b - 0.5;
-  const tilt = interpolate(t, [holdA, holdA + (holdB - holdA) * 0.45, holdB], [0, -7, 6], { ...CL, easing: Easing.bezier(0.45, 0, 0.55, 1) });
+  const tilt = holdB - holdA > 0.3 ? interpolate(t, [holdA, holdA + (holdB - holdA) * 0.45, holdB], [0, -7, 6], { ...CL, easing: Easing.bezier(0.45, 0, 0.55, 1) }) : 0;
   const spin = 0;
   const wob = tilt;
   return (

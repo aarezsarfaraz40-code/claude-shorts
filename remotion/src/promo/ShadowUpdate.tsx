@@ -27,7 +27,7 @@ const SHADOW = "0 24px 50px rgba(0,0,0,.55)";
 type Shot = { at: number; file: string; src: number; fx: number; srcW: number; srcH: number };
 const F = (at: number, src: number, fx = 0.5): Shot => ({ at, file: "mapdoc/foot.mp4", src, fx, srcW: 1280, srcH: 720 });
 const TR = (at: number, src: number, fx = 0.5): Shot => ({ at, file: "shadow6/trailer.mp4", src, fx, srcW: 1280, srcH: 576 });
-const SHOTS: Shot[] = [TR(0, 62.9, 0.4), F(3.9, 95, 0.5), F(6.5, 520, 0.5), F(9.3, 760, 0.5), F(13.9, 185, 0.5), F(18.0, 330, 0.5), F(22.6, 600, 0.38), F(26.3, 250, 0.5), F(29.8, 405, 0.38), F(31.9, 905, 0.5), F(34.4, 1090, 0.45)];
+const SHOTS: Shot[] = [TR(0, 5.6, 0.5), TR(3.9, 35.4, 0.5), F(6.5, 285, 0.5), TR(9.3, 137.6, 0.5), F(11.6, 896, 0.5), F(13.9, 420, 0.5), F(18.0, 553, 0.5), F(22.6, 943, 0.5), F(26.3, 990, 0.5), F(29.8, 1503, 0.5), F(31.9, 62, 0.5), F(34.4, 1512, 0.5)];
 const Gameplay: React.FC<{ s: Shot; dur: number }> = ({ s, dur }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();

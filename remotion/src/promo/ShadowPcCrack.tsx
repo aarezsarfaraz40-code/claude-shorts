@@ -30,7 +30,7 @@ const SHADOW = "0 24px 50px rgba(0,0,0,.55)";
 type Shot = { at: number; file: string; src: number; fx: number; srcW: number; srcH: number };
 const F = (at: number, src: number, fx = 0.5): Shot => ({ at, file: "mapdoc/foot.mp4", src, fx, srcW: 1280, srcH: 720 });
 const TR = (at: number, src: number, fx = 0.5): Shot => ({ at, file: "shadow6/trailer.mp4", src, fx, srcW: 1280, srcH: 576 });
-const SHOTS: Shot[] = [TR(0, 62.9, 0.4), F(3.9, 95, 0.5), F(5.4, 520, 0.5), F(8.0, 185, 0.5), TR(11.2, 66.0, 0.38), F(13.6, 250, 0.5), F(15.5, 405, 0.38), F(18.0, 470, 0.5), F(23.4, 600, 0.38), F(28.0, 32, 0.36), F(31.8, 905, 0.5), F(34.0, 1090, 0.45)];
+const SHOTS: Shot[] = [TR(0, 62.9, 0.4), F(3.9, 95, 0.5), F(5.4, 520, 0.5), F(8.0, 185, 0.5), F(11.2, 330, 0.5), F(13.6, 250, 0.5), F(15.5, 405, 0.38), F(18.0, 470, 0.5), F(23.4, 600, 0.38), F(28.0, 32, 0.36), F(31.8, 905, 0.5), F(34.0, 1090, 0.45)];
 const Gameplay: React.FC<{ s: Shot; dur: number }> = ({ s, dur }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -88,6 +88,23 @@ const Rockstar3D: React.FC<{ t: number; a: number; b: number; size: number }> = 
       {Array.from({ length: 10 }, (_, i) => 9 - i).map((i) => i === 0
         ? <Img key={i} src={staticFile("shadow3/rockstar_yellow.png")} style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }} />
         : <div key={i} style={{ position: "absolute", inset: 0, transform: `translateX(${(sx * i * 2.2) / Math.max(0.15, Math.abs(cx))}px)`, background: `rgb(${200 - i * 9},${120 - i * 7},10)`, ...mask }} />)}
+    </div>
+  );
+};
+/** circular logo: pops in, spins (3D Y flip + slow turn), then slides down and fades out */
+const CircleLogo: React.FC<{ t: number; a: number; b: number; src: string; size: number; x: number; y: number; bg?: string; ring?: string; pad?: number; cover?: boolean }> = ({ t, a, b, src, size, x, y, bg = "#fff", ring = "#fff", pad = 0.16, cover = false }) => {
+  if (t < a - 0.05 || t > b + 0.05) return null;
+  const k = pop(t, a);
+  const spin = interpolate(t, [a + 0.25, a + 1.0], [0, 360], { ...CL, easing: Easing.bezier(0.45, 0, 0.2, 1) });
+  const wob = Math.sin((t - a) * 2.4) * 8;
+  const outK = p(t, b - 0.45, b, IN);
+  return (
+    <div style={{ position: "absolute", left: x - size / 2, top: y - size / 2, width: size, height: size, perspective: 900, opacity: Math.min(1, k * 1.6) * (1 - outK) }}>
+      <div style={{ width: size, height: size, transform: `translateY(${outK * 420}px) scale(${0.3 + 0.7 * k}) rotateY(${spin}deg) rotateZ(${wob}deg)` }}>
+        <div style={{ width: size, height: size, borderRadius: "50%", overflow: "hidden", background: bg, boxShadow: `0 0 0 ${Math.round(size * 0.035)}px ${ring}, 0 0 ${size * 0.25}px ${ring}aa, ${SHADOW}`, display: "flex", alignItems: "center", justifyContent: "center" }}>
+          <Img src={staticFile(src)} style={cover ? { width: "100%", height: "100%", objectFit: "cover" } : { width: `${100 - pad * 200}%`, height: `${100 - pad * 200}%`, objectFit: "contain" }} />
+        </div>
+      </div>
     </div>
   );
 };
@@ -164,9 +181,10 @@ export const ShadowPcCrack: React.FC = () => {
       {/* 3.9-5.4 don't download */}
       <Stamp t={t} at={4.08} b={5.4} y={1200} text="DON'T DOWNLOAD!" size={70} />
       {/* 5.4-8.0 Cyberleek */}
-      <PopBox t={t} a={5.84} b={7.95} y={600} mode="zoom3d"><div style={{ width: 620, borderRadius: 30, overflow: "hidden", boxShadow: `${SHADOW}, 0 0 0 6px #2563eb, 0 0 50px rgba(37,99,235,.7)` }}><Img src={staticFile("pccrack/cyberleek.jpg")} style={{ width: "100%", display: "block" }} /></div></PopBox>
+      <CircleLogo t={t} a={5.84} b={7.95} src="pccrack/cyberleek_c.jpg" size={440} x={W / 2} y={600} bg="#000" ring="#2563eb" cover />
       <PopBox t={t} a={6.0} b={7.95} y={880} mode="up"><Pill bg="#1d4ed8" size={50}>CYBERLEEK</Pill></PopBox>
-      <PopBox t={t} a={6.96} b={7.95} y={1010} mode="flash"><div style={{ display: "flex", alignItems: "center", gap: 16 }}><LogoTile src="pccrack/xbox.png" size={110} bg="#107C10" pad={0} radius={24} /><Pill bg="rgba(10,8,16,.9)" size={44}>files leaked</Pill></div></PopBox>
+      <CircleLogo t={t} a={6.96} b={7.95} src="pccrack/xbox.png" size={130} x={W / 2 - 170} y={1010} bg="#107C10" ring="#7CFC8A" pad={0} cover />
+      <PopBox t={t} a={7.1} b={7.95} y={1010} mode="up"><div style={{ marginLeft: 150 }}><Pill bg="rgba(10,8,16,.9)" size={44}>files leaked</Pill></div></PopBox>
       {/* 8.0-11.2 fake downloads */}
       <DlWin t={t} a={8.0} name="GTA6_PC_Crack.exe" x={150} y={420} rot={-4} />
       <DlWin t={t} a={8.5} name="GTA6_FULL_Repack.zip" x={300} y={640} rot={3} />
@@ -174,14 +192,10 @@ export const ShadowPcCrack: React.FC = () => {
       <DlWin t={t} a={9.6} name="GTA6_PS5_Emulator.exe" x={280} y={1080} rot={4} />
       <PopBox t={t} a={10.1} b={11.15} y={300} mode="flash"><Pill bg={C.red} size={64}>💥 EXPLODED</Pill></PopBox>
       {/* 11.2-15.5 only on PS5 & Xbox */}
-      <div style={{ position: "absolute", left: W / 2 - 115, top: 560 }}><Rockstar3D t={t} a={11.28} b={15.4} size={230} /></div>
-      <PopBox t={t} a={13.64} b={15.45} y={980} mode="zoom3d">
-        <div style={{ display: "flex", gap: 40 }}>
-          <LogoTile src="pccrack/ps.png" size={220} />
-          <div style={{ opacity: p(t, 14.72, 14.9), transform: `scale(${pop(t, 14.72)})` }}><LogoTile src="pccrack/xbox.png" size={220} bg="#107C10" pad={0} /></div>
-        </div>
-      </PopBox>
-      <PopBox t={t} a={13.9} b={15.45} y={1200} mode="up"><Pill bg="rgba(10,8,16,.9)" size={46}>✅ ONLY OFFICIAL PLATFORMS</Pill></PopBox>
+      <CircleLogo t={t} a={11.28} b={13.6} src="shadow3/rockstar_yellow.png" size={300} x={W / 2} y={720} bg="#FCAF17" ring="#FFE680" pad={0.13} />
+      <CircleLogo t={t} a={13.64} b={15.45} src="pccrack/ps.png" size={280} x={W / 2 - 170} y={880} bg="#fff" ring="#2563eb" pad={0.14} />
+      <CircleLogo t={t} a={14.72} b={15.45} src="pccrack/xbox.png" size={280} x={W / 2 + 170} y={880} bg="#107C10" ring="#7CFC8A" pad={0} cover />
+      <PopBox t={t} a={13.9} b={15.45} y={1110} mode="up"><Pill bg="rgba(10,8,16,.9)" size={46}>✅ ONLY OFFICIAL PLATFORMS</Pill></PopBox>
       {/* 15.5-18 no PC */}
       <PopBox t={t} a={15.6} b={17.95} y={560} mode="zoom3d"><div style={{ position: "relative", fontSize: 260, filter: "drop-shadow(0 16px 26px rgba(0,0,0,.6))" }}>🖥️<div style={{ position: "absolute", left: "8%", right: "8%", top: "48%", height: 26, background: C.red, borderRadius: 13, transform: `rotate(-35deg) scaleX(${p(t, 16.16, 16.4)})`, boxShadow: "0 0 0 6px #fff" }} /></div></PopBox>
       <Stamp t={t} at={16.16} b={17.95} y={900} text="NO PC VERSION" size={70} />

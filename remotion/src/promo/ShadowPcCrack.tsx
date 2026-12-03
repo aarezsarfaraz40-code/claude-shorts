@@ -94,13 +94,16 @@ const Rockstar3D: React.FC<{ t: number; a: number; b: number; size: number }> = 
 /** circular logo: pops in, spins (3D Y flip + slow turn), then slides down and fades out */
 const CircleLogo: React.FC<{ t: number; a: number; b: number; src: string; size: number; x: number; y: number; bg?: string; ring?: string; pad?: number; cover?: boolean }> = ({ t, a, b, src, size, x, y, bg = "#fff", ring = "#fff", pad = 0.16, cover = false }) => {
   if (t < a - 0.05 || t > b + 0.05) return null;
-  const k = pop(t, a);
-  const spin = interpolate(t, [a + 0.25, a + 1.0], [0, 360], { ...CL, easing: Easing.bezier(0.45, 0, 0.2, 1) });
-  const wob = Math.sin((t - a) * 2.4) * 8;
-  const outK = p(t, b - 0.45, b, IN);
+  // calm: soft pop in, hold, gently tilt left then right, then slide down
+  const k = interpolate(t, [a, a + 0.5], [0, 1], { ...CL, easing: Easing.bezier(0.3, 1.25, 0.5, 1) });
+  const outK = p(t, b - 0.5, b, IN);
+  const holdA = a + 0.5, holdB = b - 0.5;
+  const tilt = interpolate(t, [holdA, holdA + (holdB - holdA) * 0.45, holdB], [0, -7, 6], { ...CL, easing: Easing.bezier(0.45, 0, 0.55, 1) });
+  const spin = 0;
+  const wob = tilt;
   return (
-    <div style={{ position: "absolute", left: x - size / 2, top: y - size / 2, width: size, height: size, perspective: 900, opacity: Math.min(1, k * 1.6) * (1 - outK) }}>
-      <div style={{ width: size, height: size, transform: `translateY(${outK * 420}px) scale(${0.3 + 0.7 * k}) rotateY(${spin}deg) rotateZ(${wob}deg)` }}>
+    <div style={{ position: "absolute", left: x - size / 2, top: y - size / 2, width: size, height: size, perspective: 900, opacity: Math.min(1, k * 1.4) * (1 - outK) }}>
+      <div style={{ width: size, height: size, transform: `translateY(${outK * 380}px) scale(${0.5 + 0.5 * k}) rotateY(${spin}deg) rotateZ(${wob}deg)` }}>
         <div style={{ width: size, height: size, borderRadius: "50%", overflow: "hidden", background: bg, boxShadow: `0 0 0 ${Math.round(size * 0.035)}px ${ring}, 0 0 ${size * 0.25}px ${ring}aa, ${SHADOW}`, display: "flex", alignItems: "center", justifyContent: "center" }}>
           <Img src={staticFile(src)} style={cover ? { width: "100%", height: "100%", objectFit: "cover" } : { width: `${100 - pad * 200}%`, height: `${100 - pad * 200}%`, objectFit: "contain" }} />
         </div>

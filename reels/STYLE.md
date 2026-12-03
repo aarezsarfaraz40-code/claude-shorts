@@ -124,5 +124,5 @@ owner with the video:
 - If a video needs a photo of any character/person or any detail I do not have, ASK the owner for it before building (he sends it right away). Do not use silhouettes/placeholders silently.
 
 ## Shadow GTA Plays — logo animation (owner, Dec 2026)
-- Every brand/character logo appears inside a CIRCLE (circular crop, coloured ring + glow): pop in -> rotate (3D spin) -> slide down and fade out. Component: CircleLogo in remotion/src/promo/ShadowPcCrack.tsx.
+- Every brand/character logo appears inside a CIRCLE (circular crop, coloured ring + glow): soft pop in -> hold -> gentle tilt left then right -> slide down (calm, no fast spinning). Component: CircleLogo in remotion/src/promo/ShadowPcCrack.tsx.
 - Gameplay stays clean (colour grade only); all graphics are small pop-ups on top.

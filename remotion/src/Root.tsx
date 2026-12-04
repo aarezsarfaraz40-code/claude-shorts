@@ -26,6 +26,7 @@ import { HlShort, hlShortDuration } from "./promo/HlShorts";
 import { ShadowPcCrack, PC_DURATION } from "./promo/ShadowPcCrack";
 import { ShadowUpdate, UPD_DURATION } from "./promo/ShadowUpdate";
 import { ShadowDmca, DMCA_DURATION } from "./promo/ShadowDmca";
+import { ShadowNikoRumor, NIKOR_DURATION } from "./promo/ShadowNikoRumor";
 
 export const Root: React.FC = () => {
   return (
@@ -106,6 +107,7 @@ export const Root: React.FC = () => {
       <Composition id="ShadowPcCrack" component={ShadowPcCrack} width={1080} height={1920} fps={30} durationInFrames={Math.round(PC_DURATION * 30)} />
       <Composition id="ShadowUpdate" component={ShadowUpdate} width={1080} height={1920} fps={30} durationInFrames={Math.round(UPD_DURATION * 30)} />
       <Composition id="ShadowDmca" component={ShadowDmca} width={1080} height={1920} fps={30} durationInFrames={Math.round(DMCA_DURATION * 30)} />
+      <Composition id="ShadowNikoRumor" component={ShadowNikoRumor} width={1080} height={1920} fps={30} durationInFrames={Math.round(NIKOR_DURATION * 30)} />
       {(["story", "weather", "bugs", "wanted"] as const).map((id) => <Composition key={id} id={`HlShort-${id}`} component={HlShort} width={1080} height={1920} fps={30} durationInFrames={Math.round(hlShortDuration(id) * 30)} defaultProps={{ id }} />)}
       {(["casino", "son", "cut", "map"] as const).map((id) => <Composition key={id} id={`MapShort-${id}`} component={MapShort} width={1080} height={1920} fps={30} durationInFrames={Math.round(shortDuration(id) * 30)} defaultProps={{ id }} />)}
       <Composition id="ShadowClip" component={ShadowClip} width={1080} height={1920} fps={30} durationInFrames={Math.round(SHADOW_DURATION * 30)} />

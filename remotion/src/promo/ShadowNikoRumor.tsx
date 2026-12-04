@@ -29,7 +29,7 @@ type Shot = { at: number; file: string; src: number; fx: number; srcW: number; s
 const F = (at: number, src: number, fx = 0.5): Shot => ({ at, file: "mapdoc/foot.mp4", src, fx, srcW: 1280, srcH: 720 });
 const TR = (at: number, src: number, fx = 0.5): Shot => ({ at, file: "shadow6/trailer.mp4", src, fx, srcW: 1280, srcH: 576 });
 const G4 = (at: number, src: number, fx = 0.5): Shot => ({ at, file: "nikodoc/gta4.mp4", src, fx, srcW: 1280, srcH: 720 });
-const SHOTS: Shot[] = [G4(0, 213, 0.5), F(2.85, 120, 0.5), F(5.1, 435, 0.5), G4(8.9, 36, 0.5), G4(11.7, 12, 0.5), F(14.55, 360, 0.5), F(18.1, 660, 0.5), F(20.0, 840, 0.5), F(24.0, 960, 0.5), F(28.9, 1020, 0.5), G4(31.8, 228, 0.5), F(34.15, 720, 0.5)];
+const SHOTS: Shot[] = [G4(0, 213, 0.5), F(2.85, 120, 0.5), F(5.1, 435, 0.5), G4(8.9, 36, 0.5), G4(11.7, 12, 0.5), F(14.55, 360, 0.5), G4(18.1, 100, 0.5), F(20.0, 840, 0.5), F(24.0, 960, 0.5), F(28.9, 1020, 0.5), G4(31.8, 228, 0.5), F(34.15, 720, 0.5)];
 const Gameplay: React.FC<{ s: Shot; dur: number }> = ({ s, dur }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -192,7 +192,7 @@ export const ShadowNikoRumor: React.FC = () => {
       <PopBox t={t} a={9.1} b={14.5} y={430} mode="up"><Pill bg="rgba(10,8,16,.9)" size={44}>EPISODE 1 (rumored)</Pill></PopBox>
       <CircleLogo t={t} a={10.4} b={14.5} src="nikodoc/niko4.jpg" size={300} x={W / 2 - 200} y={720} bg="#000" ring={nikoRing} cover />
       <Label t={t} a={10.5} b={14.5} x={W / 2 - 200} y={930} bg="#B45309">NIKO</Label>
-      <PopBox t={t} a={11.76} b={14.5} y={570} mode="pop"><Pill bg={C.red} size={44}>🦅 ALBANIAN MOB</Pill></PopBox>
+      <PopBox t={t} a={11.76} b={14.5} y={1070} mode="pop"><Pill bg={C.red} size={46}>🦅 ALBANIAN MOB ORDERED THE HIT</Pill></PopBox>
       <PopBox t={t} a={12.9} b={14.5} y={720} mode="zoom3d"><div style={{ fontSize: 100, filter: "drop-shadow(0 8px 14px rgba(0,0,0,.7))" }}>🎯</div></PopBox>
       <CircleLogo t={t} a={13.44} b={14.5} src="nikodoc/giorgio.jpg" size={300} x={W / 2 + 200} y={720} bg="#000" ring={C.red} cover />
       <Label t={t} a={13.5} b={14.5} x={W / 2 + 200} y={930} bg="#991B1B">GIORGIO GALLO</Label>

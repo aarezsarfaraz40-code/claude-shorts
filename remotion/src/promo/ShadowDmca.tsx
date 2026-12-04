@@ -27,7 +27,7 @@ const SHADOW = "0 24px 50px rgba(0,0,0,.55)";
 type Shot = { at: number; file: string; src: number; fx: number; srcW: number; srcH: number };
 const F = (at: number, src: number, fx = 0.5): Shot => ({ at, file: "mapdoc/foot.mp4", src, fx, srcW: 1280, srcH: 720 });
 const TR = (at: number, src: number, fx = 0.5): Shot => ({ at, file: "shadow6/trailer.mp4", src, fx, srcW: 1280, srcH: 576 });
-const SHOTS: Shot[] = [TR(0, 140.0, 0.6), F(4.0, 75, 0.5), F(7.5, 225, 0.5), F(11.3, 345, 0.5), F(16.2, 630, 0.5), F(18.85, 465, 0.5), F(24.85, 540, 0.5), F(29.1, 705, 0.5), F(32.2, 1062, 0.4)];
+const SHOTS: Shot[] = [TR(0, 83.6, 0.5), TR(2.0, 12.2, 0.55), F(4.0, 75, 0.5), F(7.5, 225, 0.5), F(11.3, 345, 0.5), F(16.2, 630, 0.5), F(18.85, 465, 0.5), F(24.85, 540, 0.5), F(29.1, 705, 0.5), F(32.2, 1062, 0.4)];
 const Gameplay: React.FC<{ s: Shot; dur: number }> = ({ s, dur }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -192,7 +192,7 @@ export const ShadowDmca: React.FC = () => {
       {/* 4-7.5 Dec 1, Take-Two, biggest takedown */}
       <PopBox t={t} a={4.16} b={7.45} y={560} mode="pop"><Pill bg="#fff" color="#111" size={56}>📅 DEC 1</Pill></PopBox>
       <PopBox t={t} a={5.2} b={7.45} y={730} mode="up"><Pill bg="#111" size={64}>TAKE-TWO</Pill></PopBox>
-      <Stamp t={t} at={6.52} b={7.45} y={940} text="BIGGEST TAKEDOWN" size={64} />
+      <Stamp t={t} at={6.52} b={7.45} y={940} text="BIGGEST TAKEDOWN" size={56} />
       {/* 7.5-11.3 7,800 repos vanished */}
       <Counter t={t} a={8.0} b={11.25} y={520} />
       <PopBox t={t} a={9.36} b={11.25} y={700} mode="up"><Pill bg="#24292f" size={50}>🐙 GitHub projects</Pill></PopBox>

@@ -28,7 +28,7 @@ const SHADOW = "0 24px 50px rgba(0,0,0,.55)";
 type Shot = { at: number; file: string; src: number; fx: number; srcW: number; srcH: number };
 const F = (at: number, src: number, fx = 0.5): Shot => ({ at, file: "mapdoc/foot.mp4", src, fx, srcW: 1280, srcH: 720 });
 const TR = (at: number, src: number, fx = 0.5): Shot => ({ at, file: "shadow6/trailer.mp4", src, fx, srcW: 1280, srcH: 576 });
-const SHOTS: Shot[] = [F(0, 3, 0.5), F(5.25, 240, 0.5), F(10.6, 135, 0.5), F(15.5, 375, 0.5), F(18.2, 780, 0.5), F(24.3, 1005, 0.5), F(28.3, 480, 0.5), F(31.3, 675, 0.5), F(34.4, 915, 0.5)];
+const SHOTS: Shot[] = [F(0, 3, 0.5), F(5.25, 240, 0.5), F(10.6, 450, 0.5), F(15.5, 375, 0.5), F(18.2, 780, 0.5), F(24.3, 1005, 0.5), F(28.3, 480, 0.5), F(31.3, 855, 0.5), F(34.4, 915, 0.5)];
 const Gameplay: React.FC<{ s: Shot; dur: number }> = ({ s, dur }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -153,11 +153,11 @@ const WallFrame: React.FC<{ t: number; a: number; b: number; y: number }> = ({ t
 /** handwritten-style note (illustrative) — lines appear when spoken */
 const Note: React.FC<{ t: number; a: number; b: number; y: number; lines: [string, number][] }> = ({ t, a, b, y, lines }) => (
   <PopBox t={t} a={a} b={b} y={y} mode="up">
-    <div style={{ width: 760, padding: "34px 40px 40px", borderRadius: 8, background: "linear-gradient(180deg,#fbf6e6,#efe6c8)", boxShadow: SHADOW, transform: "rotate(-2.5deg)", backgroundImage: "repeating-linear-gradient(180deg, transparent 0 62px, rgba(70,110,200,.25) 62px 64px)" }}>
+    <div style={{ width: 760, padding: "34px 40px 40px", borderRadius: 8, position: "relative", background: "repeating-linear-gradient(180deg, transparent 0 62px, rgba(70,110,200,.22) 62px 64px), linear-gradient(180deg,#fdf8e8,#f1e7c6)", boxShadow: SHADOW, transform: "rotate(-2.5deg)" }}>
       <div style={{ position: "absolute", left: "50%", top: -18, width: 160, height: 40, marginLeft: -80, background: "rgba(255,255,255,.65)", transform: "rotate(3deg)" }} />
       <div style={T(30, { color: "#7a1d1d", letterSpacing: 3, marginBottom: 14 })}>📝 NOTE FOUND IN THE GARAGE</div>
       {lines.map(([l, at]) => (
-        <div key={l} style={{ fontFamily: "'Comic Sans MS', 'Segoe Print', cursive", fontWeight: 700, fontSize: 44, lineHeight: "64px", color: "#1e1b4b", opacity: p(t, at, at + 0.3), transform: `translateX(${(1 - p(t, at, at + 0.3)) * -30}px)` }}>{l}</div>
+        <div key={l} style={{ fontFamily: FONT, fontWeight: 800, fontStyle: "italic", fontSize: 40, lineHeight: "64px", color: "#1e1b4b", opacity: p(t, at, at + 0.3), transform: `translateX(${(1 - p(t, at, at + 0.3)) * -30}px)` }}>{l}</div>
       ))}
     </div>
   </PopBox>
@@ -206,7 +206,7 @@ export const ShadowSaHouse: React.FC = () => {
       <PopBox t={t} a={18.84} b={21.2} y={460} mode="flash"><Pill bg="#111" size={56}>😨 IT GETS CREEPIER</Pill></PopBox>
       <CircleLogo t={t} a={19.88} b={21.2} src="shadowsa/garage.jpg" size={400} x={W / 2} y={820} bg="#000" ring="#e5e7eb" cover />
       <PopBox t={t} a={20.24} b={21.2} y={1080} mode="up"><Pill bg="rgba(10,8,16,.9)" size={46}>🚪 THE GARAGE</Pill></PopBox>
-      <Note t={t} a={21.24} b={28.25} y={800} lines={[["\"I'm trapped in a video game\"", 22.64], ["✈️ Can't buy a ticket to Los Santos", 24.72], ["🚗 Can't drive out of Leonida", 27.0]]} />
+      <Note t={t} a={21.24} b={28.25} y={1010} lines={[["\"I'm trapped in a video game\"", 22.64], ["✈️ Can't fly to Los Santos", 24.72], ["🚗 Can't drive out of Leonida", 27.0]]} />
       {/* 28.3-31.3 initials: Jason & Lucia */}
       <PopBox t={t} a={28.68} b={31.25} y={460} mode="up"><Pill bg="rgba(10,8,16,.9)" size={48}>🔍 THE INITIALS...</Pill></PopBox>
       <CircleLogo t={t} a={29.84} b={31.25} src="shadowupd/jason_c.jpg" size={280} x={W / 2 - 180} y={760} bg="#000" ring="#FFD400" cover />

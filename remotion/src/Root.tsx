@@ -1,6 +1,33 @@
 import { Composition } from "remotion";
 import { ShortVideo } from "./ShortVideo";
 import { ShortVideoPropsSchema } from "./types";
+import { GtaReel, GtaReelSchema } from "./reel/GtaReel";
+import { BazaarPromo, BAZAAR_DURATION } from "./promo/BazaarPromo";
+import { BazaarGifts, GIFTS_DURATION } from "./promo/BazaarGifts";
+import { BazaarGifts2, GIFTS2_DURATION, GIFTS2_FPS } from "./promo/BazaarGifts2";
+import { BazaarCategories, CATS_DURATION, CATS_FPS } from "./promo/BazaarCategories";
+import { ShadowClip, SHADOW_DURATION } from "./promo/ShadowClip";
+import { ShadowDuo, DUO_DURATION } from "./promo/ShadowDuo";
+import { ShadowTommy, TOMMY_DURATION } from "./promo/ShadowTommy";
+import { ShadowNiko, NIKO_DURATION } from "./promo/ShadowNiko";
+import { NikoAura, AURA_DURATION } from "./promo/NikoAura";
+import { OggInterview, OGG_DURATION } from "./promo/OggInterview";
+import { ShadowLeak, LEAK_DURATION } from "./promo/ShadowLeak";
+import { LesterGold, LESTER_DURATION } from "./promo/LesterGold";
+import { ShadowOnline, ONLINE_DURATION } from "./promo/ShadowOnline";
+import { NikoDoc, DOC_DURATION } from "./promo/NikoDoc";
+import { NikoThumb } from "./promo/NikoThumb";
+import { GtaMapDoc, MAP_DURATION } from "./promo/GtaMapDoc";
+import { GtaMapDoc2, MAP2_DURATION } from "./promo/GtaMapDoc2";
+import { MapShort, shortDuration } from "./promo/MapShorts";
+import { MapThumb } from "./promo/MapThumb";
+import { HlUpdate, HL_DURATION } from "./promo/HlUpdate";
+import { HlShort, hlShortDuration } from "./promo/HlShorts";
+import { ShadowPcCrack, PC_DURATION } from "./promo/ShadowPcCrack";
+import { ShadowUpdate, UPD_DURATION } from "./promo/ShadowUpdate";
+import { ShadowDmca, DMCA_DURATION } from "./promo/ShadowDmca";
+import { ShadowNikoRumor, NIKOR_DURATION } from "./promo/ShadowNikoRumor";
+import { ShadowSaHouse, SA_DURATION } from "./promo/ShadowSaHouse";
 
 export const Root: React.FC = () => {
   return (
@@ -35,6 +62,61 @@ export const Root: React.FC = () => {
           };
         }}
       />
+      <Composition
+        id="GtaReel"
+        component={GtaReel}
+        width={1080}
+        height={1920}
+        fps={30}
+        durationInFrames={30 * 30}
+        schema={GtaReelSchema}
+        defaultProps={{
+          durationInSeconds: 30,
+          assetBase: "",
+          trailer: "",
+          voiceover: "",
+          tag: "",
+          logo: "",
+          logoText: "LOGO",
+          source: { w: 1280, h: 720, top: 92, bottom: 628 },
+          clips: [],
+          overlays: [],
+          captions: [],
+          sfx: [],
+        }}
+        calculateMetadata={({ props }) => ({
+          durationInFrames: Math.ceil(props.durationInSeconds * 30),
+          fps: 30,
+          width: 1080,
+          height: 1920,
+        })}
+      />
+      <Composition id="ShadowDuo" component={ShadowDuo} width={1080} height={1920} fps={30} durationInFrames={Math.round(DUO_DURATION * 30)} />
+      <Composition id="ShadowTommy" component={ShadowTommy} width={1080} height={1920} fps={30} durationInFrames={Math.round(TOMMY_DURATION * 30)} />
+      <Composition id="ShadowNiko" component={ShadowNiko} width={1080} height={1920} fps={30} durationInFrames={Math.round(NIKO_DURATION * 30)} />
+      <Composition id="NikoAura" component={NikoAura} width={1080} height={1920} fps={30} durationInFrames={Math.round(AURA_DURATION * 30)} />
+      <Composition id="OggInterview" component={OggInterview} width={1080} height={1920} fps={30} durationInFrames={Math.round(OGG_DURATION * 30)} />
+      <Composition id="ShadowLeak" component={ShadowLeak} width={1080} height={1920} fps={30} durationInFrames={Math.round(LEAK_DURATION * 30)} />
+      <Composition id="LesterGold" component={LesterGold} width={1080} height={1920} fps={30} durationInFrames={Math.round(LESTER_DURATION * 30)} />
+      <Composition id="ShadowOnline" component={ShadowOnline} width={1080} height={1920} fps={30} durationInFrames={Math.round(ONLINE_DURATION * 30)} />
+      <Composition id="NikoDoc" component={NikoDoc} width={1920} height={1080} fps={30} durationInFrames={Math.round(DOC_DURATION * 30)} />
+      <Composition id="NikoThumb" component={NikoThumb} width={1280} height={720} fps={30} durationInFrames={1} defaultProps={{ v: 1 }} />
+      <Composition id="GtaMapDoc" component={GtaMapDoc} width={1920} height={1080} fps={30} durationInFrames={Math.round(MAP_DURATION * 30)} />
+      <Composition id="GtaMapDoc2" component={GtaMapDoc2} width={1920} height={1080} fps={30} durationInFrames={Math.round(MAP2_DURATION * 30)} />
+      <Composition id="MapThumb" component={MapThumb} width={1280} height={720} fps={30} durationInFrames={1} defaultProps={{ v: 1 }} />
+      <Composition id="HlUpdate" component={HlUpdate} width={1920} height={1080} fps={30} durationInFrames={Math.round(HL_DURATION * 30)} />
+      <Composition id="ShadowPcCrack" component={ShadowPcCrack} width={1080} height={1920} fps={30} durationInFrames={Math.round(PC_DURATION * 30)} />
+      <Composition id="ShadowUpdate" component={ShadowUpdate} width={1080} height={1920} fps={30} durationInFrames={Math.round(UPD_DURATION * 30)} />
+      <Composition id="ShadowDmca" component={ShadowDmca} width={1080} height={1920} fps={30} durationInFrames={Math.round(DMCA_DURATION * 30)} />
+      <Composition id="ShadowNikoRumor" component={ShadowNikoRumor} width={1080} height={1920} fps={30} durationInFrames={Math.round(NIKOR_DURATION * 30)} />
+      <Composition id="ShadowSaHouse" component={ShadowSaHouse} width={1080} height={1920} fps={30} durationInFrames={Math.round(SA_DURATION * 30)} />
+      {(["story", "weather", "bugs", "wanted"] as const).map((id) => <Composition key={id} id={`HlShort-${id}`} component={HlShort} width={1080} height={1920} fps={30} durationInFrames={Math.round(hlShortDuration(id) * 30)} defaultProps={{ id }} />)}
+      {(["casino", "son", "cut", "map"] as const).map((id) => <Composition key={id} id={`MapShort-${id}`} component={MapShort} width={1080} height={1920} fps={30} durationInFrames={Math.round(shortDuration(id) * 30)} defaultProps={{ id }} />)}
+      <Composition id="ShadowClip" component={ShadowClip} width={1080} height={1920} fps={30} durationInFrames={Math.round(SHADOW_DURATION * 30)} />
+      <Composition id="BazaarCategories" component={BazaarCategories} width={1080} height={1920} fps={CATS_FPS} durationInFrames={CATS_DURATION * CATS_FPS} />
+      <Composition id="BazaarGifts2" component={BazaarGifts2} width={1080} height={1920} fps={GIFTS2_FPS} durationInFrames={GIFTS2_DURATION * GIFTS2_FPS} />
+      <Composition id="BazaarGifts" component={BazaarGifts} width={1080} height={1920} fps={30} durationInFrames={GIFTS_DURATION * 30} />
+      <Composition id="BazaarPromo" component={BazaarPromo} width={1080} height={1920} fps={30} durationInFrames={BAZAAR_DURATION * 30} />
     </>
   );
 };

@@ -28,7 +28,7 @@ const SHADOW = "0 24px 50px rgba(0,0,0,.55)";
 type Shot = { at: number; file: string; src: number; fx: number; srcW: number; srcH: number };
 const F = (at: number, src: number, fx = 0.5): Shot => ({ at, file: "mapdoc/foot.mp4", src, fx, srcW: 1280, srcH: 720 });
 const TR = (at: number, src: number, fx = 0.5): Shot => ({ at, file: "shadow6/trailer.mp4", src, fx, srcW: 1280, srcH: 576 });
-const SHOTS: Shot[] = [F(0, 126, 0.5), F(5.6, 154, 0.5), F(9.8, 471.5, 0.5), F(14.0, 132, 0.5), F(17.5, 142, 0.5), F(21.0, 137, 0.5), F(24.0, 146, 0.5), F(26.9, 1040, 0.5), F(30.0, 315, 0.5), F(32.1, 1440, 0.5)];
+const SHOTS: Shot[] = [F(0, 126, 0.5), F(5.6, 154, 0.5), F(9.8, 471.5, 0.5), F(14.0, 132, 0.5), F(17.5, 142, 0.5), F(21.0, 137, 0.5), F(24.0, 477, 0.5), F(26.9, 205, 0.5), F(30.0, 315, 0.5), F(32.1, 1440, 0.5)];
 const Gameplay: React.FC<{ s: Shot; dur: number }> = ({ s, dur }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -140,14 +140,14 @@ const StepBadge: React.FC<{ t: number; a: number; b: number; n: number }> = ({ t
 /** checklist card */
 const Checklist: React.FC<{ t: number; a: number; b: number; y: number; rows: [string, number][] }> = ({ t, a, b, y, rows }) => (
   <PopBox t={t} a={a} b={b} y={y} mode="zoom3d">
-    <div style={{ width: 760, borderRadius: 26, background: "rgba(12,9,20,.92)", border: `4px solid ${C.purple2}`, boxShadow: SHADOW, padding: "26px 34px" }}>
+    <div style={{ width: 800, borderRadius: 26, background: "rgba(12,9,20,.92)", border: `4px solid ${C.purple2}`, boxShadow: SHADOW, padding: "26px 34px" }}>
       <div style={T(46, { color: C.yellow, marginBottom: 12 })}>📋 WHAT YOU NEED</div>
       {rows.map(([l, at]) => {
         const k = pop(t, at);
         return (
           <div key={l} style={{ display: "flex", alignItems: "center", gap: 20, marginTop: 14, opacity: Math.min(1, k * 1.5) }}>
             <div style={{ width: 56, height: 56, borderRadius: 14, background: k > 0.5 ? C.green : "#2a2438", display: "flex", alignItems: "center", justifyContent: "center", transform: `scale(${0.6 + 0.4 * k})`, ...T(40) }}>{k > 0.5 ? "✓" : ""}</div>
-            <div style={T(44)}>{l}</div>
+            <div style={T(40, { whiteSpace: "nowrap" })}>{l}</div>
           </div>
         );
       })}

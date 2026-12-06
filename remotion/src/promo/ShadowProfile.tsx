@@ -254,9 +254,9 @@ export const ShadowProfile: React.FC = () => {
       <PopBox t={t} a={k(30.3)} b={k(31.85)} y={900} mode="flash"><Pill bg={C.red} size={56}>VIOLENT OR WORSE</Pill></PopBox>
       {/* 31.88-34.85 the bridge: Jason pulls a gun */}
       <PopBox t={t} a={k(32.24)} b={k(34.85)} y={440} mode="up"><Pill bg="#111" size={50}>🌉 THE FINAL BRIDGE</Pill></PopBox>
-      <CircleLogo t={t} a={k(33.2)} b={k(34.85)} src="shadowupd/jason_c.jpg" size={300} x={W / 2 - 110} y={720} bg="#000" ring={C.red} cover />
-      <PopBox t={t} a={k(33.6)} b={k(34.85)} y={760} mode="zoom3d"><div style={{ marginLeft: 330, fontSize: 150, transform: "scaleX(-1)", filter: "drop-shadow(0 10px 16px rgba(0,0,0,.7))" }}>🔫</div></PopBox>
-      <Stamp t={t} at={k(34.0)} b={k(34.85)} y={1020} text="BAD ENDING" size={84} />
+      <CircleLogo t={t} a={k(33.2)} b={k(34.85)} src="shadowupd/jason_c.jpg" size={300} x={W / 2} y={700} bg="#000" ring={C.red} cover />
+      <PopBox t={t} a={k(33.6)} b={k(34.85)} y={930} mode="flash"><Pill bg={C.red} size={54}>⚠️ JASON PULLS A GUN</Pill></PopBox>
+      <Stamp t={t} at={k(34.0)} b={k(34.85)} y={1090} text="BAD ENDING" size={84} />
       {/* 34.88-36.96 which ending */}
       <PopBox t={t} a={k(35.0)} b={35.6} y={600} mode="up"><Pill bg={C.purple} size={54}>🤔 WHICH ENDING<br />DID YOU GET?</Pill></PopBox>
       <PopBox t={t} a={k(36.28)} b={35.6} y={800} mode="pop"><Pill bg="rgba(10,8,16,.9)" size={46}>💬 COMMENT BELOW</Pill></PopBox>

@@ -1,12 +1,12 @@
 /**
- * Shadow GTA Plays — Reel (1080x1920, 30 fps): GTA 6 in the final round of The Game Awards Players' Voice — go vote.
+ * Shadow GTA Plays — Reel (1080x1920, 30 fps): GTA 6 in the final round of The Game Awards Players' Voice — voting closed, winner revealed Dec 10.
  * Shadow reel edit style: colour-graded gameplay, small pop-ups, Mike VO, NO music, quiet SFX.
  */
 import React from "react";
 import { AbsoluteFill, Audio, Easing, Img, OffthreadVideo, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { TGA_WORDS as PC_WORDS } from "./shadowTgaWords";
 
-export const TGA_DURATION = 30.4;
+export const TGA_DURATION = 27.8;
 const W = 1080, H = 1920;
 const C = { purple: "#8B2CF5", purple2: "#B56CFF", red: "#E5243B", green: "#22C55E", yellow: "#FFD400", ink: "#0E0A16" };
 const FONT = "'MontserratV', 'Montserrat', sans-serif";
@@ -26,7 +26,7 @@ const SHADOW = "0 24px 50px rgba(0,0,0,.55)";
 type Shot = { at: number; file: string; src: number; fx: number; srcW: number; srcH: number };
 const F = (at: number, src: number, fx = 0.5): Shot => ({ at, file: "mapdoc/foot.mp4", src, fx, srcW: 1280, srcH: 720 });
 const TR = (at: number, src: number, fx = 0.5): Shot => ({ at, file: "shadow6/trailer.mp4", src, fx, srcW: 1280, srcH: 576 });
-const SHOTS: Shot[] = [F(0, 820), TR(2.6, 78), F(4.64, 355), TR(7.48, 120), F(9.8, 725), TR(12.76, 88), F(16.76, 1160), TR(18.48, 24), TR(21.49, 52), F(23.2, 640), TR(25.6, 33), F(27.15, 980)];
+const SHOTS: Shot[] = [F(0, 820), F(2.5, 355), TR(5.1, 78), TR(7.14, 120), F(10.0, 725), TR(12.43, 88), F(16.35, 1160), TR(18.07, 24), TR(21.08, 52), TR(22.95, 33), F(24.55, 980)];
 const Gameplay: React.FC<{ s: Shot; dur: number }> = ({ s, dur }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -101,7 +101,7 @@ const PAGES: Page[] = (() => {
 })();
 const Captions: React.FC<{ t: number }> = ({ t }) => {
   const pg = PAGES.find((x) => t >= x.start - 0.05 && t < x.end);
-  if (!pg || t > 27.05) return null;
+  if (!pg || t > 24.5) return null;
   const k = p(t, pg.start - 0.05, pg.start + 0.15, BOUNCE);
   return (
     <div style={{ position: "absolute", left: 150, right: 150, top: 1480, transform: `translateY(-50%) scale(${0.85 + 0.15 * k})`, opacity: Math.min(1, k * 2), display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "6px 14px" }}>
@@ -152,17 +152,16 @@ export const ShadowTga: React.FC = () => {
   const { fps } = useVideoConfig();
   const t = frame / fps;
   const f = (s: number) => Math.round(s * fps);
-  const subAt = 27.15, tapT = 28.65;
+  const subAt = 24.55, tapT = 26.05;
   const SFX: [number, string, number][] = [
     ...SHOTS.slice(1).map((s) => [s.at - 0.08, "whoosh", 0.07] as [number, string, number]),
-    [1.84, "impact", 0.1], [2.8, "pop", 0.08], [3.44, "ding", 0.08],
-    [4.8, "pop", 0.07], [5.6, "impact", 0.09], [9.12, "impact", 0.11],
-    [9.9, "pop", 0.07], [10.64, "pop", 0.08], [13.64, "pop", 0.07], [15.56, "pop", 0.08],
-    [17.0, "pop", 0.07], [17.5, "pop", 0.07], [19.7, "pop", 0.07], [22.1, "impact", 0.1],
-    [23.3, "impact", 0.1], [24.3, "pop", 0.07], [25.7, "ding", 0.08],
+    [0.25, "impact", 0.11], [4.34, "impact", 0.1], [5.3, "pop", 0.08], [5.94, "ding", 0.08],
+    [7.3, "pop", 0.07], [8.1, "impact", 0.09], [11.62, "impact", 0.11],
+    [12.55, "pop", 0.08], [13.0, "impact", 0.09], [13.23, "pop", 0.07], [15.15, "pop", 0.08],
+    [16.6, "pop", 0.07], [17.1, "pop", 0.07], [19.3, "pop", 0.07], [21.7, "impact", 0.1],
+    [23.1, "ding", 0.08],
     [subAt - 0.1, "whoosh", 0.08], [tapT - 0.05, "tick", 0.13], [tapT + 0.15, "bell", 0.1],
   ];
-  const vp = 1 + 0.05 * Math.sin(t * 9);
   return (
     <AbsoluteFill style={{ background: "#000" }}>
       <style dangerouslySetInnerHTML={{ __html: fontCSS }} />
@@ -171,38 +170,40 @@ export const ShadowTga: React.FC = () => {
         return <Sequence key={i} from={f(s.at)} durationInFrames={f(e - s.at) + 1}><Gameplay s={s} dur={e - s.at} /></Sequence>;
       })}
 
-      {/* 0-2.55 final round */}
-      <PopBox t={t} a={1.84} b={2.55} y={1150} mode="zoom3d"><Pill bg={C.red} size={66}>🏆 FINAL ROUND!</Pill></PopBox>
-      {/* 2.6-4.6 The Game Awards — Players' Voice */}
-      <PopBox t={t} a={2.8} b={4.58} y={680} mode="zoom3d"><Badge size={58}>🏆 THE GAME AWARDS</Badge></PopBox>
-      <PopBox t={t} a={3.44} b={4.58} y={880} mode="up"><div style={T(96, { color: "#fff", textShadow: STROKE, letterSpacing: 3 })}>PLAYERS' VOICE</div></PopBox>
-      {/* 4.64-9.75 100% fan voted, you decide */}
-      <PopBox t={t} a={4.8} b={9.75} y={520} mode="up"><Pill bg="rgba(10,8,16,.9)" size={50}>👥 VOTED BY FANS</Pill></PopBox>
-      <PopBox t={t} a={5.6} b={9.75} y={720} mode="zoom3d"><div style={T(190, { color: C.yellow, textShadow: "0 10px 0 #7A2A00, 0 18px 34px rgba(0,0,0,.6)" })}>100%</div></PopBox>
-      <Stamp t={t} at={9.12} b={9.75} y={960} text="YOU DECIDE" color={C.green} size={96} />
-      {/* 9.8-16.7 dates */}
-      <PopBox t={t} a={9.9} b={16.7} y={470} mode="up"><Pill bg={C.red} size={50}>🗳️ VOTING CLOSES</Pill></PopBox>
+      {/* 0-2.4 voting closed */}
+      <PopBox t={t} a={0.25} b={2.42} y={760} mode="zoom3d"><div style={{ fontSize: 150, filter: "drop-shadow(0 10px 16px rgba(0,0,0,.7))" }}>🔒</div></PopBox>
+      <Stamp t={t} at={0.4} b={2.42} y={1000} text="VOTING CLOSED" size={92} />
+      {/* 2.5-4.9 final round */}
+      <PopBox t={t} a={4.34} b={5.05} y={1150} mode="zoom3d"><Pill bg={C.red} size={66}>🏆 FINAL ROUND!</Pill></PopBox>
+      {/* 5.1-7.1 The Game Awards — Players' Voice */}
+      <PopBox t={t} a={5.3} b={7.08} y={680} mode="zoom3d"><Badge size={58}>🏆 THE GAME AWARDS</Badge></PopBox>
+      <PopBox t={t} a={5.94} b={7.08} y={880} mode="up"><div style={T(96, { color: "#fff", textShadow: STROKE, letterSpacing: 3 })}>PLAYERS' VOICE</div></PopBox>
+      {/* 7.14-12.3 100% fan voted, you decided */}
+      <PopBox t={t} a={7.3} b={12.3} y={520} mode="up"><Pill bg="rgba(10,8,16,.9)" size={50}>👥 VOTED BY FANS</Pill></PopBox>
+      <PopBox t={t} a={8.1} b={12.3} y={720} mode="zoom3d"><div style={T(190, { color: C.yellow, textShadow: "0 10px 0 #7A2A00, 0 18px 34px rgba(0,0,0,.6)" })}>100%</div></PopBox>
+      <Stamp t={t} at={11.62} b={12.3} y={960} text="YOU DECIDED" color={C.green} size={92} />
+      {/* 12.43-16.3 voting closed Dec 9, winner Dec 10 */}
       <div style={{ position: "absolute", left: 0, right: 0, top: 0, bottom: 0 }}>
-        <PopBox t={t} a={10.64} b={16.7} y={740} mode="zoom3d"><div style={{ display: "flex", gap: 60, alignItems: "center" }}>
-          <DateCard mon="DEC" day="9" sub="9 PM ET" color={C.red} />
-          <div style={{ opacity: t > 15.5 ? 1 : 0, transform: `scale(${pop(t, 15.56)})` }}><DateCard mon="DEC" day="10" sub="LIVE SHOW" color={GOLD} /></div>
+        <PopBox t={t} a={12.55} b={16.3} y={720} mode="zoom3d"><div style={{ display: "flex", gap: 60, alignItems: "center" }}>
+          <div style={{ position: "relative" }}>
+            <DateCard mon="DEC" day="9" sub="VOTING" color={C.red} />
+            <div style={{ position: "absolute", left: -20, right: -20, top: 120, textAlign: "center", transform: `rotate(-14deg) scale(${pop(t, 13.0)})`, opacity: t > 13.0 ? 1 : 0 }}><span style={{ padding: "6px 18px", border: "6px solid #E5243B", borderRadius: 10, background: "rgba(255,255,255,.9)", ...T(46, { color: "#E5243B" }) }}>CLOSED</span></div>
+          </div>
+          <div style={{ opacity: t > 15.1 ? 1 : 0, transform: `scale(${pop(t, 15.15)})` }}><DateCard mon="DEC" day="10" sub="WINNER" color={GOLD} /></div>
         </div></PopBox>
       </div>
-      <PopBox t={t} a={13.64} b={16.7} y={1060} mode="pop"><Pill bg="rgba(10,8,16,.9)" size={46}>🏆 WINNER REVEALED LIVE</Pill></PopBox>
-      {/* 16.76-23.15 13 years, biggest fanbase */}
-      <PopBox t={t} a={17.0} b={23.1} y={690} mode="zoom3d">
+      <PopBox t={t} a={13.23} b={16.3} y={1050} mode="pop"><Pill bg="rgba(10,8,16,.9)" size={46}>🏆 WINNER REVEALED LIVE</Pill></PopBox>
+      {/* 16.35-22.75 13 years, biggest fanbase */}
+      <PopBox t={t} a={16.6} b={22.75} y={690} mode="zoom3d">
         <div style={{ width: 470, height: 470, borderRadius: 30, overflow: "hidden", border: `6px solid ${GOLD}`, boxShadow: `0 0 ${40 + 18 * Math.sin(t * 4)}px rgba(233,196,106,.7), ${SHADOW}` }}>
           <Img src={staticFile("shadowtga/art.jpg")} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
         </div>
       </PopBox>
-      <PopBox t={t} a={17.5} b={23.1} y={1000} mode="up"><Pill bg="rgba(10,8,16,.9)" size={46}>⏳ 13 YEARS OF WAITING</Pill></PopBox>
-      <PopBox t={t} a={19.7} b={23.1} y={1120} mode="pop"><Pill bg={C.purple} size={48}>🔥 BIGGEST FANBASE</Pill></PopBox>
-      <PopBox t={t} a={22.1} b={23.1} y={1250} mode="flash"><Pill bg={C.red} size={50}>🤔 CAN ANYTHING STOP IT?</Pill></PopBox>
-      {/* 23.2-25.55 vote now */}
-      <PopBox t={t} a={23.3} b={25.55} y={760} mode="zoom3d"><div style={{ transform: `scale(${vp})`, padding: "30px 70px", borderRadius: 80, background: `linear-gradient(180deg, ${C.green}, #15803D)`, boxShadow: `0 0 40px rgba(34,197,94,.8), ${SHADOW}`, ...T(100) }}>🗳️ VOTE NOW</div></PopBox>
-      <PopBox t={t} a={24.3} b={25.55} y={960} mode="pop"><Pill bg="rgba(10,8,16,.92)" size={48}>🔗 LINK IN DESCRIPTION</Pill></PopBox>
-      {/* 25.6-27.1 will GTA 6 win? */}
-      <PopBox t={t} a={25.7} b={27.1} y={1150} mode="zoom3d"><Pill bg={C.purple} size={60}>🏆 WILL GTA 6 WIN?</Pill></PopBox>
+      <PopBox t={t} a={17.1} b={22.75} y={1000} mode="up"><Pill bg="rgba(10,8,16,.9)" size={46}>⏳ 13 YEARS OF WAITING</Pill></PopBox>
+      <PopBox t={t} a={19.3} b={22.75} y={1120} mode="pop"><Pill bg={C.purple} size={48}>🔥 BIGGEST FANBASE</Pill></PopBox>
+      <PopBox t={t} a={21.7} b={22.75} y={1250} mode="flash"><Pill bg={C.red} size={50}>🤔 CAN ANYTHING BEAT IT?</Pill></PopBox>
+      {/* 22.95-24.5 will GTA 6 win? */}
+      <PopBox t={t} a={23.1} b={24.5} y={1150} mode="zoom3d"><Pill bg={C.purple} size={60}>🏆 WILL GTA 6 WIN?</Pill></PopBox>
       {t > subAt - 0.1 && (
         <div style={{ position: "absolute", left: 0, right: 0, top: 560, display: "flex", flexDirection: "column", alignItems: "center", gap: 30, opacity: p(t, subAt - 0.1, subAt + 0.2) }}>
           <div style={{ width: 300, height: 300, borderRadius: 40, overflow: "hidden", border: `5px solid ${C.purple2}`, boxShadow: `0 0 ${40 + 20 * Math.sin(t * 4)}px rgba(181,108,255,.8), ${SHADOW}`, transform: `scale(${pop(t, subAt)}) rotate(${(1 - pop(t, subAt)) * -20}deg)` }}>

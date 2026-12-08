@@ -36,6 +36,7 @@ import { ShadowCh4, CH4_DURATION } from "./promo/ShadowCh4";
 import { ShadowMh, MH_DURATION } from "./promo/ShadowMh";
 import { ShadowTga, TGA_DURATION } from "./promo/ShadowTga";
 import { ShadowTips1, TIPS1_DURATION } from "./promo/ShadowTips1";
+import { ShadowTips2, TIPS2_DURATION } from "./promo/ShadowTips2";
 import { ShadowJet, JET_DURATION } from "./promo/ShadowJet";
 import { ShadowBot, BOT_DURATION } from "./promo/ShadowBot";
 import { ShadowLan, LAN_DURATION } from "./promo/ShadowLan";
@@ -129,6 +130,7 @@ export const Root: React.FC = () => {
       <Composition id="ShadowMh" component={ShadowMh} width={1080} height={1920} fps={30} durationInFrames={Math.round(MH_DURATION * 30)} />
       <Composition id="ShadowTga" component={ShadowTga} width={1080} height={1920} fps={30} durationInFrames={Math.round(TGA_DURATION * 30)} />
       <Composition id="ShadowTips1" component={ShadowTips1} width={1080} height={1920} fps={30} durationInFrames={Math.round(TIPS1_DURATION * 30)} />
+      <Composition id="ShadowTips2" component={ShadowTips2} width={1080} height={1920} fps={30} durationInFrames={Math.round(TIPS2_DURATION * 30)} />
       <Composition id="ShadowJet" component={ShadowJet} width={1080} height={1920} fps={30} durationInFrames={Math.round(JET_DURATION * 30)} />
       <Composition id="ShadowBot" component={ShadowBot} width={1080} height={1920} fps={30} durationInFrames={Math.round(BOT_DURATION * 30)} />
       <Composition id="ShadowLan" component={ShadowLan} width={1080} height={1920} fps={30} durationInFrames={Math.round(LAN_DURATION * 30)} />

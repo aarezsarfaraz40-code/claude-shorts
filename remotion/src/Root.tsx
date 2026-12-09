@@ -5,6 +5,7 @@ import { GtaReel, GtaReelSchema } from "./reel/GtaReel";
 import { BazaarPromo, BAZAAR_DURATION } from "./promo/BazaarPromo";
 import { BazaarGifts, GIFTS_DURATION } from "./promo/BazaarGifts";
 import { BazaarGifts2, GIFTS2_DURATION, GIFTS2_FPS } from "./promo/BazaarGifts2";
+import { BazaarAd, AD_DURATION, AD_FPS } from "./promo/BazaarAd";
 import { BazaarCategories, CATS_DURATION, CATS_FPS } from "./promo/BazaarCategories";
 import { ShadowClip, SHADOW_DURATION } from "./promo/ShadowClip";
 import { ShadowDuo, DUO_DURATION } from "./promo/ShadowDuo";
@@ -139,6 +140,7 @@ export const Root: React.FC = () => {
       {(["story", "weather", "bugs", "wanted"] as const).map((id) => <Composition key={id} id={`HlShort-${id}`} component={HlShort} width={1080} height={1920} fps={30} durationInFrames={Math.round(hlShortDuration(id) * 30)} defaultProps={{ id }} />)}
       {(["casino", "son", "cut", "map"] as const).map((id) => <Composition key={id} id={`MapShort-${id}`} component={MapShort} width={1080} height={1920} fps={30} durationInFrames={Math.round(shortDuration(id) * 30)} defaultProps={{ id }} />)}
       <Composition id="ShadowClip" component={ShadowClip} width={1080} height={1920} fps={30} durationInFrames={Math.round(SHADOW_DURATION * 30)} />
+      <Composition id="BazaarAd" component={BazaarAd} width={1080} height={1920} fps={AD_FPS} durationInFrames={AD_DURATION * AD_FPS} />
       <Composition id="BazaarCategories" component={BazaarCategories} width={1080} height={1920} fps={CATS_FPS} durationInFrames={CATS_DURATION * CATS_FPS} />
       <Composition id="BazaarGifts2" component={BazaarGifts2} width={1080} height={1920} fps={GIFTS2_FPS} durationInFrames={GIFTS2_DURATION * GIFTS2_FPS} />
       <Composition id="BazaarGifts" component={BazaarGifts} width={1080} height={1920} fps={30} durationInFrames={GIFTS_DURATION * 30} />

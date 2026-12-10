@@ -178,3 +178,52 @@ export const Subscribe: React.FC<{ t: number; at: number; tap: number }> = ({ t,
     </div>
   );
 };
+
+// ---------- list helpers (numbered items) ----------
+export type ListItem = { a: number; b: number; src: string; accent: string };
+export const Dots: React.FC<{ t: number; items: ListItem[]; y?: number }> = ({ t, items, y = 285 }) => {
+  const v = vis(t, items[0].a, items[items.length - 1].b);
+  if (v <= 0) return null;
+  const cur = items.findIndex((it) => t >= it.a && t < it.b + 0.03);
+  return (
+    <div style={{ position: "absolute", left: 0, right: 0, top: y, display: "flex", justifyContent: "center", alignItems: "center", gap: 16, opacity: v }}>
+      {items.map((it, i) => {
+        const on = i === cur, done = t >= it.b;
+        const k = on ? pop(t, it.a) : 1;
+        return <div key={i} style={{ width: on ? 84 : 40, height: on ? 84 : 40, borderRadius: "50%", background: on ? C.yellow : done ? C.purple : "rgba(0,0,0,.6)", border: "4px solid #fff", boxShadow: SHADOW, display: "flex", alignItems: "center", justifyContent: "center", transform: `scale(${0.6 + 0.4 * k})`, ...T(on ? 48 : 22, { color: on ? "#111" : "#fff" }) }}>{on || done ? i + 1 : ""}</div>;
+      })}
+    </div>
+  );
+};
+export const Thumbs: React.FC<{ t: number; items: ListItem[]; a: number; b: number; top: number; numbered?: boolean }> = ({ t, items, a, b, top, numbered }) => {
+  const v = vis(t, a, b);
+  if (v <= 0) return null;
+  const rows = [items.slice(0, 4), items.slice(4)];
+  return (
+    <div style={{ position: "absolute", left: 0, right: 0, top, display: "flex", flexDirection: "column", alignItems: "center", gap: 22, opacity: v }}>
+      {rows.map((row, r) => (
+        <div key={r} style={{ display: "flex", gap: 18 }}>
+          {row.map((it, j) => {
+            const i = r * 4 + j;
+            const k = p(t, a + 0.05 + i * 0.05, a + 0.35 + i * 0.05, BOUNCE);
+            return (
+              <div key={i} style={{ position: "relative", width: 206, height: 130, borderRadius: 18, overflow: "hidden", boxShadow: `0 0 0 4px ${it.accent}, ${SHADOW}`, transform: `translateY(${(1 - k) * 600}px) rotate(${((i % 3) - 1) * 5 + Math.sin(t * 2 + i) * 2}deg)` }}>
+                <Img src={staticFile(it.src)} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+                {numbered && <div style={{ position: "absolute", left: 6, top: 6, width: 46, height: 46, borderRadius: "50%", background: C.yellow, display: "flex", alignItems: "center", justifyContent: "center", ...T(28, { color: "#111" }) }}>{i + 1}</div>}
+              </div>
+            );
+          })}
+        </div>
+      ))}
+    </div>
+  );
+};
+export const Poll: React.FC<{ t: number; at: number; b: number; y: number }> = ({ t, at, b, y }) => {
+  const v = vis(t, at, b);
+  if (v <= 0) return null;
+  return (
+    <div style={{ position: "absolute", left: 0, right: 0, top: y, display: "flex", justifyContent: "center", gap: 30, opacity: v }}>
+      {[["👍 YES", C.green], ["👎 NO", C.red]].map(([s, c], i) => <div key={i} style={{ padding: "16px 40px 20px", borderRadius: 26, background: c, boxShadow: `0 0 0 5px #fff, ${SHADOW}`, transform: `translateY(-50%) scale(${pop(t, at + 0.1 + i * 0.12)}) rotate(${(i ? 4 : -4) * Math.sin((t - at) * 3)}deg)`, ...T(60) }}>{s}</div>)}
+    </div>
+  );
+};

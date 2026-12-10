@@ -19,6 +19,9 @@ Owner is non-technical: reply in simple Roman Urdu, at most one question at a ti
   Do NOT generate a completely new AI image of the subject.
 - Remove other channels' watermarks / handles / logos (e.g. gta6latest, grandtheftauto6, incitable)
   from the cropped pictures.
+- "Movie/thing vs GTA 6" comparison pictures: show ONLY the real movie/source side. Never show the
+  page's GTA 6 look-alike half (often AI-made), and don't describe how it looks in game; just say
+  it is referenced in GTA 6 (e.g. a "✓ ALSO IN GTA 6" sticker).
 - If a reference has no usable picture for something, ask the owner before generating a new one.
 
 ## Audio, length, text

@@ -36,13 +36,13 @@ Would you grab it? 👇
 File: output/shadow_gta6_8_movie_references.mp4
 
 ### Thumbnail prompt
-Vertical 9:16 GTA 6 style thumbnail. Split-screen collage: left side classic movie vibes (hockey mask, floral shirt with sunglasses, creepy puppet on a TV), right side a GTA 6 style Vice City character copying each look, divided by a glowing diagonal neon line. Big bold text "MOVIE REFERENCES IN GTA 6" in yellow and white with black outline, a film-strip border. Cinematic, high contrast, no logos.
+Vertical 9:16 thumbnail. A collage of classic movie posters/scenes (crime, heist, horror, action vibes) arranged like a film strip over a neon pink Vice City sunset, each tile with a green "✓ IN GTA 6" sticker. Big bold text "MOVIE REFERENCES IN GTA 6" in yellow and white with black outline. Cinematic, high contrast, no logos.
 
 ### Title
 8 Movie References Hidden in GTA 6 🎬 (Fans Spotted!) #shorts
 
 ### Description
-GTA 6 is packed with movie references, and fans spotted them all. The 8 best: Scarface (floral shirt and shades), Heat (hockey-mask bank robber), Terminator 2 (hallway walk with a box), Breaking Bad (bald man, glasses and an RV), Miami Vice (pastel suit and sunglasses), The Ring (creepy crawl at the camera), Saw (menacing TV message) and Die Hard (vent crawl with a lighter). Plus 8 more, from Pulp Fiction to Pet Sematary. Note: these are fan-spotted, Rockstar has not confirmed them.
+GTA 6 is packed with movie references, and fans spotted them all. The 8 best: Scarface, Heat, Terminator 2, Breaking Bad, Miami Vice, The Ring, Saw and Die Hard. Every one of them has a nod hidden somewhere in GTA 6, plus 8 more, from Pulp Fiction to Pet Sematary. Note: these are fan-spotted, Rockstar has not confirmed them.
 
 #GTA6 #GTAVI #GTA6EasterEggs #MovieReferences #Shorts
 
@@ -54,8 +54,8 @@ Which reference did YOU spot first? 🎬 And which movie did I miss? Drop it bel
 
 ### Instagram caption
 8 movie references fans spotted in GTA 6 🎬👀
-🌺 Scarface · 🏒 Heat · 📦 Terminator 2 · 🚐 Breaking Bad
-🕶 Miami Vice · 👻 The Ring · 📺 Saw · 🔥 Die Hard
+Scarface · Heat · Terminator 2 · Breaking Bad
+Miami Vice · The Ring · Saw · Die Hard
 +8 more, from Pulp Fiction to Pet Sematary!
 (Fan-spotted, not confirmed by Rockstar)
 Which one did you spot? 👇

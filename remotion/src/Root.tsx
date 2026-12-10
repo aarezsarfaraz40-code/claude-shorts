@@ -46,6 +46,8 @@ import { ShadowBot, BOT_DURATION } from "./promo/ShadowBot";
 import { ShadowLan, LAN_DURATION } from "./promo/ShadowLan";
 import { ShadowDec8, DEC8_DURATION } from "./promo/ShadowDec8";
 import { ShadowLucia, LUCIA_DURATION } from "./promo/ShadowLucia";
+import { ShadowAnimals, ANIMALS_DURATION } from "./promo/ShadowAnimals";
+import { ShadowProperty, PROP_DURATION } from "./promo/ShadowProperty";
 
 export const Root: React.FC = () => {
   return (
@@ -143,6 +145,8 @@ export const Root: React.FC = () => {
       <Composition id="ShadowLan" component={ShadowLan} width={1080} height={1920} fps={30} durationInFrames={Math.round(LAN_DURATION * 30)} />
       <Composition id="ShadowDec8" component={ShadowDec8} width={1080} height={1920} fps={30} durationInFrames={Math.round(DEC8_DURATION * 30)} />
       <Composition id="ShadowLucia" component={ShadowLucia} width={1080} height={1920} fps={30} durationInFrames={Math.round(LUCIA_DURATION * 30)} />
+      <Composition id="ShadowAnimals" component={ShadowAnimals} width={1080} height={1920} fps={30} durationInFrames={Math.round(ANIMALS_DURATION * 30)} />
+      <Composition id="ShadowProperty" component={ShadowProperty} width={1080} height={1920} fps={30} durationInFrames={Math.round(PROP_DURATION * 30)} />
       {(["story", "weather", "bugs", "wanted"] as const).map((id) => <Composition key={id} id={`HlShort-${id}`} component={HlShort} width={1080} height={1920} fps={30} durationInFrames={Math.round(hlShortDuration(id) * 30)} defaultProps={{ id }} />)}
       {(["casino", "son", "cut", "map"] as const).map((id) => <Composition key={id} id={`MapShort-${id}`} component={MapShort} width={1080} height={1920} fps={30} durationInFrames={Math.round(shortDuration(id) * 30)} defaultProps={{ id }} />)}
       <Composition id="ShadowClip" component={ShadowClip} width={1080} height={1920} fps={30} durationInFrames={Math.round(SHADOW_DURATION * 30)} />

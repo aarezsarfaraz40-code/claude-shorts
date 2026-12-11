@@ -80,3 +80,6 @@ reels/pccrack/*.mp3
 remotion/public/shadowtips/*.mp4
 remotion/public/shadowjet/*.mp4
 remotion/public/shadowbot/*.mp4
+
+# Large derived source clips (rebuilt from owner uploads)
+remotion/public/shadowtga26/clip.mp4

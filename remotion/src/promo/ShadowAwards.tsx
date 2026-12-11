@@ -113,6 +113,20 @@ const NineRow: React.FC<{ t: number; at: number; b: number; y: number }> = ({ t,
   );
 };
 
+/** spinning trophy under a spotlight while we wait for the big one */
+const Spotlight: React.FC<{ t: number; at: number; b: number; y: number }> = ({ t, at, b, y }) => {
+  const v = vis(t, at, b, 0.15);
+  if (v <= 0) return null;
+  return (
+    <div style={{ position: "absolute", left: 0, right: 0, top: 0, bottom: 0, opacity: v }}>
+      <div style={{ position: "absolute", left: 540 - 300, top: 0, width: 600, height: y + 200, background: "linear-gradient(180deg, rgba(255,240,180,0) 0%, rgba(255,240,180,.28) 100%)", clipPath: "polygon(42% 0, 58% 0, 100% 100%, 0 100%)" }} />
+      <div style={{ position: "absolute", left: 0, right: 0, top: y, display: "flex", justifyContent: "center", transform: "translateY(-50%)" }}>
+        <div style={{ fontSize: 300, transform: `scale(${pop(t, at)}) rotateY(${(t - at) * 360}deg)`, filter: `drop-shadow(0 0 40px ${C.yellow})` }}>🏆</div>
+      </div>
+    </div>
+  );
+};
+
 export const ShadowAwards: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -155,9 +169,10 @@ export const ShadowAwards: React.FC = () => {
 
       {/* 22-25: the big one */}
       <Title t={t} at={22.08} b={25.05} y={320} size={74} text="AND THE BIG ONE..." hl={["BIG"]} />
-      <ImgCard t={t} a={22.1} b={25.05} src="shadowaw/poster.png" top={430} w={640} ratio={1080 / 1336} mode="flip" accent={C.yellow} zoomTo={{ at: 23.36, x: 0.5, y: 0.18, s: 2.1 }} />
+      <Spotlight t={t} at={22.1} b={23.4} y={780} />
+      <ImgCard t={t} a={23.36} b={25.05} src="shadowaw/a_goty.png" top={560} w={920} ratio={324 / 124} mode="drop" accent={C.yellow} />
       <Confetti t={t} at={23.36} b={25.05} />
-      <Stamp t={t} at={23.5} b={25.05} y={1300} text="GAME OF THE YEAR" color={C.yellow} size={70} rot={-4} />
+      <Stamp t={t} at={23.7} b={25.05} y={1080} text="🏆 #8" color={C.yellow} size={90} rot={-4} />
 
       {/* 25.1-27.9: 8 of 9 */}
       <Title t={t} at={25.12} b={27.95} y={560} size={96} text="8 WINS" hl={["8"]} />

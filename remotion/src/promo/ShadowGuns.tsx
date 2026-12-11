@@ -14,7 +14,6 @@ export const GUNS_DURATION = 34.4;
 const SHOTS = [F(0, 561.7), F(2.7, 668.4), F(5.55, 694.8), F(7.1, 754.6), F(8.15, 808.3), F(9.35, 859.3), F(10.85, 869.3), F(12.5, 909.3),
   F(13.7, 954.3), F(16.25, 984.3), F(17.9, 994.3), F(21.15, 1013.7), F(23.6, 1075.8), F(25.55, 1085.8), F(27.8, 1138.3), F(29.4, 1247.3), F(31.7, 1400.3)];
 const PAGES = makePages(GUNS_WORDS);
-const FULL = 1080 / 1422;
 
 /** one weapon tile at a time, slot-machine style, with a numbered tag */
 const WEAPONS: { a: number; b: number; src: string; r: number; name: string; col: string }[] = [
@@ -131,6 +130,47 @@ const Verdict: React.FC<{ t: number; at: number; b: number; y: number }> = ({ t,
   );
 };
 
+/** the map's weapon tiles fan out like a hand of cards (intro, replaces the full map picture) */
+const FAN = ["shadowguns/chainsaw.png", "shadowguns/gold.png", "shadowguns/minigun.png", "shadowguns/railgun.png", "shadowguns/flame.png"];
+const Fan: React.FC<{ t: number; at: number; b: number; top: number }> = ({ t, at, b, top }) => {
+  const v = vis(t, at, b);
+  if (v <= 0) return null;
+  const spread = p(t, at + 0.3, at + 1.1, BOUNCE);
+  const out = p(t, b - 0.3, b, IN);
+  return (
+    <div style={{ position: "absolute", left: 0, right: 0, top, height: 720, opacity: v }}>
+      {FAN.map((src, i) => {
+        const o = i - 2;
+        const k = p(t, at + i * 0.08, at + 0.45 + i * 0.08, BOUNCE);
+        return (
+          <div key={i} style={{ position: "absolute", left: 540 - 150, top: 40, width: 300, height: 230, borderRadius: 22, overflow: "hidden",
+            transform: `translateX(${[-165, -330, 0, 330, 165][i] * spread}px) translateY(${(1 - k) * 900 + out * 400 + [270, 0, 0, 0, 270][i] * spread}px) rotate(${[-5, -4, 0, 4, 5][i] * spread + Math.sin(t * 2 + i) * 1.5}deg)`, zIndex: 5 - Math.abs(o),
+            boxShadow: `0 0 0 5px #fff, 0 0 30px ${[C.orange, C.yellow, C.pink, C.blue, C.red][i]}, ${SHADOW}` }}>
+            <Img src={staticFile(src)} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+          </div>
+        );
+      })}
+    </div>
+  );
+};
+
+/** two tiles side by side with the magnifier scanning across */
+const Scan: React.FC<{ t: number; at: number; b: number; top: number }> = ({ t, at, b, top }) => {
+  const v = vis(t, at, b, 0.15);
+  if (v <= 0) return null;
+  const k = p(t, at + 0.1, at + 1.0);
+  return (
+    <div style={{ position: "absolute", left: 0, right: 0, top, display: "flex", justifyContent: "center", gap: 30, opacity: v }}>
+      {["shadowguns/chainsaw.png", "shadowguns/flame.png"].map((src, i) => (
+        <div key={i} style={{ width: 440, height: 320, borderRadius: 22, overflow: "hidden", boxShadow: `0 0 0 5px #fff, ${SHADOW}`, transform: `scale(${pop(t, at + i * 0.08)}) rotate(${i ? 3 : -3}deg)` }}>
+          <Img src={staticFile(src)} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+        </div>
+      ))}
+      <div style={{ position: "absolute", left: `${22 + 56 * k}%`, top: 160 + Math.sin(k * Math.PI * 2) * 40, fontSize: 190, transform: `translate(-50%,-50%) rotate(${-15 + 10 * Math.sin(t * 4)}deg) scale(${pop(t, at)})`, filter: "drop-shadow(0 10px 20px rgba(0,0,0,.6))" }}>🔍</div>
+    </div>
+  );
+};
+
 export const ShadowGuns: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -159,8 +199,8 @@ export const ShadowGuns: React.FC = () => {
 
       {/* 0-5.5: the viral map */}
       <Title t={t} at={0.1} b={5.5} y={320} size={84} text="THIS MAP WENT VIRAL 🔥" hl={["VIRAL"]} />
-      <ImgCard t={t} a={0.2} b={5.5} src="shadowguns/full.png" top={410} w={660} ratio={FULL} mode="flip" accent={C.orange} zoomTo={{ at: 2.8, x: 0.5, y: 0.1, s: 1.25 }} />
-      <Chip t={t} at={0.5} b={5.5} y={1330} bg={C.red} size={44} from="pop">🔎 FACT CHECK</Chip>
+      <Fan t={t} at={0.2} b={5.5} top={420} />
+      <Chip t={t} at={0.5} b={5.5} y={1080} bg={C.red} size={44} from="pop">🔎 FACT CHECK</Chip>
 
       {/* 5.6-10.85: the claims one by one */}
       <Title t={t} at={5.6} b={10.84} y={320} size={64} text="THE MAP CLAIMS 👇" hl={["CLAIMS"]} />
@@ -172,9 +212,7 @@ export const ShadowGuns: React.FC = () => {
 
       {/* 12.5-21.1: look closer, misspelled places */}
       <Title t={t} at={12.54} b={13.7} y={320} size={84} text="LOOK CLOSER" hl={["CLOSER"]} />
-      <ImgCard t={t} a={12.56} b={13.72} src="shadowguns/full.png" top={410} w={660} ratio={FULL} mode="zoom" accent={C.red} zoomTo={{ at: 12.7, x: 0.42, y: 0.38, s: 1.9 }}>
-        <Magnifier t={t} at={12.6} b={13.72} />
-      </ImgCard>
+      <Scan t={t} at={12.56} b={13.72} top={520} />
       <Title t={t} at={13.76} b={21.1} y={320} size={64} text="WRONG NAMES ON THE MAP" hl={["WRONG"]} />
       <Wrong t={t} at={13.76} strike={16.3} b={21.1} src="shadowguns/kelonida.png" ratio={235 / 48} w={720} top={440} rot={-2} />
       <Chip t={t} at={18.88} b={21.1} y={690} bg={C.green} size={52} from="left">✅ KELLY COUNTY</Chip>

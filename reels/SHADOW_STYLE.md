@@ -22,6 +22,11 @@ Owner is non-technical: reply in simple Roman Urdu, at most one question at a ti
 - "Movie/thing vs GTA 6" comparison pictures: show ONLY the real movie/source side. Never show the
   page's GTA 6 look-alike half (often AI-made), and don't describe how it looks in game; just say
   it is referenced in GTA 6 (e.g. a "✓ ALSO IN GTA 6" sticker).
+- NEVER put the whole screenshot / whole graphic / whole poster in the video (no full infographic,
+  full map-with-header, full poster, full tier-list). If the screenshot has several categories or
+  items (e.g. 5 categories, 8 awards, 13 weapons), crop each item/category out SEPARATELY and show
+  them one by one as their own cards. The full picture (with the page's logo, header, title text)
+  is never used, not even as an intro card.
 - If a reference has no usable picture for something, ask the owner before generating a new one.
 
 ## Audio, length, text

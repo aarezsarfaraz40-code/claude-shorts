@@ -9,11 +9,11 @@
 import React from "react";
 import { AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { DRV_WORDS } from "./shadowDrvWords";
-import { BOUNCE, C, Captions, Chip, CutFlash, F, Gameplay, ImgCard, SHADOW, STROKE, Stamp, Subscribe, T, Title, fontCSS, makePages, p, pop, vis } from "./popKit";
+import { BOUNCE, C, Captions, Chip, CutFlash, F, Gameplay, TR, BG_SOFT, ImgCard, SHADOW, STROKE, Stamp, Subscribe, T, Title, fontCSS, makePages, p, pop, vis } from "./popKit";
 
 export const DRV_DURATION = 36.3;
-export const DRV_SRC = [1536.5, 1365.0, 1395.5, 1403.5, 1451.0, 1454.5, 1458.0, 1515.5, 1368.5, 1288.5];
-const SHOTS = DRV_SRC.map((s, i) => F(i * 3.63, s));
+export const DRV_SRC: ["f" | "t", number][] = [["f", 189.5], ["t", 34], ["f", 213.5], ["f", 263], ["t", 28], ["f", 311], ["f", 335], ["t", 152], ["f", 460.5], ["f", 532.5]];
+const SHOTS = DRV_SRC.map(([k, s], i) => (k === "t" ? TR : F)(i * 3.63, s));
 const PAGES = makePages(DRV_WORDS);
 
 type Row = { icon: string; name: string; sub: string; on: number; set: number; from: number; to: number; max: number; label?: (v: number) => string };
@@ -129,7 +129,7 @@ export const ShadowDrv: React.FC = () => {
       <style dangerouslySetInnerHTML={{ __html: fontCSS }} />
       {SHOTS.map((x, i) => {
         const e = i + 1 < SHOTS.length ? SHOTS[i + 1].at : DRV_DURATION;
-        return <Sequence key={i} from={f(x.at)} durationInFrames={f(e - x.at) + 1}><Gameplay s={x} dur={e - x.at} /></Sequence>;
+        return <Sequence key={i} from={f(x.at)} durationInFrames={f(e - x.at) + 1}><Gameplay s={x} dur={e - x.at} grade={BG_SOFT} /></Sequence>;
       })}
       <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(0,0,0,.45), rgba(0,0,0,.12) 55%, rgba(0,0,0,.45))" }} />
       <CutFlash t={t} cuts={SHOTS.slice(1).map((x) => x.at)} />

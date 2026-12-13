@@ -24,6 +24,9 @@ export const SHADOW = "0 24px 50px rgba(0,0,0,.55)";
 // ---------- gameplay ----------
 export type Shot = { at: number; file: string; src: number; fx: number; srcW: number; srcH: number };
 export const F = (at: number, src: number, fx = 0.5): Shot => ({ at, file: "mapdoc/foot.mp4", src, fx, srcW: 1280, srcH: 720 });
+export const TR = (at: number, src: number, fx = 0.5): Shot => ({ at, file: "shadow6/trailer.mp4", src, fx, srcW: 1280, srcH: 576 });
+/** soft blur + dim so overlays read clearly over (re-used) background footage */
+export const BG_SOFT = "contrast(1.12) saturate(1.28) brightness(.8) sepia(.06) blur(5px)";
 export const G4 = (at: number, src: number, fx = 0.5): Shot => ({ at, file: "nikodoc/gta4.mp4", src, fx, srcW: 1280, srcH: 720 });
 export const Gameplay: React.FC<{ s: Shot; dur: number; grade?: string }> = ({ s, dur, grade = "contrast(1.14) saturate(1.32) brightness(1.04) sepia(.06)" }) => {
   const frame = useCurrentFrame();

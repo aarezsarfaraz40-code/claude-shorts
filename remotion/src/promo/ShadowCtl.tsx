@@ -8,11 +8,11 @@
 import React from "react";
 import { AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { CTL_WORDS } from "./shadowCtlWords";
-import { BOUNCE, C, Captions, Chip, CutFlash, Dots, F, Gameplay, ImgCard, SHADOW, STROKE, Stamp, Subscribe, T, Thumbs, Title, fontCSS, makePages, p, pop, vis } from "./popKit";
+import { BOUNCE, C, Captions, Chip, CutFlash, Dots, F, Gameplay, TR, BG_SOFT, ImgCard, SHADOW, STROKE, Stamp, Subscribe, T, Thumbs, Title, fontCSS, makePages, p, pop, vis } from "./popKit";
 
 export const CTL_DURATION = 40.4;
-export const CTL_SRC = [235.5, 738.5, 851.0, 1285.0, 1334.0, 1361.5, 1388.5, 1447.5, 1506.5, 1533.0, 1558.0];
-const SHOTS = CTL_SRC.map((s, i) => F(i * 3.67, s));
+export const CTL_SRC: ["f" | "t", number][] = [["f", 20], ["t", 10], ["f", 44], ["t", 18], ["f", 68], ["t", 38], ["f", 92], ["t", 56], ["f", 165.5], ["t", 88], ["t", 118]];
+const SHOTS = CTL_SRC.map(([k, s], i) => (k === "t" ? TR : F)(i * 3.67, s));
 const PAGES = makePages(CTL_WORDS);
 const TIPS = [
   { a: 3.55, b: 9.79, src: "shadowctl/flip.png", accent: C.pink },
@@ -185,7 +185,7 @@ export const ShadowCtl: React.FC = () => {
       <style dangerouslySetInnerHTML={{ __html: fontCSS }} />
       {SHOTS.map((x, i) => {
         const e = i + 1 < SHOTS.length ? SHOTS[i + 1].at : CTL_DURATION;
-        return <Sequence key={i} from={f(x.at)} durationInFrames={f(e - x.at) + 1}><Gameplay s={x} dur={e - x.at} /></Sequence>;
+        return <Sequence key={i} from={f(x.at)} durationInFrames={f(e - x.at) + 1}><Gameplay s={x} dur={e - x.at} grade={BG_SOFT} /></Sequence>;
       })}
       <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(0,0,0,.45), rgba(0,0,0,.12) 55%, rgba(0,0,0,.45))" }} />
       <CutFlash t={t} cuts={SHOTS.slice(1).map((x) => x.at)} />

@@ -8,11 +8,11 @@
 import React from "react";
 import { AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { PAWN_WORDS } from "./shadowPawnWords";
-import { BOUNCE, C, Captions, Chip, CutFlash, F, Gameplay, ImgCard, SHADOW, STROKE, Stamp, Subscribe, T, Title, fontCSS, makePages, p, pop, vis } from "./popKit";
+import { BOUNCE, C, Captions, Chip, CutFlash, F, Gameplay, TR, BG_SOFT, ImgCard, SHADOW, STROKE, Stamp, Subscribe, T, Title, fontCSS, makePages, p, pop, vis } from "./popKit";
 
 export const PAWN_DURATION = 30.2;
-export const PAWN_SRC = [655.5, 813.5, 918.0, 1117.5, 1141.5, 1163.5, 1292.0, 1375.5, 1461.5];
-const SHOTS = PAWN_SRC.map((s, i) => F(i * 3.36, s));
+export const PAWN_SRC: ["f" | "t", number][] = [["f", 412.5], ["t", 54], ["f", 484.5], ["t", 130], ["f", 508.5], ["t", 90], ["f", 580.5], ["t", 62], ["f", 635.5]];
+const SHOTS = PAWN_SRC.map(([k, s], i) => (k === "t" ? TR : F)(i * 3.36, s));
 const PAGES = makePages(PAWN_WORDS);
 
 /** hook: toilet with orbiting question marks */
@@ -148,7 +148,7 @@ export const ShadowPawn: React.FC = () => {
       <style dangerouslySetInnerHTML={{ __html: fontCSS }} />
       {SHOTS.map((x, i) => {
         const e = i + 1 < SHOTS.length ? SHOTS[i + 1].at : PAWN_DURATION;
-        return <Sequence key={i} from={f(x.at)} durationInFrames={f(e - x.at) + 1}><Gameplay s={x} dur={e - x.at} /></Sequence>;
+        return <Sequence key={i} from={f(x.at)} durationInFrames={f(e - x.at) + 1}><Gameplay s={x} dur={e - x.at} grade={BG_SOFT} /></Sequence>;
       })}
       <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(0,0,0,.45), rgba(0,0,0,.12) 55%, rgba(0,0,0,.45))" }} />
       <CutFlash t={t} cuts={SHOTS.slice(1).map((x) => x.at)} />

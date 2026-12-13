@@ -8,11 +8,11 @@
 import React from "react";
 import { AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { MIS_WORDS } from "./shadowMisWords";
-import { BOUNCE, C, Captions, Chip, CutFlash, Dots, F, Gameplay, ImgCard, SHADOW, STROKE, Stamp, Subscribe, T, Thumbs, Title, fontCSS, makePages, p, pop, vis } from "./popKit";
+import { BOUNCE, C, Captions, Chip, CutFlash, Dots, F, Gameplay, TR, BG_SOFT, ImgCard, SHADOW, STROKE, Stamp, Subscribe, T, Thumbs, Title, fontCSS, makePages, p, pop, vis } from "./popKit";
 
 export const MIS_DURATION = 43.6;
-export const MIS_SRC = [235.5, 738.5, 851.0, 1285.0, 1334.0, 1361.5, 1388.5, 1447.5, 1506.5, 1533.0, 1558.0, 922.0];
-const SHOTS = MIS_SRC.map((s, i) => F(i * 3.63, s));
+export const MIS_SRC: ["f" | "t", number][] = [["f", 663.5], ["t", 6], ["f", 687.5], ["t", 20], ["f", 735.5], ["t", 36], ["f", 842.5], ["t", 82], ["f", 914.5], ["t", 140], ["f", 962.5], ["t", 142]];
+const SHOTS = MIS_SRC.map(([k, s], i) => (k === "t" ? TR : F)(i * 3.63, s));
 const PAGES = makePages(MIS_WORDS);
 const s = (x: number) => x / 1.15;
 const ITEMS = [
@@ -170,7 +170,7 @@ export const ShadowMis: React.FC = () => {
       <style dangerouslySetInnerHTML={{ __html: fontCSS }} />
       {SHOTS.map((x, i) => {
         const e = i + 1 < SHOTS.length ? SHOTS[i + 1].at : MIS_DURATION;
-        return <Sequence key={i} from={f(x.at)} durationInFrames={f(e - x.at) + 1}><Gameplay s={x} dur={e - x.at} /></Sequence>;
+        return <Sequence key={i} from={f(x.at)} durationInFrames={f(e - x.at) + 1}><Gameplay s={x} dur={e - x.at} grade={BG_SOFT} /></Sequence>;
       })}
       <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(0,0,0,.45), rgba(0,0,0,.12) 55%, rgba(0,0,0,.45))" }} />
       <CutFlash t={t} cuts={SHOTS.slice(1).map((x) => x.at)} />

@@ -4,8 +4,12 @@ Owner is non-technical: reply in simple Roman Urdu, at most one question at a ti
 
 ## Edit format (ALWAYS)
 - Full-screen colour-graded GTA gameplay keeps playing in the background the whole reel
-  (`mapdoc/foot.mp4`, `shadow6/trailer.mp4`, `nikodoc/gta4.mp4`). Never reuse a footage moment
-  that an earlier reel already used (check every `SHOTS` array in `remotion/src/promo/`).
+  (`mapdoc/foot.mp4`, `shadow6/trailer.mp4`, `nikodoc/gta4.mp4`). UPDATED (owner, Dec 13):
+  re-using footage moments from earlier reels is FINE — mix gameplay-leak clips (`F(...)`) with
+  trailer shots (`TR(...)`) in the same reel. Pick clean, non-underwater moments (prefer driving
+  shots for driving topics; skip trailer logo/title cards).
+- Behind the animations the background is softly blurred + dimmed: pass `grade={BG_SOFT}` to
+  `<Gameplay>` (from popKit) so the overlays read clearly.
 - Pictures pop in as SMALL cards over the gameplay, with text/chips/stamps below them and
   animated captions at the bottom. Shared pieces: `remotion/src/promo/popKit.tsx`
   (templates: `ShadowG4.tsx`, `ShadowRefs.tsx`, `ShadowJug.tsx`, `ShadowCh3.tsx`).

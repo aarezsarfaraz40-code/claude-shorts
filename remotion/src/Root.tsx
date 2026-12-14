@@ -74,6 +74,10 @@ import { ShadowCheetah, CHEETAH_DURATION } from "./promo/ShadowCheetah";
 import { ShadowQuest, QUEST_DURATION } from "./promo/ShadowQuest";
 import { ShadowVig, VIG_DURATION } from "./promo/ShadowVig";
 import { ShadowHc, HC_DURATION } from "./promo/ShadowHc";
+import { ShadowTiny, TINY_DURATION } from "./promo/ShadowTiny";
+import { ShadowOutfit, FIT_DURATION } from "./promo/ShadowOutfit";
+import { ShadowWs, WS_DURATION } from "./promo/ShadowWs";
+import { ShadowLoc, LOC_DURATION } from "./promo/ShadowLoc";
 import { AwardsDoc, AW_DOC_DURATION } from "./promo/AwardsDoc";
 
 export const Root: React.FC = () => {
@@ -200,6 +204,10 @@ export const Root: React.FC = () => {
       <Composition id="ShadowQuest" component={ShadowQuest} width={1080} height={1920} fps={30} durationInFrames={Math.round(QUEST_DURATION * 30)} />
       <Composition id="ShadowVig" component={ShadowVig} width={1080} height={1920} fps={30} durationInFrames={Math.round(VIG_DURATION * 30)} />
       <Composition id="ShadowHc" component={ShadowHc} width={1080} height={1920} fps={30} durationInFrames={Math.round(HC_DURATION * 30)} />
+      <Composition id="ShadowTiny" component={ShadowTiny} width={1080} height={1920} fps={30} durationInFrames={Math.round(TINY_DURATION * 30)} />
+      <Composition id="ShadowOutfit" component={ShadowOutfit} width={1080} height={1920} fps={30} durationInFrames={Math.round(FIT_DURATION * 30)} />
+      <Composition id="ShadowWs" component={ShadowWs} width={1080} height={1920} fps={30} durationInFrames={Math.round(WS_DURATION * 30)} />
+      <Composition id="ShadowLoc" component={ShadowLoc} width={1080} height={1920} fps={30} durationInFrames={Math.round(LOC_DURATION * 30)} />
       <Composition id="AwardsDoc" component={AwardsDoc} width={1920} height={1080} fps={30} durationInFrames={Math.round(AW_DOC_DURATION * 30)} />
       {(["story", "weather", "bugs", "wanted"] as const).map((id) => <Composition key={id} id={`HlShort-${id}`} component={HlShort} width={1080} height={1920} fps={30} durationInFrames={Math.round(hlShortDuration(id) * 30)} defaultProps={{ id }} />)}
       {(["casino", "son", "cut", "map"] as const).map((id) => <Composition key={id} id={`MapShort-${id}`} component={MapShort} width={1080} height={1920} fps={30} durationInFrames={Math.round(shortDuration(id) * 30)} defaultProps={{ id }} />)}

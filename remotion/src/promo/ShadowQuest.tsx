@@ -4,26 +4,26 @@
  * from the reference (no infographic/header/watermark/handles).
  * New bits: crossed-out map pin hook, quest-journal panel with steps ticking off, shaking gift box that bursts
  * open to reveal the reward, numbered quest-thumb outro.
- * Mike VO (sped 1.2x), NO music, quiet SFX.
+ * Mike VO (shortened script, sped 1.2x), NO music, quiet SFX.
  */
 import React from "react";
 import { AbsoluteFill, Audio, Img, Sequence, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { QUEST_WORDS } from "./shadowQuestWords";
 import { BG_SOFT, BOUNCE, C, CardMode, Captions, Chip, CutFlash, Dots, F, Gameplay, ImgCard, ListItem, SHADOW, STROKE, Subscribe, T, TR, Thumbs, Title, fontCSS, makePages, p, pop, vis } from "./popKit";
 
-export const QUEST_DURATION = 45.8;
-export const QUEST_SRC: ["f" | "t", number][] = [["t", 14], ["f", 68], ["t", 36], ["f", 92], ["t", 62], ["f", 287], ["t", 82], ["f", 436.5], ["t", 106], ["f", 580.5], ["t", 134], ["f", 711.5], ["t", 150]];
+export const QUEST_DURATION = 41.1;
+export const QUEST_SRC: ["f" | "t", number][] = [["t", 14], ["f", 68], ["t", 36], ["f", 92], ["t", 62], ["f", 287], ["t", 82], ["f", 436.5], ["t", 106], ["f", 580.5], ["t", 134], ["f", 711.5]];
 const SHOTS = QUEST_SRC.map(([k, s], i) => (k === "t" ? TR : F)(i * 3.55, s));
 const PAGES = makePages(QUEST_WORDS);
 const s = (x: number) => x / 1.2;
 
 type Q = { name: string; size: number; loc: string; steps: [number, string][]; reward: string; at: number; ratio: number; accent: string; mode: CardMode };
 const QS: Q[] = [
-  { name: "1. THE FURRY ESCAPE", size: 60, loc: "CROSSTOWN · MIRAMAR DRIVE", steps: [[7.28, "🦊 GIVE THE FOX A RIDE"], [8.32, "🌙 BETWEEN 9 PM – 4 AM"], [10.4, "⭐ LOSE 3 STARS"], [11.92, "📦 LOOT THEIR HIDEOUT"]], reward: "UNIQUE FURRY SMG", at: 13.04, ratio: 2.47, accent: C.pink, mode: "flip" },
-  { name: "2. BULLETPROOF UNDIES", size: 58, loc: "BALSERO · GRIFFIN SHOOTING RANGE", steps: [[19.2, "🎯 SHOW OFF YOUR AIM"], [20.24, "🤝 MEET JACKSON"], [21.28, "🔫 DO THE SHOOTING DEMO"]], reward: "UP TO $10,000", at: 22.32, ratio: 2.25, accent: C.green, mode: "swing" },
-  { name: "3. HUNTER IN A DEER SUIT", size: 54, loc: "THE SWAMPS · RANDOM EVENT", steps: [[28.16, "🔊 FOLLOW THE GUNSHOT"], [29.32, "🚑 RUSH 2 HUNTERS TO HOSPITAL"]], reward: "HUNTER'S LAIRD 350", at: 30.88, ratio: 3.63, accent: C.orange, mode: "drop" },
-  { name: "4. VR GAMER'S HOUSE", size: 60, loc: "KEY LENTO · NW OF MANATEE'S REST", steps: [[35.44, "🧭 HOUSE NW OF MANATEE'S REST"], [37.36, "🏠 ONLY WHEN THE GAMER IS HOME"]], reward: "WATCH + CASH + ANIME CAR", at: 39.2, ratio: 2.87, accent: C.purple2, mode: "zoom" },
-  { name: "5. DUMPSTER LAWYER", size: 62, loc: "BAYSIDE · UNCLE JACK'S LIQUOR", steps: [[44.4, "🗑️ FIND HIM AT A DUMPSTER"], [46.24, "🤲 GIVE HIM WHAT HE ASKS FOR"]], reward: "FULL-AUTO PISTOL", at: 47.52, ratio: 1.68, accent: C.blue, mode: "unfold" },
+  { name: "1. THE FURRY ESCAPE", size: 60, loc: "CROSSTOWN · MIRAMAR DRIVE", steps: [[7.2, "🦊 GIVE THE FOX A RIDE"], [8.24, "🌙 BETWEEN 9 PM – 4 AM"], [10.16, "⭐ LOSE 3 STARS"], [11.44, "📦 LOOT THEIR HIDEOUT"]], reward: "UNIQUE FURRY SMG", at: 12.56, ratio: 2.47, accent: C.pink, mode: "flip" },
+  { name: "2. BULLETPROOF UNDIES", size: 58, loc: "BALSERO · GRIFFIN SHOOTING RANGE", steps: [[17.84, "🎯 SHOW OFF YOUR AIM"], [18.96, "🤝 MEET JACKSON"]], reward: "UP TO $10,000", at: 20.0, ratio: 2.25, accent: C.green, mode: "swing" },
+  { name: "3. HUNTER IN A DEER SUIT", size: 54, loc: "THE SWAMPS · RANDOM EVENT", steps: [[25.8, "🔊 FOLLOW THE GUNSHOT"], [26.88, "🚑 RUSH 2 HUNTERS TO HOSPITAL"]], reward: "HUNTER'S LAIRD 350", at: 28.4, ratio: 3.63, accent: C.orange, mode: "drop" },
+  { name: "4. VR GAMER'S HOUSE", size: 60, loc: "KEY LENTO · NW OF MANATEE'S REST", steps: [[32.4, "🧭 HOUSE NW OF MANATEE'S REST"], [34.24, "🏠 ONLY WHEN THE GAMER IS HOME"]], reward: "WATCH + CASH + ANIME CAR", at: 35.44, ratio: 2.87, accent: C.purple2, mode: "zoom" },
+  { name: "5. DUMPSTER LAWYER", size: 62, loc: "BAYSIDE · UNCLE JACK'S LIQUOR", steps: [[40.16, "🗑️ FIND HIM AT A DUMPSTER"], [41.04, "🤲 GIVE HIM WHAT HE ASKS FOR"]], reward: "FULL-AUTO PISTOL", at: 42.32, ratio: 1.68, accent: C.blue, mode: "unfold" },
 ];
 
 /** crossed-out map pin */
@@ -99,8 +99,8 @@ export const ShadowQuest: React.FC = () => {
   const { fps } = useVideoConfig();
   const t = frame / fps;
   const f = (x: number) => Math.round(x * fps);
-  const stop = 43.1, subAt = 43.2, tapT = 44.4;
-  const SEC = [4.24, 15.28, 24.64, 33.2, 42.32, 49.36].map(s);
+  const stop = 38.4, subAt = 38.5, tapT = 39.7;
+  const SEC = [4.16, 14.16, 22.32, 30.32, 38.56, 43.92].map(s);
   const ITEMS: ListItem[] = QS.map((q, i) => ({ a: SEC[i], b: SEC[i + 1], src: `shadowquest/q${i + 1}.png`, accent: q.accent }));
   const SFX: [number, string, number][] = [
     ...SHOTS.slice(1).map((x) => [x.at - 0.08, "whoosh", 0.07] as [number, string, number]),
@@ -140,7 +140,7 @@ export const ShadowQuest: React.FC = () => {
       })}
 
       {/* outro */}
-      <Title t={t} at={SEC[5]} b={stop} y={560} size={58} text="WHICH DID YOU MISS? 👇" hl={["MISS?"]} />
+      <Title t={t} at={SEC[5]} b={stop} y={560} size={62} text="WHICH DID YOU MISS?" hl={["MISS?"]} />
       <Thumbs t={t} items={ITEMS} a={SEC[5]} b={stop} top={720} numbered />
 
       <Subscribe t={t} at={subAt} tap={tapT} />

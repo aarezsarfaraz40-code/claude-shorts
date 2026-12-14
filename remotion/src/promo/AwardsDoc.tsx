@@ -23,7 +23,7 @@ const G = (part: string, x: number) => {
   return pc[3] + x - pc[1];
 };
 const PC = (i: number) => ({ at: PIECES[i][3], end: PIECES[i][3] + PIECES[i][2] - PIECES[i][1] });
-const CLIP1 = PC(6), CLIP2 = PC(9);
+const CLIP1 = PC(9), CLIP2 = PC(12);
 const GOTY_REVEAL = CLIP2.at + 5.06; // "Grand Theft Auto VI" in the clip
 const CLIP1_WORDS: [string, number, number][] = [["AND", 0, 0.6], ["THE", 0.6, 0.76], ["GAME", 0.76, 1.32], ["AWARD", 1.32, 1.72], ["GOES", 1.72, 2.1], ["TO", 2.1, 2.7], ["MANNI", 2.7, 3.8], ["L.", 4.92, 5.16], ["PEREZ!", 5.5, 6.2]];
 const CLIP2_WORDS: [string, number, number][] = [["AND", 1.68, 2.18], ["THE", 2.18, 2.28], ["GAME", 2.28, 2.52], ["OF", 2.52, 2.68], ["THE", 2.68, 2.78], ["YEAR", 2.78, 3.04], ["IS...", 3.04, 3.6], ["GRAND", 5.06, 5.28], ["THEFT", 5.28, 5.58], ["AUTO", 5.58, 5.8], ["VI!", 5.8, 6.3]];
@@ -34,7 +34,7 @@ const ALL_WORDS: [string, number, number][] = [
 ].sort((a, b) => a[1] - b[1]);
 
 // chapters: [piece index, number, title]
-const CHAPTERS: [number, string, string][] = [[1, "1", "THE ROAD TO THE SHOW"], [2, "2", "THE NOMINATIONS"], [3, "3", "THE PLAYERS' VOICE"], [4, "4", "THE WINS, ONE BY ONE"], [5, "5", "LUCIA'S BIG WIN"], [8, "6", "GAME OF THE YEAR"], [11, "7", "THE RECORD"], [12, "8", "WHAT'S NEXT?"]];
+const CHAPTERS: [number, string, string][] = [[1, "1", "THE ROAD TO THE SHOW"], [2, "2", "THE NOMINATIONS"], [4, "3", "THE PLAYERS' VOICE"], [5, "4", "THE WINS, ONE BY ONE"], [8, "5", "LUCIA'S BIG WIN"], [11, "6", "GAME OF THE YEAR"], [14, "7", "THE RECORD"], [17, "8", "WHAT'S NEXT?"]];
 
 // award list (label crops from the owner's poster)
 const AW = { pc: "a_pc", act: "a_act", audio: "a_audio", music: "a_music", nar: "a_nar", dir: "a_dir", perf: "a_perf", goty: "a_goty" };
@@ -48,7 +48,7 @@ const FOOT = [20, 44, 68, 92, 140, 165.5, 189.5, 213.5, 239, 263, 287, 311, 335,
 const TRL = [6, 8, 10, 14, 18, 20, 22, 28, 34, 36, 38, 46, 50, 54, 56, 58, 62, 66, 82, 84, 86, 88, 90, 96, 106, 118, 120, 130, 134, 138, 140, 142, 146, 148, 150, 152];
 const STEP = 4.2;
 const shotAt = (i: number): { file: string; src: number } => (i % 2 ? { file: "shadow6/trailer.mp4", src: TRL[(i * 7) % TRL.length] } : { file: "mapdoc/foot.mp4", src: FOOT[(i * 5) % FOOT.length] });
-const NSHOTS = Math.ceil(300 / STEP);
+const NSHOTS = Math.ceil(330 / STEP);
 
 const Bg: React.FC<{ i: number }> = ({ i }) => {
   const frame = useCurrentFrame();
@@ -262,7 +262,7 @@ const Counter: React.FC<{ t: number; a: number; b: number; y: number; to: number
   );
 };
 /** nominations board 3x3 */
-const NOMS = ["goty", "dir", "nar", "perf", "music", "audio", "act", "pc", "?"];
+const NOMS = ["goty", "dir", "nar", "perf", "music", "audio", "act", "pc", "art"];
 const Board: React.FC<{ t: number; a: number; b: number; hi: [number, string][] }> = ({ t, a, b, hi }) => {
   const v = vis(t, a, b);
   if (v <= 0) return null;
@@ -275,10 +275,32 @@ const Board: React.FC<{ t: number; a: number; b: number; hi: [number, string][] 
         const lit = cur === k;
         return (
           <div key={i} style={{ height: 170, borderRadius: 22, background: "#0d0a16", overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: lit ? `0 0 0 6px ${GOLD}, 0 0 50px ${GOLD}` : `0 0 0 3px ${GOLD}55, ${SHADOW}`, transform: `perspective(1000px) rotateX(${(1 - kk) * 90}deg) scale(${lit ? 1.06 : cur ? 0.96 : 1})`, opacity: cur && !lit ? 0.55 : 1 }}>
-            {k === "?" ? <div style={T(80, { color: "#777" })}>?</div> : <Img src={staticFile(`shadowaw/${AW[k as keyof typeof AW]}.png`)} style={{ width: "100%", height: "100%", objectFit: "contain" }} />}
+            {k === "art" ? <div style={T(46, { color: "#bbb", textAlign: "center", lineHeight: 1.1 })}>BEST ART<br />DIRECTION</div> : <Img src={staticFile(`shadowaw/${AW[k as keyof typeof AW]}.png`)} style={{ width: "100%", height: "100%", objectFit: "contain" }} />}
           </div>
         );
       })}
+    </div>
+  );
+};
+/** jury vs public split */
+const VoteBar: React.FC<{ t: number; a: number; b: number; y: number; k: number; k2: number }> = ({ t, a, b, y, k, k2 }) => {
+  const v = vis(t, a, b);
+  if (v <= 0) return null;
+  const g1 = p(t, k, k + 1.2), g2 = p(t, k2, k2 + 0.8);
+  return (
+    <div style={{ position: "absolute", left: 260, top: y, width: 1400, opacity: v, transform: `scale(${pop(t, a)})` }}>
+      <div style={{ display: "flex", height: 150, borderRadius: 26, overflow: "hidden", boxShadow: `0 0 0 4px ${GOLD}88, ${SHADOW}`, background: "rgba(10,8,16,.85)" }}>
+        <div style={{ width: `${90 * g1}%`, background: `linear-gradient(90deg, ${GOLD}, ${GOLD2})`, display: "flex", alignItems: "center", justifyContent: "center" }}>
+          {g1 > 0.6 && <span style={T(64, { color: "#111" })}>90% JURY ⚖️</span>}
+        </div>
+        <div style={{ width: `${10 * g2}%`, background: C.purple, display: "flex", alignItems: "center", justifyContent: "center" }}>
+          {g2 > 0.6 && <span style={T(44)}>10%</span>}
+        </div>
+      </div>
+      <div style={{ display: "flex", justifyContent: "space-between", marginTop: 24 }}>
+        <span style={T(40, { opacity: g1, textShadow: STROKE })}>GAMING MEDIA JURY</span>
+        <span style={T(40, { opacity: g2, textShadow: STROKE, color: GOLD2 })}>PUBLIC VOTE 🗳️</span>
+      </div>
     </div>
   );
 };
@@ -433,6 +455,7 @@ export const AwardsDoc: React.FC = () => {
   const t = frame / fps;
   const f = (x: number) => Math.round(x * fps);
   const a = (x: number) => G("a", x), bb = (x: number) => G("b", x), c = (x: number) => G("c", x);
+  const d = (x: number) => G("d", x), e = (x: number) => G("e", x), ff = (x: number) => G("f", x);
   const P = (i: number) => PC(i);
   const subAt = c(54.34), tapT = c(55.54) + 0.4;
 
@@ -476,23 +499,34 @@ export const AwardsDoc: React.FC = () => {
       <Timeline t={t} a={P(1).at} b={P(1).end + 0.4} y={660} nodes={[[a(28.48), "2013", "GTA V RELEASES"], [a(36.84), "2023", "TRAILER 1"], [a(44.5), "NOV 2026", "GTA 6 LAUNCHES"], [a(53.82), "DEC 10", "THE GAME AWARDS"]]} />
 
       {/* ===== CH2 nominations ===== */}
-      <Board t={t} a={a(57.6)} b={P(2).end + 0.4} hi={[[a(64.66), "goty"], [a(67.98), "perf"]]} />
+      <Board t={t} a={a(57.6)} b={P(2).end + 0.25} hi={[[a(64.66), "goty"], [a(67.98), "perf"]]} />
       <Pill t={t} a={a(63.06)} b={a(67.9)} y={160} size={46} bg={GOLD} color="#111">9 NOMINATIONS</Pill>
-      <Pill t={t} a={a(70.36)} b={P(2).end + 0.4} y={160} size={42} bg={C.red}>LUCIA VS STARS FROM RESIDENT EVIL & 007 FIRST LIGHT</Pill>
+      <Pill t={t} a={a(70.36)} b={P(2).end + 0.25} y={160} size={42} bg={C.red}>LUCIA VS STARS FROM RESIDENT EVIL & 007 FIRST LIGHT</Pill>
+
+      {/* D: GOTY rivals + jury split */}
+      <Txt t={t} a={P(3).at} b={d(11.5)} y={150} size={58} color={GOLD2}>GAME OF THE YEAR NOMINEES</Txt>
+      {([["n1", 2.64, "007 FIRST LIGHT"], ["n2", 4.4, "CONTROL RESONANT"], ["n3", 1.44, "GTA VI"], ["n4", 5.76, "PHANTOM BLADE ZERO"], ["n5", 7.2, "RESIDENT EVIL REQUIEM"], ["n6", 9.04, "ZELDA: OCARINA OF TIME"]] as [string, number, string][]).map(([k, s0, lab], i) => (
+        <React.Fragment key={k}>
+          <Card t={t} a={d(s0)} b={d(11.5)} x={560 + (i % 3) * 400} y={i < 3 ? 350 : 700} w={250} ratio={1} src={`awdoc/${k}.jpg`} mode={(["drop", "flip", "zoom", "slideL", "drop", "slideR"] as const)[i]} ring={k === "n3" ? GOLD : "rgba(255,255,255,.55)"} />
+          <Txt t={t} a={d(s0) + 0.2} b={d(11.5)} x={560 + (i % 3) * 400} y={i < 3 ? 505 : 855} size={26} color={k === "n3" ? GOLD2 : "#fff"} w={390}>{lab}</Txt>
+        </React.Fragment>
+      ))}
+      <Txt t={t} a={d(11.68)} b={P(3).end + 0.3} y={250} size={64}>WHO PICKS THE WINNERS?</Txt>
+      <VoteBar t={t} a={d(13.5)} b={P(3).end + 0.3} y={480} k={d(14.16)} k2={d(17.44)} />
 
       {/* ===== CH3 players' voice ===== */}
-      <Card t={t} a={P(3).at} b={P(3).end + 0.4} x={560} y={330} w={700} ratio={2.69} src="shadowaw/a_pc.png" fit="contain" bg="#0d0a16" mode="slideL" />
-      <Txt t={t} a={a(77.76)} b={P(3).end + 0.4} x={560} y={560} size={46} w={800}>100% VOTED BY FANS</Txt>
+      <Card t={t} a={P(4).at} b={P(4).end + 0.4} x={560} y={330} w={700} ratio={2.69} src="shadowaw/a_pc.png" fit="contain" bg="#0d0a16" mode="slideL" />
+      <Txt t={t} a={a(77.76)} b={P(4).end + 0.4} x={560} y={560} size={46} w={800}>100% VOTED BY FANS</Txt>
       <Stamp t={t} at={a(79.64)} b={a(83.8)} x={560} y={720} text="NO JUDGES ⚖️" color={C.red} size={70} />
       <Txt t={t} a={a(80.8)} b={a(83.8)} x={560} y={840} size={44} color={GOLD2} w={800}>JUST YOU 👆</Txt>
       <Donut t={t} a={a(77.76)} b={a(83.8)} x={1360} y={460} />
-      <Bracket t={t} a={a(83.92)} b={P(3).end + 0.4} x={1360} y={460} lock={a(85.02)} win={a(90.88)} />
+      <Bracket t={t} a={a(83.92)} b={P(4).end + 0.4} x={1360} y={460} lock={a(85.02)} win={a(90.88)} />
       <Stamp t={t} at={a(88.6)} b={a(90.8)} x={560} y={760} text="SPOILER…" color={GOLD} size={64} />
       <Confetti t={t} a={a(90.88)} />
 
       {/* ===== CH4 wins ===== */}
       <Pill t={t} a={a(96.96)} b={a(98.1)} y={420} size={56} bg={GOLD} color="#111">LET'S COUNT THEM 👇</Pill>
-      {([["act", 98.18, 105.1], ["audio", 105.2, 112.9], ["music", 113.02, 118.9], ["nar", 118.98, 125.85], ["dir", 125.94, 130.4]] as [keyof typeof AW, number, number][]).map(([k, s0, e0], i) => (
+      {([["act", 98.18, 105.1], ["audio", 105.2, 112.9], ["music", 113.02, 118.9], ["nar", 118.98, 125.6], ["dir", 125.94, 130.4]] as [keyof typeof AW, number, number][]).map(([k, s0, e0], i) => (
         <Card key={k} t={t} a={a(s0)} b={a(e0)} x={W / 2} y={250} w={760} ratio={3.1} src={`shadowaw/${AW[k]}.png`} fit="contain" bg="#0d0a16" mode={i % 2 ? "slideR" : "slideL"} />
       ))}
       <Card t={t} a={a(100.4)} b={a(105.1)} x={W / 2} y={560} w={330} ratio={1.15} src="shadowaw/art.png" mode="zoom" ring={C.orange} />
@@ -503,59 +537,80 @@ export const AwardsDoc: React.FC = () => {
       <Pill t={t} a={a(106.98)} b={a(112.9)} y={700} size={42}>🚗 ENGINES · 🔫 GUNFIRE · 🏙️ VICE CITY STREETS</Pill>
       <Wave t={t} a={a(114.0)} b={a(118.9)} y={420} eq />
       <Pill t={t} a={a(115.36)} b={a(118.9)} y={700} size={42} bg={C.purple}>📻 RADIO STATIONS · 🎵 SOUNDTRACK</Pill>
-      <Txt t={t} a={a(120.2)} b={a(125.85)} y={520} size={110}>JASON <span style={{ display: "inline-block", transform: `scale(${1 + 0.15 * Math.abs(Math.sin(t * 6))})` }}>❤️</span> LUCIA</Txt>
-      <Pill t={t} a={a(122.24)} b={a(125.85)} y={700} size={42} bg={C.red}>TWO CRIMINALS IN LOVE · A CROOKED WORLD</Pill>
+      <Card t={t} a={a(119.6)} b={a(125.6)} x={560} y={600} w={640} ratio={16 / 9} src="awdoc/jl_art.jpg" mode="flip" ring={C.pink} />
+      <Txt t={t} a={a(120.2)} b={a(125.6)} x={1380} y={560} size={90} w={820}>JASON <span style={{ display: "inline-block", transform: `scale(${1 + 0.15 * Math.abs(Math.sin(t * 6))})` }}>❤️</span> LUCIA</Txt>
+      <Pill t={t} a={a(122.24)} b={a(125.6)} x={1380} y={720} size={36} bg={C.red}>TWO CRIMINALS IN LOVE · A CROOKED WORLD</Pill>
       <Txt t={t} a={a(127.0)} b={a(130.4)} y={540} size={150}>🎬</Txt>
       <Pill t={t} a={a(127.44)} b={a(130.4)} y={700} size={42}>HOW ROCKSTAR PULLED IT ALL TOGETHER</Pill>
       <Txt t={t} a={a(130.54)} b={a(131.75)} y={420} size={90} color={GOLD2}>AND THEN…</Txt>
-      <Card t={t} a={a(131.82)} b={P(4).end + 0.3} x={W / 2} y={340} w={820} ratio={2.67} src="shadowaw/a_perf.png" fit="contain" bg="#0d0a16" mode="zoom" />
-      <Shelf t={t} a={P(4).at + 0.1} b={P(4).end + 0.4} y={810} />
-      <Txt t={t} a={P(4).at + 0.2} b={a(96.9)} y={420} size={86} color={GOLD2}>7 MORE TROPHIES 🏆</Txt>
+      <Card t={t} a={a(131.82)} b={P(7).end + 0.3} x={W / 2} y={340} w={820} ratio={2.67} src="shadowaw/a_perf.png" fit="contain" bg="#0d0a16" mode="zoom" />
+      <Shelf t={t} a={P(5).at + 0.1} b={P(5).end + 0.3} y={810} />
+      <Shelf t={t} a={P(7).at} b={P(7).end + 0.4} y={810} />
+      <Txt t={t} a={P(5).at + 0.2} b={a(96.9)} y={420} size={86} color={GOLD2}>7 MORE TROPHIES 🏆</Txt>
+
+      {/* E: Niko cameo */}
+      <Txt t={t} a={P(6).at} b={e(10.1)} x={1390} y={250} size={60} color={GOLD2} w={1000}>ONE MORE SURPRISE…</Txt>
+      <Card t={t} a={e(2.64)} b={e(10.1)} x={600} y={500} w={520} ratio={700 / 775} src="nikodoc/niko6_big.jpg" mode="drop" ring={C.red} />
+      <Txt t={t} a={e(5.6)} b={e(10.1)} x={1390} y={400} size={86} w={1000}>NIKO BELLIC</Txt>
+      <Pill t={t} a={e(6.56)} b={e(10.1)} x={1390} y={520} size={40} bg={C.purple}>THE GTA IV LEGEND RETURNS</Pill>
+      <Card t={t} a={e(6.56)} b={e(10.1)} x={1390} y={700} w={230} ratio={1} src="nikodoc/niko4.jpg" mode="flip" />
+      <Stamp t={t} at={e(9.04)} b={e(10.1)} x={600} y={820} text="SAME VOICE 🎙️" color={GOLD} size={52} />
+      <Card t={t} a={e(10.24)} b={P(6).end + 0.3} x={600} y={500} w={560} ratio={1.12} src="shadowgoty/team.png" mode="slideL" />
+      <Pill t={t} a={e(10.24)} b={P(6).end + 0.3} x={1390} y={340} size={44}>🎤 ROB NELSON</Pill>
+      <Txt t={t} a={e(11.2)} b={P(6).end + 0.3} x={1390} y={450} size={40} w={900}>ROCKSTAR HEAD OF PRODUCTION</Txt>
+      <Txt t={t} a={e(14.08)} b={P(6).end + 0.3} x={1390} y={610} size={68} color={GOLD2} w={900}>"VERY ORGANICALLY"</Txt>
+      <Pill t={t} a={e(14.4)} b={P(6).end + 0.3} x={1390} y={760} size={36} bg={C.red}>ON HOW THE NIKO CAMEO CAME ABOUT</Pill>
 
       {/* ===== CH5 Lucia ===== */}
-      <Card t={t} a={P(5).at} b={P(5).end + 0.3} x={560} y={480} w={480} ratio={0.84} src="shadowtga26/trophy.png" mode="slideL" />
-      <Txt t={t} a={a(136.7)} b={P(5).end + 0.3} x={1260} y={330} size={76} color={GOLD2} w={1100}>MANNI L. PEREZ</Txt>
-      <Txt t={t} a={a(137.6)} b={P(5).end + 0.3} x={1260} y={420} size={44} w={1100}>AS LUCIA CAMINOS</Txt>
-      <Stamp t={t} at={a(139.58)} b={P(5).end + 0.3} x={1260} y={560} text="BEST PERFORMANCE 🏆" color={GOLD} size={62} />
-      <Pill t={t} a={a(141.5)} b={P(5).end + 0.3} x={1260} y={720} size={36} bg={C.red}>BEAT STARS FROM RESIDENT EVIL & 007 FIRST LIGHT</Pill>
-      <Pill t={t} a={a(145.22)} b={P(5).end + 0.3} x={1260} y={830} size={42} bg={GOLD} color="#111">▶ HERE'S THE MOMENT</Pill>
+      <Card t={t} a={P(8).at} b={P(8).end + 0.3} x={560} y={480} w={480} ratio={0.84} src="shadowtga26/trophy.png" mode="slideL" />
+      <Txt t={t} a={a(136.7)} b={P(8).end + 0.3} x={1260} y={330} size={76} color={GOLD2} w={1100}>MANNI L. PEREZ</Txt>
+      <Txt t={t} a={a(137.6)} b={P(8).end + 0.3} x={1260} y={420} size={44} w={1100}>AS LUCIA CAMINOS</Txt>
+      <Stamp t={t} at={a(139.58)} b={P(8).end + 0.3} x={1260} y={560} text="BEST PERFORMANCE 🏆" color={GOLD} size={62} />
+      <Pill t={t} a={a(141.5)} b={P(8).end + 0.3} x={1260} y={720} size={36} bg={C.red}>BEAT STARS FROM RESIDENT EVIL & 007 FIRST LIGHT</Pill>
+      <Pill t={t} a={a(145.22)} b={P(8).end + 0.3} x={1260} y={830} size={42} bg={GOLD} color="#111">▶ HERE'S THE MOMENT</Pill>
 
       {/* clip 1 */}
       <Sequence from={f(CLIP1.at)} durationInFrames={f(CLIP1.end - CLIP1.at)}><ClipFrame t={t} a={CLIP1.at} b={CLIP1.end} src="shadowtga26/clip.mp4" ratio={1440 / 1148} label="BEST PERFORMANCE" /></Sequence>
 
       {/* B0 */}
-      <Card t={t} a={P(7).at - 0.2} b={P(7).end + 0.4} x={W / 2} y={470} w={420} ratio={0.84} src="shadowtga26/trophy.png" mode="zoom" />
-      <Stamp t={t} at={bb(2.4)} b={P(7).end + 0.4} y={760} text="OFFICIALLY AWARD-WINNING" color={GOLD} size={62} />
+      <Card t={t} a={P(10).at - 0.2} b={P(10).end + 0.4} x={W / 2} y={470} w={420} ratio={0.84} src="shadowtga26/trophy.png" mode="zoom" />
+      <Stamp t={t} at={bb(2.4)} b={P(10).end + 0.4} y={760} text="OFFICIALLY AWARD-WINNING" color={GOLD} size={62} />
 
       {/* ===== CH6 GOTY ===== */}
-      <Card t={t} a={P(8).at} b={P(8).end + 0.3} x={640} y={480} w={700} ratio={1.29} src="shadowgoty/stage.png" mode="flip" />
-      <Card t={t} a={bb(6.37)} b={P(8).end + 0.3} x={1380} y={360} w={760} ratio={2.61} src="shadowaw/a_goty.png" fit="contain" bg="#0d0a16" mode="slideR" />
-      <Txt t={t} a={bb(8.74)} b={P(8).end + 0.3} x={1380} y={620} size={90} color={GOLD2} w={900}>THE BIG ONE 👑</Txt>
-      <Pill t={t} a={bb(9.9)} b={P(8).end + 0.3} x={1380} y={780} size={44} bg={GOLD} color="#111">▶ WATCH</Pill>
+      <Card t={t} a={P(11).at} b={P(11).end + 0.3} x={640} y={480} w={700} ratio={1.29} src="shadowgoty/stage.png" mode="flip" />
+      <Card t={t} a={bb(6.37)} b={P(11).end + 0.3} x={1380} y={360} w={760} ratio={2.61} src="shadowaw/a_goty.png" fit="contain" bg="#0d0a16" mode="slideR" />
+      <Txt t={t} a={bb(8.74)} b={P(11).end + 0.3} x={1380} y={620} size={90} color={GOLD2} w={900}>THE BIG ONE 👑</Txt>
+      <Pill t={t} a={bb(9.9)} b={P(11).end + 0.3} x={1380} y={780} size={44} bg={GOLD} color="#111">▶ WATCH</Pill>
 
       {/* clip 2 */}
       <Sequence from={f(CLIP2.at)} durationInFrames={f(CLIP2.end - CLIP2.at)}><ClipFrame t={t} a={CLIP2.at} b={CLIP2.end} src="shadowgoty/clip.mp4" ratio={1440 / 1286} label="GAME OF THE YEAR" /></Sequence>
       <Confetti t={t} a={GOTY_REVEAL + 0.1} dur={3.5} />
 
       {/* C0 */}
-      <Card t={t} a={P(10).at} b={P(10).end + 0.4} x={620} y={480} w={620} ratio={1.12} src="shadowgoty/team.png" mode="slideL" />
-      <Pill t={t} a={c(0.3)} b={P(10).end + 0.4} x={1330} y={380} size={46}>🎤 ROB NELSON · ROCKSTAR</Pill>
-      <Txt t={t} a={c(5.92)} b={P(10).end + 0.4} x={1330} y={560} size={70} color={GOLD2} w={900}>13 YEARS…</Txt>
-      <Stamp t={t} at={c(7.6)} b={P(10).end + 0.4} x={1330} y={700} text="PAID OFF ✅" color={C.green} size={70} />
+      <Card t={t} a={P(13).at} b={P(13).end + 0.4} x={620} y={480} w={620} ratio={1.12} src="shadowgoty/team.png" mode="slideL" />
+      <Pill t={t} a={c(0.3)} b={P(13).end + 0.4} x={1330} y={330} size={46}>🎤 ROB NELSON · ROCKSTAR</Pill>
+      <Txt t={t} a={c(1.2)} b={P(13).end + 0.4} x={1330} y={430} size={32} w={900}>PRODUCER · CO-STUDIO HEAD, ROCKSTAR NORTH</Txt>
+      <Txt t={t} a={c(5.92)} b={P(13).end + 0.4} x={1330} y={560} size={70} color={GOLD2} w={900}>13 YEARS…</Txt>
+      <Stamp t={t} at={c(7.6)} b={P(13).end + 0.4} x={1330} y={700} text="PAID OFF ✅" color={C.green} size={70} />
 
       {/* ===== CH7 record ===== */}
-      <Txt t={t} a={c(11.98)} b={c(18.4)} y={330} size={220} color={GOLD}>8/9</Txt>
-      <Txt t={t} a={c(12.6)} b={c(18.4)} y={520} size={56}>WINS / NOMINATIONS</Txt>
-      <Pill t={t} a={c(14.56)} b={c(18.4)} y={700} size={48} bg={C.purple}>🏆 MOST EVER AT THE GAME AWARDS</Pill>
+      <Txt t={t} a={c(11.98)} b={c(18.2)} y={330} size={220} color={GOLD}>8/9</Txt>
+      <Txt t={t} a={c(12.6)} b={c(18.2)} y={520} size={56}>WINS / NOMINATIONS</Txt>
+      <Pill t={t} a={c(14.56)} b={c(18.2)} y={700} size={48} bg={C.purple}>🏆 MOST EVER AT THE GAME AWARDS</Pill>
       <RecordBars t={t} a={c(18.56)} b={c(24.9)} y={300} />
-      <Split t={t} a={c(25.06)} b2={c(31.56)} b={P(11).end + 0.4} />
+      <Split t={t} a={c(25.06)} b2={c(31.56)} b={P(16).end + 0.4} />
       <Pill t={t} a={c(22.14)} b={c(24.9)} y={720} size={44} bg={C.red}>FOR ROCKSTAR, IT'S PERSONAL</Pill>
+
+      {/* F: the one loss */}
+      <Txt t={t} a={P(15).at} b={P(15).end + 0.3} y={340} size={80} color={GOLD2}>THE ONLY LOSS</Txt>
+      <Stamp t={t} at={ff(1.76)} b={P(15).end + 0.3} y={560} text="BEST ART DIRECTION ❌" color={C.red} size={72} />
 
       {/* ===== CH8 next ===== */}
       <Pill t={t} a={c(36.62)} b={c(44.2)} x={640} y={400} size={50} from="left">🔧 MORE UPDATES</Pill>
       <Pill t={t} a={c(40.38)} b={c(44.2)} x={1280} y={400} size={50} from="right" bg={C.purple}>🌐 GTA 6 ONLINE?</Pill>
       <Txt t={t} a={c(44.34)} b={c(48.9)} y={360} size={70} color={GOLD2}>THE MOST AWARDED GAME</Txt>
       <Txt t={t} a={c(45.2)} b={c(48.9)} y={470} size={70}>IN GAME AWARDS HISTORY 🏆</Txt>
+      <Card t={t} a={c(45.6)} b={c(48.9)} x={W / 2} y={720} w={460} ratio={16 / 9} src="awdoc/gta6_art.jpg" mode="zoom" />
       <Pill t={t} a={c(49.0)} b={c(54.2)} y={330} size={50} bg={GOLD} color="#111">WHICH AWARD DID IT DESERVE MOST?</Pill>
       <Pill t={t} a={c(50.92)} b={c(54.2)} y={480} size={50} bg={C.purple}>WHICH ONE SHOULD IT HAVE WON? 🤔</Pill>
       <Txt t={t} a={c(53.04)} b={c(54.2)} y={640} size={64}>COMMENT 👇</Txt>

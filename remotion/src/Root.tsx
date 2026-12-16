@@ -82,6 +82,8 @@ import { ShadowDlc, DLC_DURATION } from "./promo/ShadowDlc";
 import { ShadowTips3, TIPS3_DURATION } from "./promo/ShadowTips3";
 import { ShadowFight, FIGHT_DURATION } from "./promo/ShadowFight";
 import { ShadowCapri, CAPRI_DURATION } from "./promo/ShadowCapri";
+import { ShadowSpawn, SPAWN_DURATION } from "./promo/ShadowSpawn";
+import { ShadowAvatar, AVATAR_DURATION } from "./promo/ShadowAvatar";
 import { BazaarBackpacks, BP_DURATION, BP_FPS } from "./promo/BazaarBackpacks";
 import { BazaarBpV2, BP2_DURATION, BP2_FPS } from "./promo/BazaarBpV2";
 import { AwardsDoc, AW_DOC_DURATION } from "./promo/AwardsDoc";
@@ -218,6 +220,8 @@ export const Root: React.FC = () => {
       <Composition id="ShadowTips3" component={ShadowTips3} width={1080} height={1920} fps={30} durationInFrames={Math.round(TIPS3_DURATION * 30)} />
       <Composition id="ShadowFight" component={ShadowFight} width={1080} height={1920} fps={30} durationInFrames={Math.round(FIGHT_DURATION * 30)} />
       <Composition id="ShadowCapri" component={ShadowCapri} width={1080} height={1920} fps={30} durationInFrames={Math.round(CAPRI_DURATION * 30)} />
+      <Composition id="ShadowSpawn" component={ShadowSpawn} width={1080} height={1920} fps={30} durationInFrames={Math.round(SPAWN_DURATION * 30)} />
+      <Composition id="ShadowAvatar" component={ShadowAvatar} width={1080} height={1920} fps={30} durationInFrames={Math.round(AVATAR_DURATION * 30)} />
       <Composition id="BazaarBackpacks" component={BazaarBackpacks} width={1080} height={1920} fps={BP_FPS} durationInFrames={BP_DURATION * BP_FPS} />
       <Composition id="BazaarBackpacks2" component={BazaarBpV2} width={1080} height={1920} fps={BP2_FPS} durationInFrames={BP2_DURATION * BP2_FPS} />
       <Composition id="AwardsDoc" component={AwardsDoc} width={1920} height={1080} fps={30} durationInFrames={Math.round(AW_DOC_DURATION * 30)} />

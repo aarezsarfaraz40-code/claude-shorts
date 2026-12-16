@@ -84,6 +84,10 @@ import { ShadowFight, FIGHT_DURATION } from "./promo/ShadowFight";
 import { ShadowCapri, CAPRI_DURATION } from "./promo/ShadowCapri";
 import { ShadowSpawn, SPAWN_DURATION } from "./promo/ShadowSpawn";
 import { ShadowAvatar, AVATAR_DURATION } from "./promo/ShadowAvatar";
+import { ShadowEd, ED_DURATION } from "./promo/ShadowEd";
+import { ShadowRace, RACE_DURATION } from "./promo/ShadowRace";
+import { ShadowRandy, RANDY_DURATION } from "./promo/ShadowRandy";
+import { ShadowDog, DOG_DURATION } from "./promo/ShadowDog";
 import { BazaarBackpacks, BP_DURATION, BP_FPS } from "./promo/BazaarBackpacks";
 import { BazaarBpV2, BP2_DURATION, BP2_FPS } from "./promo/BazaarBpV2";
 import { AwardsDoc, AW_DOC_DURATION } from "./promo/AwardsDoc";
@@ -222,6 +226,10 @@ export const Root: React.FC = () => {
       <Composition id="ShadowCapri" component={ShadowCapri} width={1080} height={1920} fps={30} durationInFrames={Math.round(CAPRI_DURATION * 30)} />
       <Composition id="ShadowSpawn" component={ShadowSpawn} width={1080} height={1920} fps={30} durationInFrames={Math.round(SPAWN_DURATION * 30)} />
       <Composition id="ShadowAvatar" component={ShadowAvatar} width={1080} height={1920} fps={30} durationInFrames={Math.round(AVATAR_DURATION * 30)} />
+      <Composition id="ShadowEd" component={ShadowEd} width={1080} height={1920} fps={30} durationInFrames={Math.round(ED_DURATION * 30)} />
+      <Composition id="ShadowRace" component={ShadowRace} width={1080} height={1920} fps={30} durationInFrames={Math.round(RACE_DURATION * 30)} />
+      <Composition id="ShadowRandy" component={ShadowRandy} width={1080} height={1920} fps={30} durationInFrames={Math.round(RANDY_DURATION * 30)} />
+      <Composition id="ShadowDog" component={ShadowDog} width={1080} height={1920} fps={30} durationInFrames={Math.round(DOG_DURATION * 30)} />
       <Composition id="BazaarBackpacks" component={BazaarBackpacks} width={1080} height={1920} fps={BP_FPS} durationInFrames={BP_DURATION * BP_FPS} />
       <Composition id="BazaarBackpacks2" component={BazaarBpV2} width={1080} height={1920} fps={BP2_FPS} durationInFrames={BP2_DURATION * BP2_FPS} />
       <Composition id="AwardsDoc" component={AwardsDoc} width={1920} height={1080} fps={30} durationInFrames={Math.round(AW_DOC_DURATION * 30)} />

@@ -90,6 +90,8 @@ import { ShadowRandy, RANDY_DURATION } from "./promo/ShadowRandy";
 import { ShadowDog, DOG_DURATION } from "./promo/ShadowDog";
 import { ShadowLoot, LOOT_DURATION } from "./promo/ShadowLoot";
 import { ShadowTac, TAC_DURATION } from "./promo/ShadowTac";
+import { ShadowBts, BTS_DURATION } from "./promo/ShadowBts";
+import { ShadowAi, AI_DURATION } from "./promo/ShadowAi";
 import { BazaarBackpacks, BP_DURATION, BP_FPS } from "./promo/BazaarBackpacks";
 import { BazaarBpV2, BP2_DURATION, BP2_FPS } from "./promo/BazaarBpV2";
 import { AwardsDoc, AW_DOC_DURATION } from "./promo/AwardsDoc";
@@ -234,6 +236,8 @@ export const Root: React.FC = () => {
       <Composition id="ShadowDog" component={ShadowDog} width={1080} height={1920} fps={30} durationInFrames={Math.round(DOG_DURATION * 30)} />
       <Composition id="ShadowLoot" component={ShadowLoot} width={1080} height={1920} fps={30} durationInFrames={Math.round(LOOT_DURATION * 30)} />
       <Composition id="ShadowTac" component={ShadowTac} width={1080} height={1920} fps={30} durationInFrames={Math.round(TAC_DURATION * 30)} />
+      <Composition id="ShadowBts" component={ShadowBts} width={1080} height={1920} fps={30} durationInFrames={Math.round(BTS_DURATION * 30)} />
+      <Composition id="ShadowAi" component={ShadowAi} width={1080} height={1920} fps={30} durationInFrames={Math.round(AI_DURATION * 30)} />
       <Composition id="BazaarBackpacks" component={BazaarBackpacks} width={1080} height={1920} fps={BP_FPS} durationInFrames={BP_DURATION * BP_FPS} />
       <Composition id="BazaarBackpacks2" component={BazaarBpV2} width={1080} height={1920} fps={BP2_FPS} durationInFrames={BP2_DURATION * BP2_FPS} />
       <Composition id="AwardsDoc" component={AwardsDoc} width={1920} height={1080} fps={30} durationInFrames={Math.round(AW_DOC_DURATION * 30)} />

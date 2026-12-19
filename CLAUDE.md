@@ -43,3 +43,16 @@ Pipeline stores intermediate files in `$SHORTS_TMP` (defaults to `/tmp/claude-sh
 - Python 3.10+ with faster-whisper, mediapipe, numpy, opencv-python
 - Node.js 18+ with remotion, @remotion/captions, zod
 - NVIDIA GPU recommended (NVENC encoding, CUDA transcription)
+
+## GTA HIGHEST reels
+
+For GTA 6 news reels (channel "GTA HIGHEST"), ALWAYS follow `reels/STYLE.md`
+(voice, Montserrat word-by-word text, safe zone, logo, music, ~40 s length).
+Scripts are in `reels/SCRIPTS.md`, one JSON spec per reel in `reels/specs/`.
+
+## Shadow GTA Plays reels
+
+For "Shadow GTA Plays" reels (Mike voice), ALWAYS follow `reels/SHADOW_STYLE.md`:
+gameplay keeps playing full-screen with small picture cards popping over it, and the
+pictures are the owner's own reference pictures (cropped, only lightly colour-graded),
+not brand-new AI images.

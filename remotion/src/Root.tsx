@@ -94,6 +94,7 @@ import { ShadowBts, BTS_DURATION } from "./promo/ShadowBts";
 import { ShadowAi, AI_DURATION } from "./promo/ShadowAi";
 import { ShadowTruck, TRUCK_DURATION } from "./promo/ShadowTruck";
 import { ShadowSec, SEC_DURATION } from "./promo/ShadowSec";
+import { SecretsDoc, SECRETS_DOC_DURATION } from "./promo/SecretsDoc";
 import { ShadowMonth, MONTH_DURATION } from "./promo/ShadowMonth";
 import { ShadowVs, VS_DURATION } from "./promo/ShadowVs";
 import { ShadowPets, PETS_DURATION } from "./promo/ShadowPets";
@@ -245,6 +246,7 @@ export const Root: React.FC = () => {
       <Composition id="ShadowAi" component={ShadowAi} width={1080} height={1920} fps={30} durationInFrames={Math.round(AI_DURATION * 30)} />
       <Composition id="ShadowTruck" component={ShadowTruck} width={1080} height={1920} fps={30} durationInFrames={Math.round(TRUCK_DURATION * 30)} />
       <Composition id="ShadowSec" component={ShadowSec} width={1080} height={1920} fps={30} durationInFrames={Math.round(SEC_DURATION * 30)} />
+      <Composition id="SecretsDoc" component={SecretsDoc} width={1920} height={1080} fps={30} durationInFrames={Math.round(SECRETS_DOC_DURATION * 30)} />
       <Composition id="ShadowMonth" component={ShadowMonth} width={1080} height={1920} fps={30} durationInFrames={Math.round(MONTH_DURATION * 30)} />
       <Composition id="ShadowVs" component={ShadowVs} width={1080} height={1920} fps={30} durationInFrames={Math.round(VS_DURATION * 30)} />
       <Composition id="ShadowPets" component={ShadowPets} width={1080} height={1920} fps={30} durationInFrames={Math.round(PETS_DURATION * 30)} />

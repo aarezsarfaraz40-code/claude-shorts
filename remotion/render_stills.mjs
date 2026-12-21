@@ -14,7 +14,7 @@ fs.mkdirSync(a.dir, { recursive: true });
 try {
   const composition = await selectComposition({ serveUrl, id: a.comp, inputProps: {}, puppeteerInstance: browser, browserExecutable });
   for (const s of a.times.split(",").map(Number)) {
-    await renderStill({ composition, serveUrl, frame: Math.round(s * composition.fps), output: path.join(a.dir, `t_${s}.jpg`), imageFormat: "jpeg", jpegQuality: 70, puppeteerInstance: browser, browserExecutable, scale: 0.25 });
+    await renderStill({ composition, serveUrl, frame: Math.round(s * composition.fps), output: path.join(a.dir, `t_${s}.jpg`), imageFormat: "jpeg", jpegQuality: 70, puppeteerInstance: browser, browserExecutable, scale: Number(a.scale ?? 0.25) });
   }
   console.log("stills ok");
 } finally {

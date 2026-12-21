@@ -8,11 +8,12 @@
 import React from "react";
 import { AbsoluteFill, Audio, Img, Sequence, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { VS_WORDS } from "./shadowVsWords";
-import { BG_SOFT, BOUNCE, C, Captions, CardMode, Chip, CutFlash, F, Gameplay, ImgCard, Poll, SHADOW, Stamp, Subscribe, T, TR, Title, fontCSS, makePages, p, pop, vis } from "./popKit";
+import { BG_SOFT, BOUNCE, C, Captions, CardMode, Chip, CutFlash, F, Gameplay, ImgCard, Poll, SHADOW, Stamp, Subscribe, T, Title, fontCSS, makePages, p, pop, vis } from "./popKit";
 
 export const VS_DURATION = 40.4;
-const SRC: ["f" | "t", number][] = [["f", 210.5], ["t", 138], ["f", 480.5], ["t", 42], ["f", 36.5], ["t", 92], ["f", 560.5], ["t", 124], ["f", 270.5], ["t", 18], ["f", 640.5], ["f", 120.5]];
-const SHOTS = SRC.map(([k, s], i) => (k === "t" ? TR : F)(i * 3.4, s));
+// background = owner's gameplay recording (shadowgp/gp1.mp4)
+const SRC = [38, 186, 74, 134, 230, 90, 210, 24, 150, 306, 62, 182];
+const SHOTS = SRC.map((s, i) => ({ ...F(i * 3.4, s), file: "shadowgp/gp1.mp4" }));
 const PAGES = makePages(VS_WORDS);
 
 type Cat = { a: number; b: number; win: number; name: string; src: string; col: string; mode: CardMode; items: string[]; ticks: number[] };

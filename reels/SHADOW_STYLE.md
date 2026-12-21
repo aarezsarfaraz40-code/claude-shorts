@@ -4,7 +4,10 @@ Owner is non-technical: reply in simple Roman Urdu, at most one question at a ti
 
 ## Edit format (ALWAYS)
 - Full-screen colour-graded GTA gameplay keeps playing in the background the whole reel
-  (`mapdoc/foot.mp4`, `shadow6/trailer.mp4`, `nikodoc/gta4.mp4`). UPDATED (owner, Dec 13):
+  (`mapdoc/foot.mp4`, `shadow6/trailer.mp4`, `nikodoc/gta4.mp4`).
+  NEW (Dec 21): owner's own 5.5-min gameplay recording `shadowgp/gp1.mp4` (1280x720, gitignored; the older
+  footage files are gone from the cloud box). Use `({ ...F(at, src), file: "shadowgp/gp1.mp4" })`. Skip 48 s (map),
+  108–124 s (garage/repair menu), 256–264 s (keypad / computer screen close-ups). UPDATED (owner, Dec 13):
   re-using footage moments from earlier reels is FINE — mix gameplay-leak clips (`F(...)`) with
   trailer shots (`TR(...)`) in the same reel. Pick clean, non-underwater moments (prefer driving
   shots for driving topics; skip trailer logo/title cards).

@@ -8,11 +8,12 @@
 import React from "react";
 import { AbsoluteFill, Audio, Img, Sequence, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { PETS_WORDS } from "./shadowPetsWords";
-import { BG_SOFT, BOUNCE, C, Captions, CardMode, Chip, CutFlash, Dots, F, Gameplay, ImgCard, ListItem, SHADOW, Subscribe, T, TR, Thumbs, Title, fontCSS, makePages, p, pop, vis } from "./popKit";
+import { BG_SOFT, BOUNCE, C, Captions, CardMode, Chip, CutFlash, Dots, F, Gameplay, ImgCard, ListItem, SHADOW, Subscribe, T, Thumbs, Title, fontCSS, makePages, p, pop, vis } from "./popKit";
 
 export const PETS_DURATION = 41.1;
-const SRC: ["f" | "t", number][] = [["f", 300.5], ["t", 18], ["f", 590.5], ["t", 124], ["f", 168.5], ["t", 42], ["f", 456.5], ["t", 138], ["f", 236.5], ["t", 92], ["f", 372.5], ["f", 110.5], ["f", 520.5]];
-const SHOTS = SRC.map(([k, s], i) => (k === "t" ? TR : F)(i * 3.2, s));
+// background = owner's gameplay recording (shadowgp/gp1.mp4)
+const SRC = [26, 70, 198, 130, 86, 226, 42, 170, 298, 214, 78, 326, 190];
+const SHOTS = SRC.map((s, i) => ({ ...F(i * 3.2, s), file: "shadowgp/gp1.mp4" }));
 const PAGES = makePages(PETS_WORDS);
 const S = (x: number) => x / 1.15;
 

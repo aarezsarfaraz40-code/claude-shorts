@@ -98,6 +98,8 @@ import { SecretsDoc, SECRETS_DOC_DURATION } from "./promo/SecretsDoc";
 import { ShadowMonth, MONTH_DURATION } from "./promo/ShadowMonth";
 import { ShadowVs, VS_DURATION } from "./promo/ShadowVs";
 import { ShadowPets, PETS_DURATION } from "./promo/ShadowPets";
+import { ShadowTips9, TIPS9_DURATION } from "./promo/ShadowTips9";
+import { ShadowSet8, SET8_DURATION } from "./promo/ShadowSet8";
 import { BazaarBackpacks, BP_DURATION, BP_FPS } from "./promo/BazaarBackpacks";
 import { BazaarBpV2, BP2_DURATION, BP2_FPS } from "./promo/BazaarBpV2";
 import { AwardsDoc, AW_DOC_DURATION } from "./promo/AwardsDoc";
@@ -250,6 +252,8 @@ export const Root: React.FC = () => {
       <Composition id="ShadowMonth" component={ShadowMonth} width={1080} height={1920} fps={30} durationInFrames={Math.round(MONTH_DURATION * 30)} />
       <Composition id="ShadowVs" component={ShadowVs} width={1080} height={1920} fps={30} durationInFrames={Math.round(VS_DURATION * 30)} />
       <Composition id="ShadowPets" component={ShadowPets} width={1080} height={1920} fps={30} durationInFrames={Math.round(PETS_DURATION * 30)} />
+      <Composition id="ShadowTips9" component={ShadowTips9} width={1080} height={1920} fps={30} durationInFrames={Math.round(TIPS9_DURATION * 30)} />
+      <Composition id="ShadowSet8" component={ShadowSet8} width={1080} height={1920} fps={30} durationInFrames={Math.round(SET8_DURATION * 30)} />
       <Composition id="BazaarBackpacks" component={BazaarBackpacks} width={1080} height={1920} fps={BP_FPS} durationInFrames={BP_DURATION * BP_FPS} />
       <Composition id="BazaarBackpacks2" component={BazaarBpV2} width={1080} height={1920} fps={BP2_FPS} durationInFrames={BP2_DURATION * BP2_FPS} />
       <Composition id="AwardsDoc" component={AwardsDoc} width={1920} height={1080} fps={30} durationInFrames={Math.round(AW_DOC_DURATION * 30)} />

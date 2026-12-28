@@ -1,0 +1,59 @@
+{
+ "duration": 29.005,
+ "cues": [
+  {
+   "id": "hook",
+   "start": 0.15,
+   "end": 3.179,
+   "text": "Three men. One well. And the water is rising."
+  },
+  {
+   "id": "panic",
+   "start": 3.629,
+   "end": 7.896,
+   "text": "The first one panics. He claws at the walls, until his arms give out."
+  },
+  {
+   "id": "plan",
+   "start": 8.346,
+   "end": 11.567,
+   "text": "The second one has a plan. Stack the rocks, and climb."
+  },
+  {
+   "id": "fail",
+   "start": 11.817,
+   "end": 13.289,
+   "text": "But rocks don't float."
+  },
+  {
+   "id": "calm",
+   "start": 13.989,
+   "end": 16.869,
+   "text": "The third one does something that looks like giving up."
+  },
+  {
+   "id": "float",
+   "start": 17.219,
+   "end": 19.95,
+   "text": "He lies back, and lets the water carry him."
+  },
+  {
+   "id": "twist",
+   "start": 20.85,
+   "end": 23.325,
+   "text": "The thing drowning them, was his way out."
+  },
+  {
+   "id": "rope",
+   "start": 23.925,
+   "end": 25.397,
+   "text": "Then he drops a rope."
+  },
+  {
+   "id": "ask",
+   "start": 25.997,
+   "end": 27.405,
+   "text": "So, which one are you?"
+  }
+ ]
+}

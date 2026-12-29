@@ -167,11 +167,13 @@ export const Reel: React.FC = () => {
   const s = loop ? scene("wave", 0, 0, t) : scene(shot.id, u, k, t);
   // Shots longer than 2.2s get a second angle: a jump closer (or, for the hook, wider).
   const second = len > 2.2 && u > len * 0.45 && !loop;
-  const closer = shot.id === "wave" ? (second || loop ? 0 : 0.38) : second ? 0.28 : 0;
+  const closer = !second ? 0 : shot.id === "court" ? 0 : shot.id === "end" || shot.id === "wave" ? 0.08 : 0.24;
+  // Opening (and loop) frame: a tight, fully framed close-up of the worker with the wave behind.
+  const face = loop || (shot.id === "wave" && !second);
 
   // quick punch-in on every cut, then a slow push
   const punch = 1 - Math.pow(1 - Math.min(1, (second ? u - len * 0.45 : u) / 0.18), 3);
-  const cam = lv(lv(s.from, s.to, loop ? 0 : k), s.look, loop ? 0.38 : closer);
+  const cam: V = face ? [-0.45, 2.05, 6.1 - (loop ? 0 : u * 0.25)] : lv(lv(s.from, s.to, k), s.look, closer);
   cam[2] += (1 - punch) * 0.7;
   const amp = s.shake ?? 0;
   cam[0] += Math.sin(t * 53) * amp;
@@ -180,7 +182,7 @@ export const Reel: React.FC = () => {
   let word = "";
   let since = 0;
   for (const w of timeline.words) {
-    if (w.t <= t + 0.03) {
+    if (w.t <= t + 0.08) {
       word = w.w;
       since = t - w.t;
     }
@@ -192,7 +194,7 @@ export const Reel: React.FC = () => {
     <AbsoluteFill style={{ background: SKY }}>
       <Audio src={staticFile("molasses.wav")} />
       <ThreeCanvas width={width} height={height} shadows camera={{ fov: 50, near: 0.1, far: 120 }}>
-        <Rig cam={cam} look={s.look} fov={s.fov ?? 50} night={s.night} sky={s.sky ?? SKY} />
+        <Rig cam={cam} look={face ? [-0.55, 1.85, 2.6] : s.look} fov={s.fov ?? 50} night={s.night} sky={s.sky ?? SKY} />
         <React.Fragment key={loop ? "loop" : shot.id}>{s.body}</React.Fragment>
       </ThreeCanvas>
       <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(0,0,0,0.45))" }} />

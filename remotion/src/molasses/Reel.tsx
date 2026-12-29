@@ -42,7 +42,7 @@ const scene = (id: string, u: number, k: number, t: number): Shot => {
     case "fill": {
       const level = ease(k * 1.2);
       return {
-        from: [0, 9.5, 3], to: [0, 11.5, 1.5], look: [0, 3, -8], fov: 55,
+        from: [-4, 8.5, 2], to: [2.5, 11.5, 0], look: [0, 3, -8], fov: 55,
         body: (<><Street />
           <group position={[0, 0, -8]}>
             <mesh position={[0, 2.5, 0]} castShadow><cylinderGeometry args={[3, 3, 5, 48, 1, true]} /><meshStandardMaterial color="#9aa3aa" metalness={0.3} roughness={0.5} side={2} /></mesh>
@@ -121,19 +121,19 @@ const scene = (id: string, u: number, k: number, t: number): Shot => {
       };
     case "cold":
       return {
-        from: [0, 7, 11], to: [0, 4, 9], look: [0, 0.6, -2], night: true, sky: "#101a33",
+        from: [-4.5, 7.5, 11], to: [2, 3.2, 7], look: [0, 0.6, -2], night: true, sky: "#101a33",
         body: (<><Street night /><Puddle p={[0, 0, -2]} r={7} /><Barrel p={[-2, -0.3, -1]} rz={1.2} /><Crate p={[2.2, -0.35, -3]} /><Barrel p={[1, -0.5, 2]} rz={-0.9} /></>),
       };
     case "stuck":
       return {
-        from: [0, 2.5, 7], to: [0, 2.1, 6], look: [0, 1.1, 0], night: true, sky: "#101a33",
+        from: [-1.3, 3.2, 7.8], to: [0.7, 1.8, 5.6], look: [0, 1.1, 0], night: true, sky: "#101a33",
         body: (<><Street night /><Puddle p={[0, 0, 0]} r={5} />
-          <Character p={[-0.55, -1.2 - u * 0.06, 0.3]} look={WORKER} mood="sad" arms="up" t={t * 0.35} lean={0.12} />
-          <Character p={[0.7, -1.35, -0.9]} look={WOMAN} mood="shock" arms="up" t={t * 0.3} lean={-0.14} /></>),
+          <Character p={[-0.55, -1.2 - u * 0.06, 0.3]} look={WORKER} mood="sad" arms="up" t={t * 1.4} lean={Math.sin(t * 5) * 0.2} />
+          <Character p={[0.7, -1.35, -0.9]} look={WOMAN} mood="shock" arms="up" t={t * 1.2} lean={Math.cos(t * 4.3) * 0.2} /></>),
       };
     case "dead":
       return {
-        from: [0, 2.2, 7], to: [0, 3.2, 9], look: [0, 1.4, -2], night: true, sky: "#0b1226",
+        from: [-1.5, 1.8, 5.5], to: [1, 3.8, 9.5], look: [0, 1.4, -2], night: true, sky: "#0b1226",
         body: (<><Street night /><Puddle p={[0, 0, -2]} r={7} /><Character p={[0, 0.1, 0]} look={{ shirt: "#3a3f4a", hat: "flatcap" }} mood="sad" arms="down" t={t * 0.3} /></>),
       };
     case "blame":
@@ -161,11 +161,17 @@ export const Reel: React.FC = () => {
   const shot = timeline.shots.find((s) => t < s.end) ?? timeline.shots[timeline.shots.length - 1];
   const u = t - shot.start;
   const k = u / (shot.end - shot.start);
-  const s = scene(shot.id, u, k, t);
+  const len = shot.end - shot.start;
+  // The last moment of the ending shows the opening image, so the video loops.
+  const loop = shot.id === "end" && u > len - 0.55;
+  const s = loop ? scene("wave", 0, 0, t) : scene(shot.id, u, k, t);
+  // Shots longer than 2.2s get a second angle: a jump closer (or, for the hook, wider).
+  const second = len > 2.2 && u > len * 0.45 && !loop;
+  const closer = shot.id === "wave" ? (second || loop ? 0 : 0.38) : second ? 0.28 : 0;
 
   // quick punch-in on every cut, then a slow push
-  const punch = 1 - Math.pow(1 - Math.min(1, u / 0.18), 3);
-  const cam = lv(s.from, s.to, k);
+  const punch = 1 - Math.pow(1 - Math.min(1, (second ? u - len * 0.45 : u) / 0.18), 3);
+  const cam = lv(lv(s.from, s.to, loop ? 0 : k), s.look, loop ? 0.38 : closer);
   cam[2] += (1 - punch) * 0.7;
   const amp = s.shake ?? 0;
   cam[0] += Math.sin(t * 53) * amp;
@@ -187,7 +193,7 @@ export const Reel: React.FC = () => {
       <Audio src={staticFile("molasses.wav")} />
       <ThreeCanvas width={width} height={height} shadows camera={{ fov: 50, near: 0.1, far: 120 }}>
         <Rig cam={cam} look={s.look} fov={s.fov ?? 50} night={s.night} sky={s.sky ?? SKY} />
-        <React.Fragment key={shot.id}>{s.body}</React.Fragment>
+        <React.Fragment key={loop ? "loop" : shot.id}>{s.body}</React.Fragment>
       </ThreeCanvas>
       <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(0,0,0,0.45))" }} />
       <div style={{ position: "absolute", top: 1340, width: "100%", textAlign: "center", fontFamily: "Inter, Arial, sans-serif", fontWeight: 900, fontSize: 104, color: big, WebkitTextStroke: "20px #111", paintOrder: "stroke fill", transform: `scale(${pop})` }}>

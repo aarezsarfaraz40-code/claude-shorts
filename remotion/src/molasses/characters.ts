@@ -97,7 +97,7 @@ export const drawCharacter = (
   // face
   const ex = 56;
   const eyeY = cy + 2;
-  const blink = (t % 3.1) < 0.12;
+  const blink = (t % 3.1) > 2.98;
   [-ex, ex].forEach((dx) => {
     if (mood === "happy") line([[cx + dx - 26, eyeY + 8], [cx + dx, eyeY - 26], [cx + dx + 26, eyeY + 8]], 13);
     else if (blink) line([[cx + dx - 22, eyeY], [cx + dx + 22, eyeY]], 12);

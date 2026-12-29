@@ -17,17 +17,17 @@ VOICE, SPEED = "am_michael", 1.22
 
 # One line per shot: (shot id, pause before, text)
 LINES = [
-    ("wave", 0.05, "In 1919, a wave of syrup destroyed a city street."),
+    ("wave", 0.05, "A wave of syrup once swallowed a whole city street."),
     ("notwater", 0.10, "Not water. Syrup."),
-    ("tank", 0.20, "In Boston, a company built a giant tank,"),
+    ("tank", 0.20, "In 1919, a Boston company had a giant tank,"),
     ("fill", 0.02, "and filled it with over two million gallons of molasses."),
     ("problem", 0.15, "There was one problem."),
-    ("leak", 0.15, "It leaked."),
+    ("leak", 0.15, "But the tank was leaking."),
     ("kids", 0.15, "Kids would walk up with cups, and collect it."),
     ("fix", 0.20, "So the company fixed it,"),
     ("paint", 0.10, "by painting the tank brown."),
     ("hide", 0.10, "Now you couldn't see the leaks."),
-    ("day", 0.35, "Then, on a mild January afternoon,"),
+    ("day", 0.35, "Then, one January afternoon,"),
     ("burst", 0.20, "the tank exploded."),
     ("tall", 0.45, "A wave taller than a two story house"),
     ("race", 0.02, "raced down the street at thirty five miles an hour."),
@@ -37,9 +37,9 @@ LINES = [
     ("dead", 0.30, "Twenty one people died."),
     ("blame", 0.35, "The company blamed bombers."),
     ("court", 0.15, "But after years of hearings, they were found responsible."),
-    ("end", 0.35, "Because they painted a problem, instead of fixing it."),
+    ("end", 0.35, "They painted the problem instead of fixing it. And that is how,"),
 ]
-TAIL = 0.7
+TAIL = 0.12
 rng = np.random.default_rng(3)
 
 

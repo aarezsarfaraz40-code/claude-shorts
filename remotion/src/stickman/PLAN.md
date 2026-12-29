@@ -66,3 +66,18 @@ Survival wali baatein script se pehle fact-check hongi.
     npx remotion render src/stickman/index.tsx Well out.mp4
 Model files: github.com/thewh1teagle/kokoro-onnx/releases (model-files-v1.0).
 Export par loudness -14 LUFS: ffmpeg -i out.mp4 -c:v copy -af loudnorm=I=-14:TP=-1.5 final.mp4
+
+## 9. Feedback ke baad naya style (29 Dec 2026)
+"The Well" reject hui: ek hi set, ek camera, dheemi awaaz. Reference: @ricksclips3000.
+
+Naya style (`src/molasses/`): 3D duniya (three.js) + bade gol sir wale 2D characters,
+har ~2 sec naya shot, ek-ek word ke captions, ~3.1 words/sec, **sachchi kahani**.
+
+Pehli kahani: Boston Molasses Flood, 15 Jan 1919.
+Facts: en.wikipedia.org/wiki/Great_Molasses_Flood aur history.com/articles/great-molasses-flood-science
+(21 mare, ~150 ghayal, ~35 mph, ~2.3 million gallons, tank leak hota tha aur brown paint kiya gaya,
+company zimmedar thehri). Lehar ki height ke sources alag hain (25 ft ya zyada).
+
+    pip install kokoro-onnx soundfile faster-whisper
+    python src/molasses/make_audio.py <model folder>
+    npx remotion render src/molasses/index.tsx Molasses out.mp4 --gl=swangle

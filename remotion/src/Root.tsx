@@ -115,6 +115,8 @@ import { ShadowHGarage, HGARAGE_DURATION } from "./promo/ShadowHGarage";
 import { ShadowCh2List, CH2L_DURATION } from "./promo/ShadowCh2List";
 import { ShadowCops5, COPS5_DURATION } from "./promo/ShadowCops5";
 import { ShadowRita, RITA_DURATION } from "./promo/ShadowRita";
+import { ShadowMist6, MIST6_DURATION } from "./promo/ShadowMist6";
+import { ShadowSneak10, SNEAK10_DURATION } from "./promo/ShadowSneak10";
 import { BazaarBackpacks, BP_DURATION, BP_FPS } from "./promo/BazaarBackpacks";
 import { BazaarBpV2, BP2_DURATION, BP2_FPS } from "./promo/BazaarBpV2";
 import { AwardsDoc, AW_DOC_DURATION } from "./promo/AwardsDoc";
@@ -284,6 +286,8 @@ export const Root: React.FC = () => {
       <Composition id="ShadowCh2List" component={ShadowCh2List} width={1080} height={1920} fps={30} durationInFrames={Math.round(CH2L_DURATION * 30)} />
       <Composition id="ShadowCops5" component={ShadowCops5} width={1080} height={1920} fps={30} durationInFrames={Math.round(COPS5_DURATION * 30)} />
       <Composition id="ShadowRita" component={ShadowRita} width={1080} height={1920} fps={30} durationInFrames={Math.round(RITA_DURATION * 30)} />
+      <Composition id="ShadowMist6" component={ShadowMist6} width={1080} height={1920} fps={30} durationInFrames={Math.round(MIST6_DURATION * 30)} />
+      <Composition id="ShadowSneak10" component={ShadowSneak10} width={1080} height={1920} fps={30} durationInFrames={Math.round(SNEAK10_DURATION * 30)} />
       <Composition id="BazaarBackpacks" component={BazaarBackpacks} width={1080} height={1920} fps={BP_FPS} durationInFrames={BP_DURATION * BP_FPS} />
       <Composition id="BazaarBackpacks2" component={BazaarBpV2} width={1080} height={1920} fps={BP2_FPS} durationInFrames={BP2_DURATION * BP2_FPS} />
       <Composition id="AwardsDoc" component={AwardsDoc} width={1920} height={1080} fps={30} durationInFrames={Math.round(AW_DOC_DURATION * 30)} />

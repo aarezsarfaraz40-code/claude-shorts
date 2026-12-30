@@ -1,6 +1,8 @@
 import { Composition } from "remotion";
 import { ShortVideo } from "./ShortVideo";
 import { ShortVideoPropsSchema } from "./types";
+import { StoryVideo } from "./stories/StoryVideo";
+import { StoryPropsSchema } from "./stories/types";
 
 export const Root: React.FC = () => {
   return (
@@ -34,6 +36,19 @@ export const Root: React.FC = () => {
             height: 1920,
           };
         }}
+      />
+      <Composition
+        id="Story"
+        component={StoryVideo}
+        width={1080}
+        height={1920}
+        fps={30}
+        durationInFrames={30}
+        schema={StoryPropsSchema}
+        defaultProps={{ timeline: { id: "", duration: 1, audio: "", lines: [], mouth: [] } }}
+        calculateMetadata={({ props }) => ({
+          durationInFrames: Math.max(1, Math.ceil(props.timeline.duration * 30)),
+        })}
       />
     </>
   );

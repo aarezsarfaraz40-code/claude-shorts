@@ -40,3 +40,6 @@ Thumbs.db
 # Temporary / intermediate files
 *.wav
 *.tmp
+
+# Story episodes: generated audio and timings
+remotion/public/stories/

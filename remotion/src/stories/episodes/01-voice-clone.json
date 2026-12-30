@@ -1,0 +1,25 @@
+{
+  "id": "01-voice-clone",
+  "title": "Would You Fall For This Call?",
+  "cast": {
+    "narrator": { "voice": "af_bella", "speed": 1.08 },
+    "emma": { "voice": "af_heart", "speed": 1.12 },
+    "lawyer": { "voice": "am_fenrir", "speed": 1.08 }
+  },
+  "lines": [
+    { "speaker": "narrator", "text": "This mom is about to lose {nine thousand dollars|$9,000}. At what second would you hang up?", "shot": "ringing", "sfx": [["ring", 0], ["ring", 2.4]], "mood": "tense", "pause": 0.25 },
+    { "speaker": "emma", "text": "Mom? Mom, I've been in an accident!", "fx": "phone", "shot": "callEmma", "sfx": [["click", 0], ["hit", 0.1]], "mood": "tense", "pause": 0.15 },
+    { "speaker": "narrator", "text": "It's her daughter's voice.", "shot": "callEmma", "mood": "tense", "pause": 0.1 },
+    { "speaker": "lawyer", "text": "Ma'am, I'm her lawyer. She's been arrested. Bail is {nine thousand dollars|$9,000}, cash. A courier is on his way.", "fx": "phone", "shot": "callLawyer", "sfx": [["whoosh", 0]], "mood": "tense", "pause": 0.1 },
+    { "speaker": "emma", "text": "Please, don't tell Dad!", "fx": "phone", "shot": "callPlea", "sfx": [["hit", 0]], "mood": "tense", "pause": 0.15 },
+    { "speaker": "narrator", "text": "Her hands are shaking. She counts out the cash.", "shot": "cash", "sfx": [["whoosh", 0]], "mood": "tense", "pause": 0.2 },
+    { "speaker": "narrator", "text": "Then, the front door opens.", "shot": "door", "sfx": [["door", 0.9]], "mood": "silent", "pause": 0.25 },
+    { "speaker": "emma", "text": "Hey Mom! Who's on the phone?", "shot": "doorEmma", "mood": "silent", "pause": 0.45 },
+    { "speaker": "narrator", "text": "The voice was A.I. One short clip from social media can be enough to clone it.", "shot": "reveal", "sfx": [["hit", 0], ["whoosh", 0]], "mood": "tense", "pause": 0.15 },
+    { "speaker": "narrator", "text": "Three red flags. One, panic.", "shot": "flags", "sfx": [["whoosh", 0], ["ding", 1.15]], "mood": "warm", "pause": 0.05 },
+    { "speaker": "narrator", "text": "Two, a courier coming for cash.", "shot": "flags", "sfx": [["ding", 0]], "mood": "warm", "pause": 0.05 },
+    { "speaker": "narrator", "text": "Three, don't tell anyone.", "shot": "flags", "sfx": [["ding", 0]], "mood": "warm", "pause": 0.15 },
+    { "speaker": "narrator", "text": "So hang up. Call her real number. And pick a family code word, tonight.", "shot": "action", "sfx": [["click", 0]], "mood": "warm", "pause": 0.2 },
+    { "speaker": "narrator", "text": "Now be honest. What second did you hang up?", "shot": "question", "sfx": [["whoosh", 0]], "mood": "warm", "pause": 0.5 }
+  ]
+}

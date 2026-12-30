@@ -8,7 +8,7 @@ import type { StoryLine, StoryPropsSchema } from "./types";
 const norm = (w: string) => w.toLowerCase().replace(/[^a-z0-9']/g, "");
 const LABEL: Record<string, [string, string]> = { emma: ["“EMMA”", "#FF8FA3"], lawyer: ["“LAWYER”", "#8FB8FF"] };
 
-const useFonts = () => {
+export const useFonts = () => {
   const [handle] = useState(() => delayRender("Loading story fonts"));
   useEffect(() => {
     Promise.all(

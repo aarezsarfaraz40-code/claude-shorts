@@ -1,7 +1,8 @@
-import { Composition } from "remotion";
+import { Composition, Still } from "remotion";
 import { ShortVideo } from "./ShortVideo";
 import { ShortVideoPropsSchema } from "./types";
 import { StoryVideo } from "./stories/StoryVideo";
+import { ChannelBanner, ChannelLogo, ChannelWatermark } from "./stories/ChannelArt";
 import { StoryPropsSchema } from "./stories/types";
 
 export const Root: React.FC = () => {
@@ -50,6 +51,9 @@ export const Root: React.FC = () => {
           durationInFrames: Math.max(1, Math.ceil(props.timeline.duration * 30)),
         })}
       />
+      <Still id="ChannelLogo" component={ChannelLogo} width={800} height={800} />
+      <Still id="ChannelWatermark" component={ChannelWatermark} width={150} height={150} />
+      <Still id="ChannelBanner" component={ChannelBanner} width={2560} height={1440} />
     </>
   );
 };

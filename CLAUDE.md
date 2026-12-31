@@ -63,5 +63,8 @@ append its full SEO pack ("VIDEO NN: ..." heading, same layout as videos 1–35)
 of the Google Doc "Shadow GTA – 35 shorts – descriptions & SEO (16–31 Dec)",
 id `140QW8_OpfORR-z_udDGYKGEhyEnYkuNgSA8_rW9wNdQ`, in the owner's "shadow gta 2027"
 Drive folder. Don't write to any other Doc. Videos are sent in chat (Drive connector
-only takes files up to ~7 MB). Background music on request: San Andreas theme, cut
-from 19.3 s (where the beat starts), loudnorm -27 LUFS under the -14 LUFS voice.
+only takes files up to ~7 MB). EVERY new Shadow video gets background music (owner's
+request, overrides the "no music" line in SHADOW_STYLE.md): San Andreas theme (owner's
+upload, keep a copy at remotion/public/shadowmusic/sa_theme.mp3, not committed), cut from
+19.3 s where the beat starts, loudnorm -27 LUFS under the -14 LUFS voice, 0.3 s fade-in,
+2 s fade-out, mixed over the whole video after the render.

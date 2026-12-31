@@ -56,3 +56,12 @@ For "Shadow GTA Plays" reels (Mike voice), ALWAYS follow `reels/SHADOW_STYLE.md`
 gameplay keeps playing full-screen with small picture cards popping over it, and the
 pictures are the owner's own reference pictures (cropped, only lightly colour-graded),
 not brand-new AI images.
+
+Numbering + description Doc (from 31 Dec 2026): videos 1–35 are done. Every new Shadow
+video continues the count (#36, #37, ...). Name the delivered mp4 `NN_<name>.mp4` and
+append its full SEO pack ("VIDEO NN: ..." heading, same layout as videos 1–35) to the end
+of the Google Doc "Shadow GTA – 35 shorts – descriptions & SEO (16–31 Dec)",
+id `140QW8_OpfORR-z_udDGYKGEhyEnYkuNgSA8_rW9wNdQ`, in the owner's "shadow gta 2027"
+Drive folder. Don't write to any other Doc. Videos are sent in chat (Drive connector
+only takes files up to ~7 MB). Background music on request: San Andreas theme, cut
+from 19.3 s (where the beat starts), loudnorm -27 LUFS under the -14 LUFS voice.

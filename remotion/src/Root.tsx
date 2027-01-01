@@ -121,6 +121,8 @@ import { ShadowGar7, GAR7_DURATION } from "./promo/ShadowGar7";
 import { ShadowTroph9, TROPH9_DURATION } from "./promo/ShadowTroph9";
 import { ShadowKodak, KODAK_DURATION } from "./promo/ShadowKodak";
 import { ShadowCamp, CAMP_DURATION } from "./promo/ShadowCamp";
+import { ShadowBridge, BRIDGE_DURATION } from "./promo/ShadowBridge";
+import { ShadowRel, REL_DURATION } from "./promo/ShadowRel";
 import { BazaarBackpacks, BP_DURATION, BP_FPS } from "./promo/BazaarBackpacks";
 import { BazaarBpV2, BP2_DURATION, BP2_FPS } from "./promo/BazaarBpV2";
 import { AwardsDoc, AW_DOC_DURATION } from "./promo/AwardsDoc";
@@ -296,6 +298,8 @@ export const Root: React.FC = () => {
       <Composition id="ShadowTroph9" component={ShadowTroph9} width={1080} height={1920} fps={30} durationInFrames={Math.round(TROPH9_DURATION * 30)} />
       <Composition id="ShadowKodak" component={ShadowKodak} width={1080} height={1920} fps={30} durationInFrames={Math.round(KODAK_DURATION * 30)} />
       <Composition id="ShadowCamp" component={ShadowCamp} width={1080} height={1920} fps={30} durationInFrames={Math.round(CAMP_DURATION * 30)} />
+      <Composition id="ShadowBridge" component={ShadowBridge} width={1080} height={1920} fps={30} durationInFrames={Math.round(BRIDGE_DURATION * 30)} />
+      <Composition id="ShadowRel" component={ShadowRel} width={1080} height={1920} fps={30} durationInFrames={Math.round(REL_DURATION * 30)} />
       <Composition id="BazaarBackpacks" component={BazaarBackpacks} width={1080} height={1920} fps={BP_FPS} durationInFrames={BP_DURATION * BP_FPS} />
       <Composition id="BazaarBackpacks2" component={BazaarBpV2} width={1080} height={1920} fps={BP2_FPS} durationInFrames={BP2_DURATION * BP2_FPS} />
       <Composition id="AwardsDoc" component={AwardsDoc} width={1920} height={1080} fps={30} durationInFrames={Math.round(AW_DOC_DURATION * 30)} />
